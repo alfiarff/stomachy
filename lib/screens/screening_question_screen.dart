@@ -79,7 +79,7 @@ class _ScreeningQuestionScreenState extends State<ScreeningQuestionScreen> {
     'Perut terasa penuh': null,
     'Waktu tidur': null,
     'Penggunaan obat': null,
-    'Sesak napas': null,
+    'Dada Panas': null,
     'Asam lambung naik': null,
     'Nyeri dada atau ulu hati': null,
   };
@@ -89,7 +89,7 @@ class _ScreeningQuestionScreenState extends State<ScreeningQuestionScreen> {
   // ============================================================
 
   final Map<String, String?> step3Answers = {
-    'Sesak napas': null,
+    'Dada Panas': null,
     'Asam lambung naik': null,
     'Nyeri dada atau ulu hati': null,
   };
@@ -102,7 +102,7 @@ class _ScreeningQuestionScreenState extends State<ScreeningQuestionScreen> {
     'Perut terasa penuh': 'assets/images/perut.png',
     'Waktu tidur': 'assets/images/bed.png',
     'Penggunaan obat': 'assets/images/obat.png',
-    'Sesak napas': 'assets/images/emoji_sesak.png',
+    'Dada Panas': 'assets/images/emoji_sesak.png',
     'Asam lambung naik': 'assets/images/asam.png',
     'Nyeri dada atau ulu hati': 'assets/images/nyeri.png',
   };
@@ -112,7 +112,7 @@ class _ScreeningQuestionScreenState extends State<ScreeningQuestionScreen> {
   // ============================================================
 
   void _onNavigationTap(int index) {
-    // BERANDA
+    // BERanda
     if (index == 0) {
       Navigator.pushReplacement(
         context,
@@ -491,7 +491,7 @@ class _ScreeningQuestionScreenState extends State<ScreeningQuestionScreen> {
       title = 'Ceritakan Kondisi dan Kebiasaanmu';
       subtitle = 'Pilihlah jawaban yang sesuai dengan kondisimu';
     } else if (currentStep == 3) {
-      title = 'Seberapa sering kamu mengalami keluhan';
+      title = 'Seberapa sering anda mengalami keluhan';
       subtitle = 'Pilihlah jawaban yang sesuai dengan kondisimu';
     } else {
       title = 'Periksa kembali jawabanmu';
@@ -600,7 +600,7 @@ class _ScreeningQuestionScreenState extends State<ScreeningQuestionScreen> {
     return _buildSummaryCard(
       title: 'Gejala dan Frekuensi',
       children: [
-        _buildSummaryRow('Sesak napas', step3Answers['Sesak napas'] ?? '-'),
+        _buildSummaryRow('Dada Panas', step3Answers['Dada Panas'] ?? '-'),
         _buildSummaryRow(
           'Asam lambung naik',
           step3Answers['Asam lambung naik'] ?? '-',

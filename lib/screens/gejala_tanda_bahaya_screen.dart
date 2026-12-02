@@ -53,7 +53,7 @@ class _GejalaTandaBahayaScreenState
     }
 
     // =============================================================
-    // BERANDA
+    // BERanda
     // =============================================================
 
     if (index == 0) {
@@ -185,7 +185,7 @@ class _GejalaTandaBahayaScreenState
 
               const Text(
                 'Kenali gejala GERD dan tanda bahaya yang perlu '
-                'diperhatikan agar kamu dapat mengetahui kapan '
+                'diperhatikan agar anda dapat mengetahui kapan '
                 'keluhan masih dapat ditangani dan kapan perlu '
                 'mendapatkan pemeriksaan dokter.',
                 textAlign: TextAlign.justify,
@@ -253,7 +253,7 @@ class _GejalaTandaBahayaScreenState
                 title: 'Jangan Abaikan Gejala',
                 description:
                     'Gejala yang sering muncul dapat menjadi tanda '
-                    'bahwa kamu perlu mendapatkan pemeriksaan. Catat '
+                    'bahwa anda perlu mendapatkan pemeriksaan. Catat '
                     'frekuensi dan kondisi saat gejala muncul agar '
                     'lebih mudah menjelaskannya kepada dokter.',
               ),
@@ -592,7 +592,7 @@ class _GejalaTandaBahayaScreenState
           // =========================================================
 
           const Text(
-            'Mengenali gejala sejak awal dapat membantu kamu '
+            'Mengenali gejala sejak awal dapat membantu anda '
             'menentukan langkah yang tepat. Jika muncul tanda '
             'bahaya, jangan menunda untuk mencari pertolongan medis.',
             textAlign: TextAlign.justify,

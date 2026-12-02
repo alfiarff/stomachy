@@ -138,7 +138,7 @@ class _ScreeningScreenState extends State<ScreeningScreen> {
 
                     const Text(
                       'Jawab beberapa pertanyaan berikut\n'
-                      'untuk mengetahui kemungkinan kamu mengalami GERD',
+                      'untuk mengetahui kemungkinan anda mengalami GERD',
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontFamily: 'Nunito',

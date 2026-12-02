@@ -515,7 +515,7 @@ class _PersonalInformationScreenState extends State<PersonalInformationScreen> {
       return;
     }
 
-    // BERANDA
+    // BERanda
     if (index == 0) {
       Navigator.pushReplacement(
         context,

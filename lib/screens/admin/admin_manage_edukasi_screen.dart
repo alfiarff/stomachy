@@ -420,7 +420,7 @@ class _AdminManageEdukasiScreenState
                 ),
                 const SizedBox(height: 7),
                 const Text(
-                  'Apakah Anda yakin ingin menghapus konten ini?',
+                  'Apakah anda yakin ingin menghapus konten ini?',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontFamily: 'Nunito',

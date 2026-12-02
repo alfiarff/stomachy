@@ -35,6 +35,7 @@ class _DoctorHomeScreenState extends State<DoctorHomeScreen> {
   void initState() {
     super.initState();
     _loadDoctorName();
+    unawaited(NotificationService.startChatWatcher());
     _activationTimer = Timer.periodic(
       const Duration(seconds: 30),
       (_) => _activateDueConsultations(),
@@ -93,149 +94,9 @@ class _DoctorHomeScreenState extends State<DoctorHomeScreen> {
 Future<void> _activateDueConsultations() async {
   if (_syncingConsultations) return;
 
-  final doctor = FirebaseAuth.instance.currentUser;
-  if (doctor == null) return;
-
   _syncingConsultations = true;
-
   try {
-    final snapshot = await FirebaseFirestore.instance
-        .collection('consultations')
-        .where('doctorId', isEqualTo: doctor.uid)
-        .get();
-
-    for (final doc in snapshot.docs) {
-      final consultationRef = doc.reference;
-
-      final transition =
-          await FirebaseFirestore.instance.runTransaction<String?>(
-        (transaction) async {
-          final freshSnapshot =
-              await transaction.get(consultationRef);
-
-          if (!freshSnapshot.exists) return null;
-
-          final data = freshSnapshot.data() ?? {};
-
-          final status =
-              (data['status'] ?? '').toString().toLowerCase();
-
-          if (status != 'booked' && status != 'active') {
-            return null;
-          }
-
-          final startValue = data['consultationTimestamp'];
-          if (startValue is! Timestamp) return null;
-
-          final startTime = startValue.toDate();
-
-          DateTime endTime;
-          final endValue = data['consultationEndTimestamp'];
-
-          if (endValue is Timestamp) {
-            endTime = endValue.toDate();
-          } else {
-            final duration =
-                (data['durationMinutes'] as num?)?.toInt() ?? 60;
-
-            if (![15, 30, 60].contains(duration)) {
-              return null;
-            }
-
-            endTime = startTime.add(
-              Duration(minutes: duration),
-            );
-          }
-
-          final now = DateTime.now();
-
-          // Belum waktunya konsultasi.
-          if (now.isBefore(startTime)) return null;
-
-          // Waktu konsultasi sudah habis.
-          if (!now.isBefore(endTime)) {
-            transaction.update(consultationRef, {
-              'status': 'completed',
-              'updatedAt': FieldValue.serverTimestamp(),
-            });
-
-            return status == 'booked'
-                ? 'started_and_completed'
-                : 'completed';
-          }
-
-          // Waktu konsultasi dimulai.
-          if (status == 'booked') {
-            transaction.update(consultationRef, {
-              'status': 'active',
-              'updatedAt': FieldValue.serverTimestamp(),
-            });
-
-            return 'started';
-          }
-
-          return null;
-        },
-      );
-
-      if (transition == null) continue;
-
-      final data = doc.data();
-
-      final patientId = (data['userId'] ?? '').toString();
-      final patientName =
-          (data['userName'] ?? 'Pasien').toString();
-
-      // Notifikasi konsultasi dimulai.
-      if (transition == 'started' ||
-          transition == 'started_and_completed') {
-        try {
-          await AppNotification.create(
-            uid: doctor.uid,
-            type: 'consultation',
-            title: 'Konsultasi Dimulai',
-            body: 'Konsultasi dengan $patientName sudah dimulai.',
-          );
-
-          if (patientId.isNotEmpty) {
-            await AppNotification.create(
-              uid: patientId,
-              type: 'consultation',
-              title: 'Waktunya Konsultasi!',
-              body:
-                  'Konsultasi dengan dr. $_doctorName sudah dimulai. Kamu bisa mulai chat sekarang.',
-            );
-          }
-        } catch (e) {
-          debugPrint('Notifikasi konsultasi dimulai gagal: $e');
-        }
-      }
-
-      // Notifikasi konsultasi selesai.
-      if (transition == 'completed' ||
-          transition == 'started_and_completed') {
-        try {
-          await AppNotification.create(
-            uid: doctor.uid,
-            type: 'consultation',
-            title: 'Konsultasi Selesai',
-            body: 'Konsultasi dengan $patientName telah berakhir.',
-          );
-
-          if (patientId.isNotEmpty) {
-            await AppNotification.create(
-              uid: patientId,
-              type: 'consultation',
-              title: 'Konsultasi Selesai',
-              body:
-                  'Konsultasi dengan dr. $_doctorName telah berakhir. Kamu masih bisa melihat riwayat chat.',
-            );
-          }
-        } catch (e) {
-          debugPrint('Notifikasi konsultasi selesai gagal: $e');
-        }
-      }
-    }
+    await NotificationService.syncConsultationStatusesForCurrentUser();
   } catch (e) {
     debugPrint('Gagal memperbarui status konsultasi dokter: $e');
   } finally {
@@ -755,7 +616,7 @@ Widget _buildHeaderContent({
           const SizedBox(height: 9),
           Text(
             unreadCount > 0
-                ? 'Anda punya $unreadCount pesan belum dibaca.'
+                ? 'anda punya $unreadCount pesan belum dibaca.'
                 : 'Tidak ada pesan baru.',
             style: const TextStyle(
               fontFamily: 'Nunito',
@@ -1271,13 +1132,50 @@ class _DoctorNotificationBell extends StatefulWidget {
 
 class _DoctorNotificationBellState extends State<_DoctorNotificationBell> {
   int _unreadCount = 0;
+  List<LocalNotification> _latestItems = const <LocalNotification>[];
+  StreamSubscription<List<LocalNotification>>? _notificationSub;
+  Timer? _visibilityTimer;
 
   @override
   void initState() {
     super.initState();
-    _refreshCount();
+    _subscribeNotifications();
+    _visibilityTimer = Timer.periodic(
+      const Duration(seconds: 15),
+      (_) => _recomputeCount(),
+    );
 
     NotificationService.badgeSignal.addListener(_onBadgeSignal);
+  }
+
+  void _subscribeNotifications() {
+    final user = FirebaseAuth.instance.currentUser;
+    if (user == null) {
+      if (mounted) {
+        setState(() {
+          _latestItems = const <LocalNotification>[];
+          _unreadCount = 0;
+        });
+      }
+      return;
+    }
+
+    _notificationSub?.cancel();
+    _notificationSub = AppNotification.watchAll(user.uid).listen(
+      (items) {
+        _latestItems = items;
+        _recomputeCount();
+      },
+      onError: (_) {},
+    );
+  }
+
+  void _recomputeCount() {
+    final int count = _latestItems.where(AppNotification.isCountableUnread).length;
+    if (!mounted || count == _unreadCount) return;
+    setState(() {
+      _unreadCount = count;
+    });
   }
 
   void _onBadgeSignal() {
@@ -1286,6 +1184,8 @@ class _DoctorNotificationBellState extends State<_DoctorNotificationBell> {
 
   @override
   void dispose() {
+    _visibilityTimer?.cancel();
+    _notificationSub?.cancel();
     NotificationService.badgeSignal.removeListener(_onBadgeSignal);
     super.dispose();
   }
@@ -1296,6 +1196,7 @@ class _DoctorNotificationBellState extends State<_DoctorNotificationBell> {
     if (user == null) {
       if (mounted) {
         setState(() {
+          _latestItems = const <LocalNotification>[];
           _unreadCount = 0;
         });
       }
@@ -1346,6 +1247,7 @@ class _DoctorNotificationBellState extends State<_DoctorNotificationBell> {
               right: -3,
               top: -4,
               child: Container(
+                
                 padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
                 constraints: const BoxConstraints(minWidth: 19, minHeight: 19),
                 alignment: Alignment.center,
@@ -1354,7 +1256,7 @@ class _DoctorNotificationBellState extends State<_DoctorNotificationBell> {
                   shape: _unreadCount > 9
                       ? BoxShape.rectangle
                       : BoxShape.circle,
-                  borderRadius: _unreadCount > 9
+                  borderRadius: _unreadCount > 9 
                       ? BorderRadius.circular(10)
                       : null,
                   border: Border.all(color: Colors.white, width: 1.2),

@@ -25,7 +25,7 @@ class ScreeningKondisi extends StatelessWidget {
       children: [
         _buildYesNoCard(
           title: 'Perut terasa penuh',
-          question: 'Apakah kamu sering merasa perut penuh setelah makan?',
+          question: 'Apakah anda sering merasa perut penuh setelah makan?',
         ),
         const SizedBox(height: 15),
 
@@ -37,28 +37,28 @@ class ScreeningKondisi extends StatelessWidget {
 
         _buildYesNoCard(
           title: 'Penggunaan obat',
-          question: 'Apakah kamu sedang mengonsumsi obat tertentu saat ini?',
+          question: 'Apakah anda sedang mengonsumsi obat tertentu saat ini?',
         ),
         const SizedBox(height: 15),
 
         _buildYesNoCard(
-          title: 'Sesak napas',
+          title: 'Dada Panas',
           question:
-              'Apakah kamu sering mengalami sesak atau kesulitan bernapas?',
+              'Apakah anda pernah merasakan sensasi panas atau terbakar di area dada?',
         ),
         const SizedBox(height: 15),
 
         _buildYesNoCard(
           title: 'Asam lambung naik',
           question:
-              'Apakah kamu pernah merasakan asam atau rasa pahit naik ke tenggorokan?',
+              'Apakah anda pernah merasakan asam atau rasa pahit naik ke tenggorokan?',
         ),
         const SizedBox(height: 15),
 
         _buildYesNoCard(
           title: 'Nyeri dada atau ulu hati',
           question:
-              'Apakah kamu sering merasakan nyeri atau tidak nyaman di dada atau ulu hati?',
+              'Apakah anda sering merasakan nyeri atau tidak nyaman di dada atau ulu hati?',
         ),
       ],
     );
@@ -160,7 +160,7 @@ class ScreeningKondisi extends StatelessWidget {
   }
 
   // ============================================================
-  // RADIO BUTTON YA / TIDAK DENGAN TANDA CENTANG
+  // RADIO BUTTON YA / TIDAK DENGAN Tanda CENTANG
   // ============================================================
 
   Widget _buildYesNoOption({

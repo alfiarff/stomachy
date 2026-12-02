@@ -212,7 +212,7 @@ class _HasilSkriningTidakBerisikoScreenState
                 color: primaryBrown,
               ),
               children: [
-                TextSpan(text: 'Kamu '),
+                TextSpan(text: 'anda '),
                 TextSpan(
                   text: 'tidak berisiko',
                   style: TextStyle(color: greenColor),
@@ -239,7 +239,7 @@ class _HasilSkriningTidakBerisikoScreenState
           const Padding(
             padding: EdgeInsets.symmetric(horizontal: 20),
             child: Text(
-              'Berdasarkan jawaban yang kamu masukkan, tidak\n'
+              'Berdasarkan jawaban yang anda masukkan, tidak\n'
               'ditemukan pola gejala yang mengarah pada risiko\n'
               'Gastroeophageal Reflux Disease (GERD).',
               textAlign: TextAlign.center,

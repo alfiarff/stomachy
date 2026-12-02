@@ -105,7 +105,7 @@ class CheckEmailScreen extends StatelessWidget {
                       // TITLE
                       // =================================================
                       Text(
-                        'Cek Email Kamu',
+                        'Cek Email anda',
 
                         textAlign: TextAlign.center,
 

@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:typed_data';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
@@ -19,6 +20,7 @@ class DoctorPatientChatScreen extends StatefulWidget {
 
 class _DoctorPatientChatScreenState extends State<DoctorPatientChatScreen> {
   final TextEditingController _messageController = TextEditingController();
+  final FocusNode _messageFocusNode = FocusNode();
 
   final ScrollController _scrollController = ScrollController();
 
@@ -29,10 +31,26 @@ class _DoctorPatientChatScreenState extends State<DoctorPatientChatScreen> {
   static const Color softOrange = Color(0xFFFFE3D1);
 
   bool _isSending = false;
+  bool _isFinishing = false;
+  bool _isMarkingAsRead = false;
+  bool _isMarkingNotifsRead = false;
   String _liveStatus = '';
+  DateTime? _consultationEndTime;
+  Map<String, dynamic> _consultationData = const <String, dynamic>{};
 
-StreamSubscription<DocumentSnapshot<Map<String, dynamic>>>?
-    _consultationSubscription;
+  int _lastMessageCount = -1;
+  bool _hasLoadedMessages = false;
+
+  Uint8List? _patientPhotoBytes;
+  String _patientPhotoBase64Raw = '';
+  String _patientPhotoUrl = '';
+
+  Stream<QuerySnapshot<Map<String, dynamic>>>? _messagesStream;
+  StreamSubscription<DocumentSnapshot<Map<String, dynamic>>>?
+      _consultationSubscription;
+  StreamSubscription<DocumentSnapshot<Map<String, dynamic>>>?
+      _patientPhotoSubscription;
+  Timer? _endTimeTimer;
   bool _notificationBaselineReady = false;
   final Set<String> _notifiedPatientMessageIds = {};
 
@@ -50,74 +68,44 @@ StreamSubscription<DocumentSnapshot<Map<String, dynamic>>>?
     return name.isEmpty ? 'Pasien' : name;
   }
 
+  Widget _buildPatientPhoto({double size = 54}) {
+    Widget fallback() {
+      return Container(
+        width: size,
+        height: size,
+        color: softOrange,
+        alignment: Alignment.center,
+        child: Icon(
+          Icons.person_rounded,
+          size: size * 0.58,
+          color: brown,
+        ),
+      );
+    }
 
-Widget _buildPatientPhoto({double size = 54}) {
-  return StreamBuilder<DocumentSnapshot<Map<String, dynamic>>>(
-    stream: FirebaseFirestore.instance
-        .collection('users')
-        .doc(_patientId)
-        .snapshots(),
-    builder: (context, snapshot) {
-      Widget fallback() {
-        return Container(
-          width: size,
-          height: size,
-          color: softOrange,
-          alignment: Alignment.center,
-          child: Icon(
-            Icons.person_rounded,
-            size: size * 0.58,
-            color: brown,
-          ),
-        );
-      }
+    if (_patientPhotoBytes != null && _patientPhotoBytes!.isNotEmpty) {
+      return Image.memory(
+        _patientPhotoBytes!,
+        width: size,
+        height: size,
+        fit: BoxFit.cover,
+        gaplessPlayback: true,
+        errorBuilder: (_, __, ___) => fallback(),
+      );
+    }
 
-      if (snapshot.hasError ||
-          !snapshot.hasData ||
-          !snapshot.data!.exists) {
-        return fallback();
-      }
+    if (_patientPhotoUrl.isNotEmpty) {
+      return Image.network(
+        _patientPhotoUrl,
+        width: size,
+        height: size,
+        fit: BoxFit.cover,
+        errorBuilder: (_, __, ___) => fallback(),
+      );
+    }
 
-      final data = snapshot.data!.data() ?? {};
-
-      final String photoBase64 =
-          (data['photoBase64'] ?? '').toString().trim();
-
-      if (photoBase64.isNotEmpty) {
-        try {
-          final String encodedPhoto = photoBase64.contains(',')
-              ? photoBase64.split(',').last
-              : photoBase64;
-
-          return Image.memory(
-            base64Decode(encodedPhoto),
-            width: size,
-            height: size,
-            fit: BoxFit.cover,
-            errorBuilder: (_, __, ___) => fallback(),
-          );
-        } catch (_) {
-          return fallback();
-        }
-      }
-
-      final String photoUrl =
-          (data['photoURL'] ?? data['photoUrl'] ?? '').toString().trim();
-
-      if (photoUrl.isNotEmpty) {
-        return Image.network(
-          photoUrl,
-          width: size,
-          height: size,
-          fit: BoxFit.cover,
-          errorBuilder: (_, __, ___) => fallback(),
-        );
-      }
-
-      return fallback();
-    },
-  );
-}
+    return fallback();
+  }
 
   String get _consultationDay =>
       (widget.patient['consultationDay'] ?? '').toString();
@@ -140,72 +128,178 @@ String get _status {
   bool get _isCompleted => _status == 'completed';
 
 
-@override
-void initState() {
-  super.initState();
-
-  _liveStatus = (widget.patient['status'] ?? '')
-      .toString()
-      .toLowerCase();
-
-  _listenToConsultationStatus();
-}
-
-void _listenToConsultationStatus() {
-  if (_consultationId.isEmpty) return;
-
-  _consultationSubscription = FirebaseFirestore.instance
-      .collection('consultations')
-      .doc(_consultationId)
-      .snapshots()
-      .listen(
-    (snapshot) {
-      if (!mounted || !snapshot.exists) return;
-
-      final data = snapshot.data();
-      if (data == null) return;
-
-      final newStatus = (data['status'] ?? '')
-          .toString()
-          .toLowerCase();
-
-      if (newStatus == _liveStatus) return;
-
-      setState(() {
-        _liveStatus = newStatus;
-      });
-
-      if (newStatus == 'active') {
-        _markAsRead();
-      }
-    },
-    onError: (error) {
-      debugPrint('Gagal memantau status konsultasi: $error');
-    },
-  );
-}
-
   @override
-void dispose() {
-  _consultationSubscription?.cancel();
+  void initState() {
+    super.initState();
 
-  _messageController.dispose();
+    _consultationData = Map<String, dynamic>.from(widget.patient);
+    _consultationEndTime = _resolveEndTime(widget.patient);
+    final rawInitialStatus = (widget.patient['status'] ?? '')
+        .toString()
+        .toLowerCase();
+    final bool initiallyExpired =
+        _consultationEndTime != null &&
+        !DateTime.now().isBefore(_consultationEndTime!);
+    _liveStatus = initiallyExpired ? 'completed' : rawInitialStatus;
 
-  _scrollController.dispose();
-
-  super.dispose();
-}
-  Stream<QuerySnapshot<Map<String, dynamic>>> _messageStream() {
-    if (_consultationId.isEmpty) {
-      return const Stream.empty();
+    if (_consultationId.isNotEmpty) {
+      NotificationService.activeChatConsultationId = _consultationId;
+      _messagesStream = FirebaseFirestore.instance
+          .collection('consultations')
+          .doc(_consultationId)
+          .collection('messages')
+          .orderBy('createdAt', descending: false)
+          .snapshots();
     }
 
-    return FirebaseFirestore.instance
+    _listenToConsultationStatus();
+    _listenToPatientPhoto();
+    _endTimeTimer = Timer.periodic(
+      const Duration(seconds: 15),
+      (_) => _checkScheduledCompletion(),
+    );
+
+    unawaited(_markChatNotificationsRead());
+    if (_isActive && ((widget.patient['unreadForDoctor'] as num?)?.toInt() ?? 0) > 0) {
+      unawaited(_markAsRead());
+    }
+  }
+
+  void _listenToPatientPhoto() {
+    if (_patientId.isEmpty) return;
+
+    _patientPhotoSubscription = FirebaseFirestore.instance
+        .collection('users')
+        .doc(_patientId)
+        .snapshots()
+        .listen(
+      (snapshot) {
+        if (!mounted || !snapshot.exists) return;
+        final data = snapshot.data() ?? const <String, dynamic>{};
+
+        final String photoBase64 =
+            (data['photoBase64'] ?? '').toString().trim();
+        final String photoUrl =
+            (data['photoURL'] ?? data['photoUrl'] ?? '').toString().trim();
+
+        if (photoBase64 == _patientPhotoBase64Raw &&
+            photoUrl == _patientPhotoUrl) {
+          return;
+        }
+
+        Uint8List? decodedBytes;
+        if (photoBase64.isNotEmpty) {
+          try {
+            final String encodedPhoto = photoBase64.contains(',')
+                ? photoBase64.split(',').last
+                : photoBase64;
+            decodedBytes = base64Decode(encodedPhoto);
+          } catch (_) {
+            decodedBytes = null;
+          }
+        }
+
+        setState(() {
+          _patientPhotoBase64Raw = photoBase64;
+          _patientPhotoBytes = decodedBytes;
+          _patientPhotoUrl = photoUrl;
+        });
+      },
+      onError: (_) {},
+    );
+  }
+
+  DateTime? _resolveEndTime(Map<String, dynamic> data) {
+    final endValue = data['consultationEndTimestamp'];
+    if (endValue is Timestamp) return endValue.toDate();
+    final startValue = data['consultationTimestamp'];
+    if (startValue is! Timestamp) return null;
+    final duration = (data['durationMinutes'] as num?)?.toInt() ?? 60;
+    return startValue.toDate().add(Duration(minutes: duration));
+  }
+
+  void _checkScheduledCompletion() {
+    final endTime = _consultationEndTime;
+    if (endTime == null || _isCompleted) return;
+    if (!DateTime.now().isBefore(endTime)) {
+      if (mounted) {
+        setState(() {
+          _liveStatus = 'completed';
+        });
+      }
+      unawaited(NotificationService.syncConsultationStatusesForCurrentUser());
+    }
+  }
+
+  void _listenToConsultationStatus() {
+    if (_consultationId.isEmpty) return;
+
+    _consultationSubscription = FirebaseFirestore.instance
         .collection('consultations')
         .doc(_consultationId)
-        .collection('messages')
-        .orderBy('createdAt', descending: false)
-        .snapshots();
+        .snapshots()
+        .listen(
+      (snapshot) {
+        if (!mounted || !snapshot.exists) return;
+
+        final data = snapshot.data();
+        if (data == null) return;
+
+        final endTime = _resolveEndTime(data);
+        final rawStatus = (data['status'] ?? '')
+            .toString()
+            .toLowerCase();
+        final bool expired =
+            endTime != null && !DateTime.now().isBefore(endTime);
+        final String newStatus = expired ? 'completed' : rawStatus;
+        final int unreadForDoctor =
+            (data['unreadForDoctor'] as num?)?.toInt() ?? 0;
+
+        _consultationData = data;
+        _consultationEndTime = endTime;
+
+        if (newStatus != _liveStatus) {
+          setState(() {
+            _liveStatus = newStatus;
+          });
+        }
+
+        if (newStatus == 'active' && unreadForDoctor > 0) {
+          unawaited(_markAsRead());
+        } else if (expired && rawStatus != 'completed') {
+          unawaited(
+            NotificationService.syncConsultationStatusesForCurrentUser(),
+          );
+        } else if (rawStatus == 'completed') {
+          unawaited(
+            NotificationService.handleConsultationCompleted(
+              consultationId: _consultationId,
+              consultationData: data,
+            ),
+          );
+        }
+      },
+      onError: (error) {
+        debugPrint('Gagal memantau status konsultasi: $error');
+      },
+    );
+  }
+
+  @override
+  void dispose() {
+    if (NotificationService.activeChatConsultationId == _consultationId) {
+      NotificationService.activeChatConsultationId = null;
+    }
+    _endTimeTimer?.cancel();
+    _consultationSubscription?.cancel();
+    _patientPhotoSubscription?.cancel();
+
+    _messageFocusNode.dispose();
+    _messageController.dispose();
+
+    _scrollController.dispose();
+
+    super.dispose();
   }
 
   Future<void> _checkForNewPatientMessages(
@@ -233,62 +327,43 @@ void dispose() {
 
       _notifiedPatientMessageIds.add(document.id);
 
-      final data = document.data();
+      final Map<String, dynamic> consultationMeta =
+          _consultationData.isNotEmpty
+              ? _consultationData
+              : <String, dynamic>{
+                  'doctorId': currentUser.uid,
+                  'userName': _patientName,
+                };
 
-      final String senderId = (data['senderId'] ?? '').toString();
-
-      final String senderRole = (data['senderRole'] ?? '')
-          .toString()
-          .trim()
-          .toLowerCase();
-
-      final String message = (data['message'] ?? '').toString().trim();
-
-      // Hanya proses pesan dari pasien.
-      if (senderRole != 'user' &&
-          senderRole != 'patient' &&
-          senderRole != 'pasien') {
-        continue;
-      }
-
-      // Jangan membuat notif untuk pesan dari diri sendiri.
-      if (senderId == currentUser.uid) {
-        continue;
-      }
-
-      if (message.isEmpty) {
-        continue;
-      }
-
-      // Cegah notifikasi dobel dengan Global Chat Watcher:
-      // jika watcher sudah memproses pesan ini, lewati.
-      if (!NotificationService.registerChatMessageIfNew(document.id)) {
-        continue;
-      }
-
-      try {
-        await NotificationService.showPatientMessage(
-          messageId: document.id,
-          patientName: _patientName,
-          message: message,
-        );
-
-        await AppNotification.create(
-          uid: currentUser.uid,
-          type: 'chat',
-          title: 'Pesan Baru dari $_patientName',
-          body: message,
-          notificationId: 'chat_${document.id}',
-        );
-      } catch (e) {
-        debugPrint('NOTIF CHAT DOKTER: gagal membuat notifikasi = $e');
-      }
+      await NotificationService.processIncomingChatMessage(
+        messageId: document.id,
+        messageData: document.data(),
+        consultationId: _consultationId,
+        consultationData: consultationMeta,
+      );
     }
   }
 
+Future<void> _markChatNotificationsRead() async {
+  if (_consultationId.isEmpty || _isMarkingNotifsRead) return;
+  final User? currentUser = FirebaseAuth.instance.currentUser;
+  if (currentUser == null) return;
+
+  _isMarkingNotifsRead = true;
+  try {
+    await AppNotification.markConsultationChatNotificationsAsRead(
+      currentUser.uid,
+      _consultationId,
+    );
+  } catch (e) {
+    debugPrint('GAGAL MENandaI NOTIFIKASI CHAT DIBACA: $e');
+  } finally {
+    _isMarkingNotifsRead = false;
+  }
+}
 
 Future<void> _markAsRead() async {
-  if (!_isActive || _consultationId.isEmpty) {
+  if (!_isActive || _consultationId.isEmpty || _isMarkingAsRead) {
     return;
   }
 
@@ -298,76 +373,20 @@ Future<void> _markAsRead() async {
     return;
   }
 
+  _isMarkingAsRead = true;
   try {
-    final FirebaseFirestore db = FirebaseFirestore.instance;
-
-    // Tandai percakapan sebagai sudah dibaca.
-    await db
+    await FirebaseFirestore.instance
         .collection('consultations')
         .doc(_consultationId)
         .set({
           'unreadForDoctor': 0,
           'lastReadByDoctorAt': FieldValue.serverTimestamp(),
         }, SetOptions(merge: true));
-
-    // Ambil semua pesan dari percakapan yang sedang dibuka.
-    final messagesSnapshot = await db
-        .collection('consultations')
-        .doc(_consultationId)
-        .collection('messages')
-        .get();
-
-    // Ambil koleksi notifikasi milik dokter yang login.
-    final notificationsRef = db
-        .collection('users')
-        .doc(currentUser.uid)
-        .collection('notifications');
-
-    final batch = db.batch();
-    bool hasChanges = false;
-
-    for (final messageDoc in messagesSnapshot.docs) {
-      final data = messageDoc.data();
-
-      final String senderId = (data['senderId'] ?? '').toString();
-      final String senderRole = (data['senderRole'] ?? '')
-          .toString()
-          .trim()
-          .toLowerCase();
-
-      // Hanya proses pesan yang berasal dari pasien.
-      if (senderId == currentUser.uid ||
-          (senderRole != 'user' &&
-              senderRole != 'patient' &&
-              senderRole != 'pasien')) {
-        continue;
-      }
-
-      // ID notifikasi mengikuti format chat_<ID pesan>.
-      final notificationRef =
-          notificationsRef.doc('chat_${messageDoc.id}');
-
-      final notificationDoc = await notificationRef.get();
-
-      if (notificationDoc.exists &&
-          notificationDoc.data()?['isRead'] != true) {
-        batch.update(notificationRef, {
-          'isRead': true,
-        });
-
-        hasChanges = true;
-      }
-    }
-
-    // Simpan perubahan status notifikasi.
-    if (hasChanges) {
-      await batch.commit();
-    }
-
-    // Perbarui badge lonceng agar jumlahnya dihitung ulang.
-    NotificationService.badgeSignal.value++;
+    await _markChatNotificationsRead();
   } catch (e) {
-    debugPrint('GAGAL MENANDAI CHAT SEBAGAI DIBACA: $e');
+    debugPrint('GAGAL MENandaI CHAT SEBAGAI DIBACA: $e');
+  } finally {
+    _isMarkingAsRead = false;
   }
 }
 
@@ -491,61 +510,73 @@ Future<void> _markAsRead() async {
             const SizedBox(height: 10),
 
             Expanded(
-              child: StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
-                stream: _messageStream(),
+              child: _consultationId.isEmpty
+                  ? _buildError('ID konsultasi tidak ditemukan.')
+                  : StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
+                      stream: _messagesStream,
 
-                builder: (context, snapshot) {
-                  if (_consultationId.isEmpty) {
-                    return _buildError('ID konsultasi tidak ditemukan.');
-                  }
+                      builder: (context, snapshot) {
+                        if (snapshot.connectionState ==
+                                ConnectionState.waiting &&
+                            !snapshot.hasData) {
+                          return const Center(
+                            child: CircularProgressIndicator(
+                              color: brown,
 
-                  if (snapshot.connectionState == ConnectionState.waiting) {
-                    return const Center(
-                      child: CircularProgressIndicator(
-                        color: brown,
+                              strokeWidth: 2.5,
+                            ),
+                          );
+                        }
 
-                        strokeWidth: 2.5,
-                      ),
-                    );
-                  }
+                        if (snapshot.hasError) {
+                          return _buildError('Chat gagal dimuat.');
+                        }
 
-                  if (snapshot.hasError) {
-                    return _buildError('Chat gagal dimuat.');
-                  }
+                        final messages = snapshot.data?.docs ?? [];
 
-                  final messages = snapshot.data?.docs ?? [];
+                        _checkForNewPatientMessages(messages);
 
-                  _checkForNewPatientMessages(messages);
+                        final int currentMessageCount = messages.length;
+                        final bool hasNewMessages =
+                            !_hasLoadedMessages ||
+                            currentMessageCount > _lastMessageCount;
 
-                  if (_isActive) {
-                    WidgetsBinding.instance.addPostFrameCallback((_) {
-                      _markAsRead();
-                    });
-                  }
+                        if (hasNewMessages) {
+                          WidgetsBinding.instance.addPostFrameCallback((_) {
+                            if (!mounted) return;
+                            _scrollToBottom();
+                            if (_isActive &&
+                                messages.isNotEmpty &&
+                                (messages.last.data()['senderId'] ?? '')
+                                        .toString() !=
+                                    FirebaseAuth.instance.currentUser?.uid) {
+                              _markAsRead();
+                            }
+                          });
+                        }
 
-                  WidgetsBinding.instance.addPostFrameCallback((_) {
-                    _scrollToBottom();
-                  });
+                        _lastMessageCount = currentMessageCount;
+                        _hasLoadedMessages = true;
 
-                  if (messages.isEmpty) {
-                    return _buildEmptyChat();
-                  }
+                        if (messages.isEmpty) {
+                          return _buildEmptyChat();
+                        }
 
-                  return ListView.builder(
-                    controller: _scrollController,
+                        return ListView.builder(
+                          controller: _scrollController,
 
-                    padding: const EdgeInsets.fromLTRB(10, 0, 10, 8),
+                          padding: const EdgeInsets.fromLTRB(10, 0, 10, 8),
 
-                    physics: const BouncingScrollPhysics(),
+                          physics: const BouncingScrollPhysics(),
 
-                    itemCount: messages.length,
+                          itemCount: messages.length,
 
-                    itemBuilder: (context, index) {
-                      return _buildChatBubble(messages[index].data());
-                    },
-                  );
-                },
-              ),
+                          itemBuilder: (context, index) {
+                            return _buildChatBubble(messages[index].data());
+                          },
+                        );
+                      },
+                    ),
             ),
 
             if (_isActive) _buildMessageInput(),
@@ -612,7 +643,7 @@ Future<void> _markAsRead() async {
               width: 75,
 
               child: TextButton(
-                onPressed: _showFinishConfirmation,
+                onPressed: _isFinishing ? null : _showFinishConfirmation,
 
                 child: const Text(
                   'Akhiri',
@@ -782,7 +813,7 @@ Future<void> _markAsRead() async {
                 Text(
                   completed
                       ? 'Riwayat chat dapat dilihat tetapi tidak dapat dilanjutkan.'
-                      : 'Kamu dapat membalas pesan pasien.',
+                      : 'anda dapat membalas pesan pasien.',
 
                   style: const TextStyle(
                     fontFamily: 'Nunito',
@@ -1318,6 +1349,7 @@ Future<void> _markAsRead() async {
           Expanded(
             child: TextField(
               controller: _messageController,
+              focusNode: _messageFocusNode,
 
               textInputAction: TextInputAction.send,
 
@@ -1529,9 +1561,12 @@ Future<void> _sendMessage() async {
 
       final String doctorId =
           (consultationData['doctorId'] ?? '').toString();
+      final DateTime? endTime = _resolveEndTime(consultationData);
+      final bool expired =
+          endTime != null && !DateTime.now().isBefore(endTime);
 
-      // Pastikan konsultasi masih aktif.
-      if (currentStatus != 'active') {
+      // Pastikan konsultasi masih aktif dan belum melewati batas waktu.
+      if (currentStatus != 'active' || expired) {
         throw StateError('CONSULTATION_NOT_ACTIVE');
       }
 
@@ -1583,7 +1618,7 @@ Future<void> _sendMessage() async {
       errorMessage = 'Data konsultasi tidak ditemukan.';
     } else if (e is StateError &&
         e.message == 'NOT_AUTHORIZED') {
-      errorMessage = 'Kamu tidak memiliki akses ke konsultasi ini.';
+      errorMessage = 'anda tidak memiliki akses ke konsultasi ini.';
     }
 
     ScaffoldMessenger.of(context).showSnackBar(
@@ -1634,7 +1669,7 @@ Future<void> _sendMessage() async {
           ),
 
           content: const Text(
-            'Apakah kamu yakin ingin mengakhiri konsultasi dengan pasien?',
+            'Apakah anda yakin ingin mengakhiri konsultasi dengan pasien?',
 
             style: TextStyle(
               fontFamily: 'Nunito',
@@ -1703,11 +1738,17 @@ Future<void> _sendMessage() async {
 
  
 Future<void> _finishConsultation() async {
+  if (_isFinishing || _isCompleted) return;
+
   final User? doctor = FirebaseAuth.instance.currentUser;
 
   if (doctor == null || _consultationId.isEmpty) {
     return;
   }
+
+  setState(() {
+    _isFinishing = true;
+  });
 
   try {
     final FirebaseFirestore db = FirebaseFirestore.instance;
@@ -1715,6 +1756,10 @@ Future<void> _finishConsultation() async {
     final consultationRef = db
         .collection('consultations')
         .doc(_consultationId);
+
+    Map<String, dynamic> latestData = _consultationData.isNotEmpty
+        ? Map<String, dynamic>.from(_consultationData)
+        : Map<String, dynamic>.from(widget.patient);
 
     await db.runTransaction((transaction) async {
       final snapshot = await transaction.get(consultationRef);
@@ -1724,6 +1769,7 @@ Future<void> _finishConsultation() async {
       }
 
       final data = snapshot.data()!;
+      latestData = Map<String, dynamic>.from(data);
 
       final String currentStatus =
           (data['status'] ?? '').toString().toLowerCase();
@@ -1748,6 +1794,24 @@ Future<void> _finishConsultation() async {
       });
     });
 
+    if (mounted) {
+      setState(() {
+        _liveStatus = 'completed';
+      });
+    }
+
+    await NotificationService.handleConsultationCompleted(
+      consultationId: _consultationId,
+      consultationData: {
+        ...latestData,
+        'status': 'completed',
+        'endedEarly': true,
+        'endedBy': doctor.uid,
+        'completedAt': Timestamp.now(),
+      },
+      forceShowPopup: true,
+    );
+
     if (!mounted) return;
 
     ScaffoldMessenger.of(context).showSnackBar(
@@ -1768,18 +1832,24 @@ Future<void> _finishConsultation() async {
       errorMessage = 'Data konsultasi tidak ditemukan.';
     } else if (e is StateError &&
         e.message == 'NOT_AUTHORIZED') {
-      errorMessage = 'Kamu tidak memiliki akses ke konsultasi ini.';
+      errorMessage = 'anda tidak memiliki akses ke konsultasi ini.';
     } else if (e is StateError &&
         e.message == 'CONSULTATION_NOT_ACTIVE') {
       errorMessage = 'Konsultasi sudah tidak aktif.';
     }
- 
-        ScaffoldMessenger.of(context).showSnackBar(
+
+    ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(errorMessage),
         behavior: SnackBarBehavior.floating,
       ),
     );
+  } finally {
+    if (mounted) {
+      setState(() {
+        _isFinishing = false;
+      });
+    }
   }
 }
 

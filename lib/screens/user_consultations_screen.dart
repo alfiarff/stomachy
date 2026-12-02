@@ -6,7 +6,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
 import 'consultation_chat_screen.dart';
-import 'notification_screen.dart';
+import '../services/notification_service.dart';
 
 class UserConsultationsScreen extends StatefulWidget {
   final String searchQuery;
@@ -86,127 +86,9 @@ class _UserConsultationsScreenState extends State<UserConsultationsScreen> {
 
   Future<void> _syncStatuses() async {
     if (_syncing) return;
-
-    final user = FirebaseAuth.instance.currentUser;
-    if (user == null) return;
-
     _syncing = true;
-
     try {
-      final snapshot = await FirebaseFirestore.instance
-          .collection('consultations')
-          .where('userId', isEqualTo: user.uid)
-          .get();
-
-      for (final doc in snapshot.docs) {
-        final consultationRef = doc.reference;
-
-        final transition =
-            await FirebaseFirestore.instance.runTransaction<String?>(
-          (transaction) async {
-            final freshSnapshot =
-                await transaction.get(consultationRef);
-
-            if (!freshSnapshot.exists) return null;
-
-            final data = freshSnapshot.data() ?? {};
-
-            final status =
-                (data['status'] ?? '').toString().toLowerCase();
-
-            final startValue = data['consultationTimestamp'];
-
-            if (startValue is! Timestamp) return null;
-
-            final DateTime now = DateTime.now();
-            final DateTime startTime = startValue.toDate();
-
-            DateTime? endTime;
-            final endValue = data['consultationEndTimestamp'];
-
-            if (endValue is Timestamp) {
-              endTime = endValue.toDate();
-            } else {
-              final duration =
-                  (data['durationMinutes'] as num?)?.toInt() ?? 60;
-
-              endTime = startTime.add(
-                Duration(minutes: duration),
-              );
-            }
-
-            // Konsultasi belum dimulai.
-            if (now.isBefore(startTime)) return null;
-
-            // Konsultasi sudah melewati waktu selesai.
-            if (!now.isBefore(endTime)) {
-              if (status == 'booked' || status == 'active') {
-                transaction.update(consultationRef, {
-                  'status': 'completed',
-                  'updatedAt': FieldValue.serverTimestamp(),
-                });
-
-                return status == 'booked'
-                    ? 'started_and_completed'
-                    : 'completed';
-              }
-
-              return null;
-            }
-
-            // Konsultasi dimulai.
-            if (status == 'booked') {
-              transaction.update(consultationRef, {
-                'status': 'active',
-                'updatedAt': FieldValue.serverTimestamp(),
-              });
-
-              return 'started';
-            }
-
-            return null;
-          },
-        );
-
-        if (transition == null) continue;
-
-        final data = doc.data();
-
-        final doctorName =
-            (data['doctorName'] ?? 'Dokter').toString();
-
-        // Notifikasi ketika konsultasi dimulai.
-        if (transition == 'started' ||
-            transition == 'started_and_completed') {
-          try {
-            await AppNotification.create(
-              uid: user.uid,
-              type: 'consultation',
-              title: 'Waktunya Konsultasi!',
-              body:
-                  'Konsultasi dengan $doctorName sudah dimulai. Kamu bisa mulai chat sekarang.',
-            );
-          } catch (e) {
-            debugPrint('Notifikasi mulai gagal: $e');
-          }
-        }
-
-        // Notifikasi ketika konsultasi selesai.
-        if (transition == 'completed' ||
-            transition == 'started_and_completed') {
-          try {
-            await AppNotification.create(
-              uid: user.uid,
-              type: 'consultation',
-              title: 'Konsultasi Selesai',
-              body:
-                  'Konsultasi dengan $doctorName telah berakhir. Kamu masih bisa melihat riwayat chat.',
-            );
-          } catch (e) {
-            debugPrint('Notifikasi selesai gagal: $e');
-          }
-        }
-      }
+      await NotificationService.syncConsultationStatusesForCurrentUser();
     } catch (e) {
       debugPrint('Gagal memperbarui status konsultasi: $e');
     } finally {
@@ -296,79 +178,95 @@ class _UserConsultationsScreenState extends State<UserConsultationsScreen> {
       );
   }
 
+  String _formatDoctorName(String name) {
+    final trimmed = name.trim();
+    if (trimmed.isEmpty) return 'dr. Dokter';
+    final withoutPrefix = trimmed
+        .replaceFirst(RegExp(r'^(?:dr\.?\s+)+', caseSensitive: false), '')
+        .trim();
+    return withoutPrefix.isEmpty ? 'dr. Dokter' : 'dr. $withoutPrefix';
+  }
+
   bool _matchesSearch(Map<String, dynamic> data) {
     final query = widget.searchQuery.trim().toLowerCase();
     if (query.isEmpty) return true;
 
-    final doctorName = (data['doctorName'] ?? '').toString().toLowerCase();
+    final rawDoctorName = (data['doctorName'] ?? '').toString();
+    final doctorName = rawDoctorName.toLowerCase();
+    final formattedDoctorName = _formatDoctorName(rawDoctorName).toLowerCase();
     final specialty = (data['specialty'] ?? '').toString().toLowerCase();
     final day = (data['consultationDay'] ?? '').toString().toLowerCase();
     final time = (data['consultationTime'] ?? '').toString().toLowerCase();
 
     return doctorName.contains(query) ||
+        formattedDoctorName.contains(query) ||
         specialty.contains(query) ||
         day.contains(query) ||
         time.contains(query);
   }
 
   Widget _buildDoctorAvatar(String image) {
+    const double photoSize = 50;
+
+    Widget fallback() {
+      return Container(
+        width: photoSize,
+        height: photoSize,
+        decoration: const BoxDecoration(
+          shape: BoxShape.circle,
+          color: Color(0xFFF4E8DF),
+        ),
+        child: const Icon(Icons.person_rounded, size: 29, color: primaryBrown),
+      );
+    }
+
     if (image.startsWith('http')) {
       return Container(
-        width: 72,
-        height: 72,
+        width: photoSize,
+        height: photoSize,
         clipBehavior: Clip.antiAlias,
         decoration: const BoxDecoration(
           shape: BoxShape.circle,
-          color: Color(0xFFFFE3D1),
+          color: Color(0xFFF4E8DF),
         ),
         child: Image.network(
           image,
           fit: BoxFit.cover,
-          errorBuilder: (_, __, ___) =>
-              const Icon(Icons.person_rounded, size: 40, color: primaryBrown),
+          errorBuilder: (_, __, ___) => fallback(),
         ),
       );
     }
 
     if (image.isNotEmpty) {
       try {
+        final encoded = image.contains(',') ? image.split(',').last : image;
         return Container(
-          width: 72,
-          height: 72,
+          width: photoSize,
+          height: photoSize,
           clipBehavior: Clip.antiAlias,
           decoration: const BoxDecoration(
             shape: BoxShape.circle,
-            color: Color(0xFFFFE3D1),
+            color: Color(0xFFF4E8DF),
           ),
           child: Image.memory(
-            base64Decode(image),
+            base64Decode(encoded),
             fit: BoxFit.cover,
-            errorBuilder: (_, __, ___) =>
-                const Icon(Icons.person_rounded, size: 40, color: primaryBrown),
+            errorBuilder: (_, __, ___) => fallback(),
           ),
         );
       } catch (_) {}
     }
 
-    return Container(
-      width: 72,
-      height: 72,
-      decoration: const BoxDecoration(
-        shape: BoxShape.circle,
-        color: Color(0xFFFFE3D1),
-      ),
-      child: const Icon(Icons.person_rounded, size: 40, color: primaryBrown),
-    );
+    return fallback();
   }
 
- 
   Widget _buildCard(QueryDocumentSnapshot<Map<String, dynamic>> doc) {
     final data = doc.data();
     final status = (data['status'] ?? 'booked').toString().toLowerCase();
     final due = _isDue(data);
     final canChat = status == 'active' && due;
 
-    final doctorName = (data['doctorName'] ?? 'Dokter').toString();
+    final doctorName = _formatDoctorName((data['doctorName'] ?? 'Dokter').toString());
     final message = (data['lastMessage'] ?? '').toString().trim();
     final specialty = (data['specialty'] ?? 'Dokter Umum').toString();
     final day = (data['consultationDay'] ?? '').toString().trim();
@@ -395,7 +293,8 @@ class _UserConsultationsScreenState extends State<UserConsultationsScreen> {
       behavior: HitTestBehavior.opaque,
       onTap: () => _openChat(doc.id),
       child: Container(
-        height: 100,
+        width: double.infinity,
+        height: 84,
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
         decoration: BoxDecoration(
           color: Colors.white,
@@ -403,7 +302,7 @@ class _UserConsultationsScreenState extends State<UserConsultationsScreen> {
           boxShadow: [
             BoxShadow(
               color: Colors.black.withOpacity(0.05),
-              blurRadius: 7,
+              blurRadius: 6,
               offset: const Offset(0, 3),
             ),
           ],
@@ -413,7 +312,7 @@ class _UserConsultationsScreenState extends State<UserConsultationsScreen> {
             _buildDoctorAvatar(
               (data['doctorImage'] ?? '').toString(),
             ),
-            const SizedBox(width: 13),
+            const SizedBox(width: 14),
             Expanded(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -425,7 +324,7 @@ class _UserConsultationsScreenState extends State<UserConsultationsScreen> {
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
                       fontFamily: 'Nunito',
-                      fontSize: 13,
+                      fontSize: 12,
                       fontWeight: FontWeight.w800,
                       color: Colors.black,
                     ),
@@ -437,11 +336,11 @@ class _UserConsultationsScreenState extends State<UserConsultationsScreen> {
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
                       fontFamily: 'Nunito',
-                      fontSize: 10.5,
+                      fontSize: 11,
                       color: Colors.black,
                     ),
                   ),
-                  const SizedBox(height: 5),
+                  const SizedBox(height: 4),
                   Row(
                     children: [
                       Icon(
@@ -493,8 +392,8 @@ class _UserConsultationsScreenState extends State<UserConsultationsScreen> {
             ),
             const Icon(
               Icons.chevron_right_rounded,
-              size: 26,
-              color: primaryBrown,
+              size: 27,
+              color: Colors.black,
             ),
           ],
         ),
@@ -596,7 +495,7 @@ class _UserConsultationsScreenState extends State<UserConsultationsScreen> {
 
         return ListView.separated(
           physics: const ClampingScrollPhysics(),
-          padding: const EdgeInsets.fromLTRB(14, 0, 14, 90),
+          padding: const EdgeInsets.fromLTRB(14, 0, 14, 20),
           itemCount: docs.length,
           separatorBuilder: (_, __) => const SizedBox(height: 12),
           itemBuilder: (_, index) => _buildCard(docs[index]),

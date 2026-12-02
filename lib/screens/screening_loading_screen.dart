@@ -97,13 +97,13 @@ class _ScreeningLoadingScreenState extends State<ScreeningLoadingScreen> {
       // -----------------------------------------------------------
 
       final String heartBurn = _mapSymptom(
-        step2Value: widget.step2Answers['Sesak napas'],
-        frequency: widget.step3Answers['Sesak napas'],
+        step2Value: widget.step2Answers['Dada Panas'],
+        frequency: widget.step3Answers['Dada Panas'],
       );
 
       final String hbFrequency = _mapFrequency(
-        step2Value: widget.step2Answers['Sesak napas'],
-        frequency: widget.step3Answers['Sesak napas'],
+        step2Value: widget.step2Answers['Dada Panas'],
+        frequency: widget.step3Answers['Dada Panas'],
       );
 
       // -----------------------------------------------------------
@@ -695,7 +695,7 @@ class _ScreeningLoadingScreenState extends State<ScreeningLoadingScreen> {
                                             CrossAxisAlignment.start,
                                         children: [
                                           Text(
-                                            'Tahukah kamu?',
+                                            'Tahukah anda?',
                                             style: TextStyle(
                                               fontFamily: 'Nunito',
                                               fontSize: 13,

@@ -261,7 +261,7 @@ class ScreeningConfirmationScreen extends StatelessWidget {
     return _buildSummaryCard(
       title: 'Gejala dan Frekuensi',
       children: [
-        _buildSummaryRow('Sesak napas', step3Answers['Sesak napas'] ?? '-'),
+        _buildSummaryRow('Dada Panas', step3Answers['Dada Panas'] ?? '-'),
         _buildSummaryRow(
           'Asam lambung naik',
           step3Answers['Asam lambung naik'] ?? '-',

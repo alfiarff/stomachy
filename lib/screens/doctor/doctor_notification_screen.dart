@@ -22,6 +22,8 @@ class _DoctorNotificationScreenState extends State<DoctorNotificationScreen> {
 
   List<LocalNotification> _unread = [];
   List<LocalNotification> _read = [];
+  List<LocalNotification> _allNotifications = [];
+  Timer? _visibilityTimer;
 
   StreamSubscription<QuerySnapshot<Map<String, dynamic>>>?
       _notificationSubscription;
@@ -30,6 +32,23 @@ class _DoctorNotificationScreenState extends State<DoctorNotificationScreen> {
   void initState() {
     super.initState();
     _listenToNotifications();
+    _markNotificationsAsReadOnOpen();
+    _visibilityTimer = Timer.periodic(
+      const Duration(seconds: 10),
+      (_) => _applyVisibleNotifications(),
+    );
+  }
+
+  Future<void> _markNotificationsAsReadOnOpen() async {
+    final user = FirebaseAuth.instance.currentUser;
+    if (user == null || _markedAsReadOnOpen) return;
+    _markedAsReadOnOpen = true;
+    try {
+      await AppNotification.markAllAsRead(user.uid);
+    } catch (e) {
+      _markedAsReadOnOpen = false;
+      debugPrint('GAGAL MENandaI NOTIFIKASI DIBACA: $e');
+    }
   }
 
   // ===============================================================
@@ -52,7 +71,7 @@ class _DoctorNotificationScreenState extends State<DoctorNotificationScreen> {
         .limit(100)
         .snapshots()
         .listen(
-      (snapshot) async {
+      (snapshot) {
         final items = snapshot.docs
             .map((doc) => LocalNotification.fromMap({
                   ...doc.data(),
@@ -60,34 +79,8 @@ class _DoctorNotificationScreenState extends State<DoctorNotificationScreen> {
                 }))
             .toList();
 
-        final unread = items
-            .where((item) =>
-                !item.isRead && AppNotification.isFresh(item))
-            .toList();
-
-        final read = items
-            .where((item) =>
-                item.isRead || !AppNotification.isFresh(item))
-            .toList();
-
-        if (!mounted) return;
-        setState(() {
-          _unread = unread;
-          _read = read;
-          _isLoading = false;
-        });
-
-        // Tandai notifikasi yang sudah ada sebagai dibaca saat halaman dibuka.
-        // Flag mencegah proses ini berjalan berulang setiap snapshot berubah.
-        if (!_markedAsReadOnOpen) {
-          _markedAsReadOnOpen = true;
-          try {
-            await AppNotification.markAllAsRead(user.uid);
-          } catch (e) {
-            debugPrint('GAGAL MENANDAI NOTIFIKASI DIBACA: $e');
-            _markedAsReadOnOpen = false;
-          }
-        }
+        _allNotifications = items;
+        _applyVisibleNotifications();
       },
       onError: (Object error) {
         debugPrint('NOTIFIKASI DOKTER REALTIME ERROR: $error');
@@ -97,8 +90,49 @@ class _DoctorNotificationScreenState extends State<DoctorNotificationScreen> {
     );
   }
 
+  void _applyVisibleNotifications() {
+    final visibleItems = _allNotifications
+        .where((item) => item.isVisible)
+        .toList();
+
+    final unread = visibleItems
+        .where(AppNotification.isCountableUnread)
+        .toList();
+
+    final read = visibleItems
+        .where((item) => !AppNotification.isCountableUnread(item))
+        .toList();
+
+    if (!mounted) return;
+    setState(() {
+      _unread = unread;
+      _read = read;
+      _isLoading = false;
+    });
+  }
+
+  Future<void> _handleNotificationTap(LocalNotification item) async {
+    final user = FirebaseAuth.instance.currentUser;
+    if (user == null || item.isRead) return;
+
+    final index = _allNotifications.indexWhere((n) => n.id == item.id);
+    if (index != -1) {
+      _allNotifications[index] = _allNotifications[index].copyWith(
+        isRead: true,
+      );
+      _applyVisibleNotifications();
+    }
+
+    try {
+      await AppNotification.markAsRead(user.uid, item.id);
+    } catch (e) {
+      debugPrint('GAGAL MENandaI NOTIFIKASI DIBACA: $e');
+    }
+  }
+
   @override
   void dispose() {
+    _visibilityTimer?.cancel();
     _notificationSubscription?.cancel();
     super.dispose();
   }
@@ -165,6 +199,10 @@ class _DoctorNotificationScreenState extends State<DoctorNotificationScreen> {
 
   ({String emoji, Color bg}) _typeStyle(String type) {
     switch (type) {
+      case 'consultation':
+        return (emoji: '📅', bg: const Color(0xFFFFE8D8));
+
+      case 'pesan_pasien':
       case 'chat':
         return (emoji: '🧑‍🦰', bg: const Color(0xFFDFF2E4));
 
@@ -339,80 +377,84 @@ class _DoctorNotificationScreenState extends State<DoctorNotificationScreen> {
   }) {
     final style = _typeStyle(item.type);
 
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 13),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.08),
-            blurRadius: 5,
-            offset: const Offset(0, 3),
-          ),
-        ],
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          Container(
-            width: 42,
-            height: 42,
-            decoration: BoxDecoration(color: style.bg, shape: BoxShape.circle),
-            child: Center(
-              child: Text(style.emoji, style: const TextStyle(fontSize: 19)),
+    return InkWell(
+      onTap: () => _handleNotificationTap(item),
+      borderRadius: BorderRadius.circular(16),
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 13),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(16),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.08),
+              blurRadius: 5,
+              offset: const Offset(0, 3),
             ),
-          ),
+          ],
+        ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Container(
+              width: 42,
+              height: 42,
+              decoration: BoxDecoration(color: style.bg, shape: BoxShape.circle),
+              child: Center(
+                child: Text(style.emoji, style: const TextStyle(fontSize: 19)),
+              ),
+            ),
 
-          const SizedBox(width: 12),
+            const SizedBox(width: 12),
 
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  item.title,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontFamily: 'Nunito',
-                    fontSize: 13,
-                    fontWeight: isUnread ? FontWeight.w800 : FontWeight.w700,
-                    color: const Color(0xFF30221E),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    item.title,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontFamily: 'Nunito',
+                      fontSize: 13,
+                      fontWeight: isUnread ? FontWeight.w800 : FontWeight.w700,
+                      color: const Color(0xFF30221E),
+                    ),
                   ),
-                ),
 
-                const SizedBox(height: 3),
+                  const SizedBox(height: 3),
 
-                Text(
-                  item.body,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontFamily: 'Nunito',
-                    fontSize: 11.5,
-                    height: 1.25,
-                    fontWeight: isUnread ? FontWeight.w600 : FontWeight.w400,
-                    color: const Color(0xFF675B57),
+                  Text(
+                    item.body,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontFamily: 'Nunito',
+                      fontSize: 11.5,
+                      height: 1.25,
+                      fontWeight: isUnread ? FontWeight.w600 : FontWeight.w400,
+                      color: const Color(0xFF675B57),
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
 
-          const SizedBox(width: 10),
+            const SizedBox(width: 10),
 
-          Text(
-            _formatLabel(item.createdAt, isUnread: isUnread),
-            style: const TextStyle(
-              fontFamily: 'Nunito',
-              fontSize: 12,
-              fontWeight: FontWeight.w600,
-              color: Color(0xFF77716E),
+            Text(
+              _formatLabel(item.createdAt, isUnread: isUnread),
+              style: const TextStyle(
+                fontFamily: 'Nunito',
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
+                color: Color(0xFF77716E),
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

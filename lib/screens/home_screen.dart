@@ -3,6 +3,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import '../services/admin_content_service.dart';
 import 'admin/admin_article_detail_screen.dart';
+import 'dart:async';
 import 'dart:convert';
 
 import 'screening_screen.dart';
@@ -51,6 +52,7 @@ class _HomeScreenState extends State<HomeScreen> {
   void initState() {
     super.initState();
     _loadUserName();
+    unawaited(NotificationService.startChatWatcher());
   }
 
   // ===============================================================
@@ -177,7 +179,7 @@ class _HomeScreenState extends State<HomeScreen> {
               // JUDUL SECTION
               // =====================================================
               const Text(
-                'Apa yang ingin kamu lakukan saat ini?',
+                'Apa yang ingin anda lakukan saat ini?',
                 style: TextStyle(
                   fontFamily: 'Fredoka',
                   fontSize: 15,
@@ -1080,13 +1082,50 @@ class _NotificationBell extends StatefulWidget {
 
 class _NotificationBellState extends State<_NotificationBell> {
   int _unreadCount = 0;
+  List<LocalNotification> _latestItems = const <LocalNotification>[];
+  StreamSubscription<List<LocalNotification>>? _notificationSub;
+  Timer? _visibilityTimer;
 
   @override
   void initState() {
     super.initState();
-    _refreshCount();
+    _subscribeNotifications();
+    _visibilityTimer = Timer.periodic(
+      const Duration(seconds: 15),
+      (_) => _recomputeCount(),
+    );
 
     NotificationService.badgeSignal.addListener(_onBadgeSignal);
+  }
+
+  void _subscribeNotifications() {
+    final user = FirebaseAuth.instance.currentUser;
+    if (user == null) {
+      if (mounted) {
+        setState(() {
+          _latestItems = const <LocalNotification>[];
+          _unreadCount = 0;
+        });
+      }
+      return;
+    }
+
+    _notificationSub?.cancel();
+    _notificationSub = AppNotification.watchAll(user.uid).listen(
+      (items) {
+        _latestItems = items;
+        _recomputeCount();
+      },
+      onError: (_) {},
+    );
+  }
+
+  void _recomputeCount() {
+    final int count = _latestItems.where(AppNotification.isCountableUnread).length;
+    if (!mounted || count == _unreadCount) return;
+    setState(() {
+      _unreadCount = count;
+    });
   }
 
   void _onBadgeSignal() {
@@ -1095,6 +1134,8 @@ class _NotificationBellState extends State<_NotificationBell> {
 
   @override
   void dispose() {
+    _visibilityTimer?.cancel();
+    _notificationSub?.cancel();
     NotificationService.badgeSignal.removeListener(_onBadgeSignal);
     super.dispose();
   }
@@ -1105,6 +1146,7 @@ class _NotificationBellState extends State<_NotificationBell> {
     if (user == null) {
       if (mounted) {
         setState(() {
+          _latestItems = const <LocalNotification>[];
           _unreadCount = 0;
         });
       }

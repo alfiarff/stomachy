@@ -49,7 +49,10 @@ class _DoctorScreenState extends State<DoctorScreen> {
     }
 
     return doctors.where((doctor) {
-      return doctor.name.toLowerCase().contains(query) ||
+      final rawName = doctor.name.toLowerCase();
+      final formattedName = _formatDoctorName(doctor.name).toLowerCase();
+      return rawName.contains(query) ||
+          formattedName.contains(query) ||
           doctor.specialty.toLowerCase().contains(query);
     }).toList();
   }
@@ -310,6 +313,15 @@ class _DoctorScreenState extends State<DoctorScreen> {
     );
   }
 
+  String _formatDoctorName(String name) {
+    final trimmed = name.trim();
+    if (trimmed.isEmpty) return 'dr. Dokter';
+    final withoutPrefix = trimmed
+        .replaceFirst(RegExp(r'^(?:dr\.?\s+)+', caseSensitive: false), '')
+        .trim();
+    return withoutPrefix.isEmpty ? 'dr. Dokter' : 'dr. $withoutPrefix';
+  }
+
   Widget _buildDoctorCard(DoctorData doctor) {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
@@ -321,8 +333,8 @@ class _DoctorScreenState extends State<DoctorScreen> {
       },
       child: Container(
         width: double.infinity,
-        height: 80,
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+        height: 84,
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(19),
@@ -344,7 +356,7 @@ class _DoctorScreenState extends State<DoctorScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'dr. ${doctor.name}',
+                    _formatDoctorName(doctor.name),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
@@ -354,7 +366,7 @@ class _DoctorScreenState extends State<DoctorScreen> {
                       color: Colors.black,
                     ),
                   ),
-                  const SizedBox(height: 5),
+                  const SizedBox(height: 4),
                   Text(
                     doctor.specialty,
                     maxLines: 1,
@@ -368,7 +380,7 @@ class _DoctorScreenState extends State<DoctorScreen> {
                 ],
               ),
             ),
-            const Icon(Icons.chevron_right_rounded, size: 27, color: brown),
+            const Icon(Icons.chevron_right_rounded, size: 27, color: Colors.black),
           ],
         ),
       ),

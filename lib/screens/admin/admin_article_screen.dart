@@ -491,7 +491,7 @@ class _AdminArticleScreenState extends State<AdminArticleScreen> {
                 ),
                 const SizedBox(height: 7),
                 const Text(
-                  'Apakah Anda yakin ingin menghapus artikel ini?',
+                  'Apakah anda yakin ingin menghapus artikel ini?',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontFamily: 'Nunito',

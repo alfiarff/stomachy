@@ -49,7 +49,7 @@ class _DoctorPatientChatScreenState extends State<DoctorPatientChatScreen> {
       'time': '10:13',
     },
     {
-      'text': 'Baik, sudah berapa lama Anda mengalami keluhan ini?',
+      'text': 'Baik, sudah berapa lama anda mengalami keluhan ini?',
       'isDoctor': true,
       'time': '10:14',
     },

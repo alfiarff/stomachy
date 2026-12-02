@@ -114,18 +114,18 @@ class _ScreeningResultScreenState extends State<ScreeningResultScreen> {
 
   String get resultDescription {
     if (isRiskResult) {
-      return 'Berdasarkan jawaban yang kamu masukkan, terdapat pola '
+      return 'Berdasarkan jawaban yang anda masukkan, terdapat pola '
           'gejala yang sesuai dengan risiko Gastroesophageal '
           'Reflux Disease (GERD).';
     }
 
-    return 'Berdasarkan jawaban yang kamu masukkan, tidak ditemukan '
+    return 'Berdasarkan jawaban yang anda masukkan, tidak ditemukan '
         'pola gejala yang mengarah pada risiko Gastroesophageal '
         'Reflux Disease (GERD).';
   }
 
   String get adviceTitle =>
-      isRiskResult ? 'Saran untuk kamu' : 'Saran untuk tetap sehat';
+      isRiskResult ? 'Saran untuk anda' : 'Saran untuk tetap sehat';
 
   List<String> get adviceList {
     if (isRiskResult) {
@@ -165,8 +165,8 @@ class _ScreeningResultScreenState extends State<ScreeningResultScreen> {
     final answers = widget.step2Answers;
 
     if (answers != null) {
-      if (answers['Sesak napas'] == true) {
-        complaints.add('Sesak napas');
+      if (answers['Dada Panas'] == true) {
+        complaints.add('Dada Panas');
       }
 
       if (answers['Asam lambung naik'] == true) {
@@ -195,7 +195,7 @@ class _ScreeningResultScreenState extends State<ScreeningResultScreen> {
     final answers = widget.step2Answers;
 
     if (answers != null) {
-      if (answers['Sesak napas'] == true) count++;
+      if (answers['Dada Panas'] == true) count++;
       if (answers['Asam lambung naik'] == true) count++;
       if (answers['Nyeri dada atau ulu hati'] == true) {
         count++;
@@ -578,7 +578,7 @@ class _ScreeningResultScreenState extends State<ScreeningResultScreen> {
       TextSpan(
         style: baseStyle,
         children: [
-          const TextSpan(text: 'Kamu '),
+          const TextSpan(text: 'anda '),
           TextSpan(
             text: isRiskResult ? 'BERISIKO' : 'TIDAK BERISIKO',
             style: TextStyle(

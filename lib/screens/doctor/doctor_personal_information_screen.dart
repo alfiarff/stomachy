@@ -396,7 +396,7 @@ class _DoctorPersonalInformationScreenState
       // SIMPAN INFORMASI DOKTER
       //
       // STATUS TIDAK DIUBAH DARI HALAMAN INI.
-      // STATUS HANYA DIUBAH DARI BERANDA.
+      // STATUS HANYA DIUBAH DARI BERanda.
       // ===========================================================
       await FirebaseFirestore.instance.collection('users').doc(user.uid).set({
         'name': nameController.text.trim(),

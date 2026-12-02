@@ -7,7 +7,7 @@ import 'login_screen.dart';
 // ===============================================================
 // ASSET MASKOT
 // ===============================================================
-// Kalau kamu punya file maskot terpisah (tanpa tulisan logo),
+// Kalau anda punya file maskot terpisah (tanpa tulisan logo),
 // ganti path di bawah ini, contoh:
 // 'assets/images/maskot_stomachy.png'
 
@@ -719,7 +719,7 @@ class _LandingPageOneState extends State<_LandingPageOne>
         style: baseStyle,
         children: const [
           TextSpan(
-            text: 'STOMACHY bantu kamu memantau risiko GERD melalui cek skrining oleh AI, edukasi mingguan, dan konsultasi dokter ',
+            text: 'STOMACHY bantu anda memantau risiko GERD melalui cek skrining oleh AI, edukasi mingguan, dan konsultasi dokter ',
           ),
           TextSpan(
             text: 'semuanya dalam satu aplikasi.',
@@ -1002,7 +1002,7 @@ class _LandingPageTwoState extends State<_LandingPageTwo>
             size: size,
             order: 5,
             emoji: '🩺',
-            title: 'Konsultasi dengan Dokter',
+            title: 'Chat dengan Dokter',
             description: 'Tanya langsung ke dokter jika hasil skrining perlu tindak lanjut.',
           ),
 

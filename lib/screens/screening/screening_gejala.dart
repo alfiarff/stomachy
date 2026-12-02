@@ -24,9 +24,9 @@ class ScreeningGejala extends StatelessWidget {
     return Column(
       children: [
         _buildFrequencyCard(
-          title: 'Sesak napas',
+          title: 'Dada Panas',
           question:
-              'Seberapa sering kamu merasakan sesak napas atau kesulitan saat bernapas?',
+              'Seberapa sering anda merasakan sensasi panas atau terbakar di area dada?',
         ),
 
         const SizedBox(height: 15),
@@ -34,7 +34,7 @@ class ScreeningGejala extends StatelessWidget {
         _buildFrequencyCard(
           title: 'Asam lambung naik',
           question:
-              'Seberapa sering kamu merasakan asam atau rasa pahit naik ke tenggorokan?',
+              'Seberapa sering anda merasakan asam atau rasa pahit naik ke tenggorokan?',
         ),
 
         const SizedBox(height: 15),
@@ -42,7 +42,7 @@ class ScreeningGejala extends StatelessWidget {
         _buildFrequencyCard(
           title: 'Nyeri dada atau ulu hati',
           question:
-              'Seberapa sering kamu merasakan nyeri atau tidak nyaman di dada atau ulu hati?',
+              'Seberapa sering anda merasakan nyeri atau tidak nyaman di dada atau ulu hati?',
         ),
       ],
     );
@@ -128,7 +128,7 @@ class ScreeningGejala extends StatelessWidget {
   }
 
   // ============================================================
-  // PILIHAN RADIO DENGAN TANDA CENTANG
+  // PILIHAN RADIO DENGAN Tanda CENTANG
   // ============================================================
 
   Widget _buildFrequencyOption({

@@ -78,7 +78,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
       return;
     }
 
-    // BERANDA
+    // BERanda
     if (index == 0) {
       Navigator.pushReplacement(
         context,

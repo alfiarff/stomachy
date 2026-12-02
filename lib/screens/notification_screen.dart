@@ -72,6 +72,7 @@ class AppNotification {
     String? notificationId,
     bool respectSetting = true,
     bool overwriteExisting = false,
+    bool isRead = false,
   }) async {
     if (uid.isEmpty || title.trim().isEmpty) return;
 
@@ -94,8 +95,15 @@ class AppNotification {
           : collection.doc();
 
       // Mencegah notifikasi dengan ID yang sama tersimpan dua kali.
-      if (hasCustomId && !overwriteExisting && (await doc.get()).exists) {
-        return;
+      bool existingIsRead = isRead;
+      if (hasCustomId) {
+        final existing = await doc.get();
+        if (existing.exists) {
+          if (!overwriteExisting) {
+            return;
+          }
+          existingIsRead = existing.data()?['isRead'] == true;
+        }
       }
 
       await doc.set({
@@ -108,16 +116,13 @@ class AppNotification {
           createdAt ?? DateTime.now(),
         ),
         if (visibleAt != null) 'visibleAt': Timestamp.fromDate(visibleAt),
-        'isRead': false,
+        'isRead': existingIsRead,
       });
 
       debugPrint('NOTIFIKASI TERSIMPAN DI FIRESTORE: $title');
 
-      // Perbarui badge khusus notifikasi booking.
-      // Mekanisme notifikasi chat tetap dipertahankan.
-      if (type == 'consultation') {
-        NotificationService.badgeSignal.value++;
-      }
+      // Perbarui badge lonceng saat ada notifikasi baru.
+      NotificationService.notifyBadgeChanged();
     } catch (e) {
       debugPrint('NOTIFIKASI CREATE ERROR: $e');
       rethrow;
@@ -144,25 +149,162 @@ class AppNotification {
         .toList();
   }
 
+  static Stream<List<LocalNotification>> watchAll(String uid) {
+    return _notifications(uid)
+        .orderBy('createdAt', descending: true)
+        .limit(100)
+        .snapshots()
+        .map(
+          (snapshot) => snapshot.docs
+              .map(
+                (doc) => LocalNotification.fromMap({
+                  ...doc.data(),
+                  'id': doc.id,
+                }),
+              )
+              .toList(),
+        );
+  }
+
   static bool isFresh(LocalNotification item) {
     return item.createdAt.isAfter(
       DateTime.now().subtract(freshWindow),
     );
   }
 
+  static bool isCountableUnread(LocalNotification item) {
+    return !item.isRead && item.isVisible && isFresh(item);
+  }
+
   static Future<int> getRecentUnreadCount(String uid) async {
     final items = await getAll(uid);
 
-    return items
-        .where((item) => !item.isRead && isFresh(item))
-        .length;
+    return items.where(isCountableUnread).length;
+  }
+
+  static Future<void> markAsRead(String uid, String notificationId) async {
+    if (uid.isEmpty || notificationId.trim().isEmpty) return;
+
+    await _notifications(uid).doc(notificationId).update({'isRead': true});
+    NotificationService.notifyBadgeChanged();
+  }
+
+  static Future<void> markConsultationChatNotificationsAsRead(
+    String uid,
+    String consultationId,
+  ) async {
+    if (uid.isEmpty || consultationId.trim().isEmpty) return;
+
+    final unreadSnapshot = await _notifications(uid)
+        .where('isRead', isEqualTo: false)
+        .get();
+
+    if (unreadSnapshot.docs.isEmpty) return;
+
+    final List<QueryDocumentSnapshot<Map<String, dynamic>>> docsToMark = [];
+    final List<QueryDocumentSnapshot<Map<String, dynamic>>> legacyCandidates = [];
+
+    for (final doc in unreadSnapshot.docs) {
+      final data = doc.data();
+      final type = (data['type'] ?? '').toString().trim().toLowerCase();
+      final bool isChatType =
+          type == 'pesan_pasien' || type == 'chat' || doc.id.startsWith('chat_');
+      if (!isChatType) continue;
+
+      final contentId = (data['contentId'] ?? '').toString().trim();
+      if (contentId == consultationId) {
+        docsToMark.add(doc);
+      } else if (contentId.isEmpty && doc.id.startsWith('chat_')) {
+        legacyCandidates.add(doc);
+      }
+    }
+
+    if (legacyCandidates.isNotEmpty) {
+      final messagesSnap = await _db
+          .collection('consultations')
+          .doc(consultationId)
+          .collection('messages')
+          .get();
+      final messageIds = messagesSnap.docs.map((d) => d.id).toSet();
+      for (final doc in legacyCandidates) {
+        final messageId = doc.id.substring('chat_'.length);
+        if (messageIds.contains(messageId)) {
+          docsToMark.add(doc);
+        }
+      }
+    }
+
+    if (docsToMark.isEmpty) return;
+
+    for (var start = 0; start < docsToMark.length; start += 450) {
+      final batch = _db.batch();
+      final end = (start + 450 < docsToMark.length)
+          ? start + 450
+          : docsToMark.length;
+      for (var i = start; i < end; i++) {
+        batch.update(docsToMark[i].reference, {'isRead': true});
+      }
+      await batch.commit();
+    }
+
+    NotificationService.notifyBadgeChanged();
+  }
+
+  static Future<void> deletePendingConsultationReminders(
+    String uid,
+    String consultationId,
+  ) async {
+    if (uid.isEmpty || consultationId.trim().isEmpty) return;
+
+    final now = DateTime.now();
+    final candidateIds = <String>[
+      'consultation_${consultationId}_reminder_before_start',
+      'consultation_${consultationId}_started',
+      'consultation_${consultationId}_reminder_before_end',
+      'consultation_${consultationId}_reminder_0',
+      'consultation_${consultationId}_reminder_1',
+      'consultation_${consultationId}_reminder_2',
+      'consultation_${consultationId}_reminder_3',
+    ];
+
+    final batch = _db.batch();
+    bool hasDeletes = false;
+
+    for (final id in candidateIds) {
+      final ref = _notifications(uid).doc(id);
+      final snap = await ref.get();
+      if (!snap.exists) continue;
+
+      final data = snap.data() ?? {};
+      final rawVisibleAt = data['visibleAt'];
+      final DateTime? visibleAt = rawVisibleAt is Timestamp
+          ? rawVisibleAt.toDate()
+          : (rawVisibleAt != null
+              ? DateTime.tryParse(rawVisibleAt.toString())
+              : null);
+
+      final bool isLegacyEndReminder =
+          id == 'consultation_${consultationId}_reminder_3';
+      if (isLegacyEndReminder ||
+          (visibleAt != null && visibleAt.isAfter(now))) {
+        batch.delete(ref);
+        hasDeletes = true;
+      }
+    }
+
+    if (hasDeletes) {
+      await batch.commit();
+      NotificationService.notifyBadgeChanged();
+    }
   }
 
   // ===============================================================
-  // TANDAI SEMUA DIBACA
+  // TandaI SEMUA DIBACA
   // ===============================================================
 
   static Future<void> markAllAsRead(String uid) async {
+    if (uid.isEmpty) return;
+
     final snapshot = await _notifications(uid)
         .where('isRead', isEqualTo: false)
         .get();
@@ -176,6 +318,8 @@ class AppNotification {
           : DateTime.tryParse(rawVisibleAt.toString());
       return visibleAt == null || !visibleAt.isAfter(now);
     }).toList();
+
+    if (visibleDocs.isEmpty) return;
 
     for (var start = 0; start < visibleDocs.length; start += 450) {
       final batch = _db.batch();
@@ -193,6 +337,8 @@ class AppNotification {
 
       await batch.commit();
     }
+
+    NotificationService.notifyBadgeChanged();
   }
 
   // ===============================================================
@@ -315,6 +461,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
   final Color accentBrown = const Color(0xFFB9543A);
 
   bool _isLoading = true;
+  bool _markedAsReadOnOpen = false;
 
   List<LocalNotification> _unread = [];
   List<LocalNotification> _read = [];
@@ -334,6 +481,18 @@ class _NotificationScreenState extends State<NotificationScreen> {
       const Duration(seconds: 10),
       (_) => _applyVisibleNotifications(),
     );
+  }
+
+  Future<void> _markNotificationsAsReadOnOpen() async {
+    final user = FirebaseAuth.instance.currentUser;
+    if (user == null || _markedAsReadOnOpen) return;
+    _markedAsReadOnOpen = true;
+    try {
+      await AppNotification.markAllAsRead(user.uid);
+    } catch (e) {
+      _markedAsReadOnOpen = false;
+      debugPrint('NOTIFIKASI MARK ALL AS READ ERROR: $e');
+    }
   }
 
   // ===============================================================
@@ -465,19 +624,27 @@ class _NotificationScreenState extends State<NotificationScreen> {
   }
 
   // ===============================================================
-  // TANDAI NOTIFIKASI DIBACA SAAT HALAMAN DIBUKA
+  // TandaI NOTIFIKASI DIBACA SAAT DIKLIK
   // ===============================================================
 
-  Future<void> _markNotificationsAsReadOnOpen() async {
+  Future<void> _handleNotificationTap(LocalNotification item) async {
     final user = FirebaseAuth.instance.currentUser;
-
-    if (user == null) return;
-
-    try {
-      await AppNotification.markAllAsRead(user.uid);
-    } catch (e) {
-      debugPrint('NOTIFIKASI MARK AS READ ERROR: $e');
+    if (user != null && !item.isRead) {
+      final index = _allNotifications.indexWhere((n) => n.id == item.id);
+      if (index != -1) {
+        _allNotifications[index] = _allNotifications[index].copyWith(
+          isRead: true,
+        );
+        _applyVisibleNotifications();
+      }
+      try {
+        await AppNotification.markAsRead(user.uid, item.id);
+      } catch (e) {
+        debugPrint('NOTIFIKASI MARK AS READ ERROR: $e');
+      }
     }
+
+    await _openNotificationContent(item);
   }
 
   // ===============================================================
@@ -531,11 +698,11 @@ class _NotificationScreenState extends State<NotificationScreen> {
         .toList();
 
     final unread = visibleItems
-        .where((item) => !item.isRead && AppNotification.isFresh(item))
+        .where(AppNotification.isCountableUnread)
         .toList();
 
     final read = visibleItems
-        .where((item) => item.isRead || !AppNotification.isFresh(item))
+        .where((item) => !AppNotification.isCountableUnread(item))
         .toList();
 
     if (!mounted) return;
@@ -572,10 +739,6 @@ class _NotificationScreenState extends State<NotificationScreen> {
 
       _allNotifications = items;
       _applyVisibleNotifications();
-
-      if (!mounted) return;
-
-      await AppNotification.markAllAsRead(user.uid);
     } catch (e) {
       debugPrint('NOTIFIKASI LOAD ERROR: $e');
 
@@ -854,7 +1017,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
     final style = _typeStyle(item.type);
 
     return InkWell(
-      onTap: () => _openNotificationContent(item),
+      onTap: () => _handleNotificationTap(item),
       borderRadius: BorderRadius.circular(16),
       child: Container(
         width: double.infinity,

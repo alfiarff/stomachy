@@ -29,7 +29,7 @@ class _AboutStomachyScreenState extends State<AboutStomachyScreen> {
       return;
     }
 
-    // BERANDA
+    // BERanda
     if (index == 0) {
       Navigator.pushReplacement(
         context,

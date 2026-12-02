@@ -384,7 +384,7 @@ class _GrafikScreenState extends State<GrafikScreen> {
                     SizedBox(height: 2),
 
                     Text(
-                      'Lihat perubahan hasil skrining kamu dari waktu ke waktu.',
+                      'Lihat perubahan hasil skrining anda dari waktu ke waktu.',
                       style: TextStyle(
                         fontFamily: 'Nunito',
                         fontSize: 11,

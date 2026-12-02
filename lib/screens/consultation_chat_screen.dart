@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'dart:typed_data';
@@ -31,10 +32,12 @@ class ConsultationChatScreen extends StatefulWidget {
 
 class _ConsultationChatScreenState extends State<ConsultationChatScreen> {
   final TextEditingController messageController = TextEditingController();
+  final FocusNode _messageFocusNode = FocusNode();
 
   final ScrollController scrollController = ScrollController();
 
   bool _isSending = false;
+  bool _isMarkingAsRead = false;
 
   int _lastMessageCount = -1;
 
@@ -42,6 +45,12 @@ class _ConsultationChatScreenState extends State<ConsultationChatScreen> {
   bool _isCompleted = false;
   bool _statusLoaded = false;
   String _consultationDateText = '';
+  DateTime? _consultationEndTime;
+  Map<String, dynamic> _consultationData = const <String, dynamic>{};
+  late final Stream<QuerySnapshot<Map<String, dynamic>>> _messagesStream;
+  StreamSubscription<DocumentSnapshot<Map<String, dynamic>>>?
+      _consultationSubscription;
+  Timer? _endTimeTimer;
 
   // ===============================================================
   // NOTIFIKASI CHAT
@@ -67,194 +76,165 @@ class _ConsultationChatScreenState extends State<ConsultationChatScreen> {
   void initState() {
     super.initState();
 
+    NotificationService.activeChatConsultationId = widget.consultationId;
+    _messagesStream = FirebaseFirestore.instance
+        .collection('consultations')
+        .doc(widget.consultationId)
+        .collection('messages')
+        .orderBy('createdAt', descending: false)
+        .snapshots();
+
     _markAsRead();
 
-    _loadConsultationStatus();
+    _listenToConsultationStatus();
+    _endTimeTimer = Timer.periodic(
+      const Duration(seconds: 15),
+      (_) => _checkScheduledCompletion(),
+    );
   }
 
   // ===============================================================
   // MARK CHAT AS READ
   // ===============================================================
 
+  Future<void> _markAsRead() async {
+    if (_isMarkingAsRead) return;
+    final User? currentUser = FirebaseAuth.instance.currentUser;
 
-Future<void> _markAsRead() async {
-  final User? currentUser = FirebaseAuth.instance.currentUser;
+    if (currentUser == null) return;
 
-  if (currentUser == null) return;
-
-  try {
-    final FirebaseFirestore db = FirebaseFirestore.instance;
-
-    // 1. Tandai pesan konsultasi user sudah dibaca.
-    final DocumentReference<Map<String, dynamic>> consultationRef =
-        db.collection('consultations').doc(widget.consultationId);
-
-    await consultationRef.set({
-      'unreadForUser': 0,
-      'lastReadByUserAt': FieldValue.serverTimestamp(),
-    }, SetOptions(merge: true));
-
-    // 2. Ambil semua pesan dalam konsultasi ini.
-    final QuerySnapshot<Map<String, dynamic>> messagesSnapshot =
-        await consultationRef.collection('messages').get();
-
-    // 3. Cari notifikasi balasan dokter yang terkait dengan pesan.
-    final CollectionReference<Map<String, dynamic>> notificationsRef =
-        db
-            .collection('users')
-            .doc(currentUser.uid)
-            .collection('notifications');
-
-    WriteBatch batch = db.batch();
-    int batchCount = 0;
-
-    for (final messageDoc in messagesSnapshot.docs) {
-      final Map<String, dynamic> messageData = messageDoc.data();
-
-      final String senderId =
-          (messageData['senderId'] ?? '').toString();
-
-      final String senderRole = (messageData['senderRole'] ?? '')
-          .toString()
-          .trim()
-          .toLowerCase();
-
-      // Hanya tandai notifikasi dari pesan dokter,
-      // bukan pesan yang dikirim oleh user sendiri.
-      final bool isDoctorMessage =
-          (senderRole == 'doctor' || senderRole == 'dokter') &&
-          senderId != currentUser.uid;
-
-      if (!isDoctorMessage) continue;
-
-      // Sesuai format ID notifikasi pada kode chat user:
-      // chat_<messageId>
-      final DocumentReference<Map<String, dynamic>> notificationRef =
-          notificationsRef.doc('chat_${messageDoc.id}');
-
-      final notificationSnapshot = await notificationRef.get();
-
-      if (!notificationSnapshot.exists) continue;
-
-      final notificationData = notificationSnapshot.data();
-
-      if (notificationData == null ||
-          notificationData['isRead'] == true) {
-        continue;
-      }
-
-      batch.update(notificationRef, {
-        'isRead': true,
-      });
-
-      batchCount++;
-
-      // Firestore membatasi maksimal 500 operasi per batch.
-      if (batchCount == 450) {
-        await batch.commit();
-        batch = db.batch();
-        batchCount = 0;
-      }
-    }
-
-    // Simpan sisa perubahan notifikasi.
-    if (batchCount > 0) {
-      await batch.commit();
-    }
-
-    debugPrint(
-      'Chat dibaca. Notifikasi balasan dokter berhasil diperbarui.',
-    );
-  } catch (e) {
-    debugPrint('Gagal menandai chat sebagai dibaca: $e');
-  }
-}
-
-  // ===============================================================
-  // CEK CHAT AKTIF
-  // ===============================================================
-
-  Future<bool> _isChatActive() async {
+    _isMarkingAsRead = true;
     try {
-      final doc = await FirebaseFirestore.instance
+      await FirebaseFirestore.instance
           .collection('consultations')
           .doc(widget.consultationId)
-          .get();
-
-      return (doc.data()?['status'] ?? '').toString().toLowerCase() == 'active';
-    } catch (_) {
-      return false;
+          .set({
+        'unreadForUser': 0,
+        'lastReadByUserAt': FieldValue.serverTimestamp(),
+      }, SetOptions(merge: true));
+      await AppNotification.markConsultationChatNotificationsAsRead(
+        currentUser.uid,
+        widget.consultationId,
+      );
+    } catch (e) {
+      debugPrint('Gagal menandai chat sebagai dibaca: $e');
+    } finally {
+      _isMarkingAsRead = false;
     }
   }
 
-  // ===============================================================
-  // LOAD STATUS KONSULTASI
-  // ===============================================================
+  DateTime? _resolveEndTime(Map<String, dynamic> data) {
+    final endValue = data['consultationEndTimestamp'];
+    if (endValue is Timestamp) return endValue.toDate();
+    final startValue = data['consultationTimestamp'];
+    if (startValue is! Timestamp) return null;
+    final duration = (data['durationMinutes'] as num?)?.toInt() ?? 60;
+    return startValue.toDate().add(Duration(minutes: duration));
+  }
 
-  Future<void> _loadConsultationStatus() async {
-    try {
-      final doc = await FirebaseFirestore.instance
-          .collection('consultations')
-          .doc(widget.consultationId)
-          .get();
-
-      if (!mounted) return;
-
-      final status = (doc.data()?['status'] ?? '').toString().toLowerCase();
-
-      final ts = doc.data()?['consultationTimestamp'];
-
-      String dateText = '';
-
-      if (ts is Timestamp) {
-        final d = ts.toDate();
-
-        final date =
-            '${d.year.toString().padLeft(4, '0')}-'
-            '${d.month.toString().padLeft(2, '0')}-'
-            '${d.day.toString().padLeft(2, '0')}';
-
-        final time = widget.selectedTime.trim().replaceAll(' WIB', '');
-
-        if (time.isNotEmpty) {
-          dateText = '$date • $time WIB';
-        }
-      }
-
-      setState(() {
-        _isCompleted = status == 'completed';
-        _consultationDateText = dateText;
-        _statusLoaded = true;
-      });
-    } catch (_) {
+  void _checkScheduledCompletion() {
+    final endTime = _consultationEndTime;
+    if (endTime == null || _isCompleted) return;
+    if (!DateTime.now().isBefore(endTime)) {
       if (mounted) {
         setState(() {
-          _statusLoaded = true;
+          _isCompleted = true;
         });
       }
+      unawaited(NotificationService.syncConsultationStatusesForCurrentUser());
     }
+  }
+
+  // ===============================================================
+  // PANTAU STATUS KONSULTASI REALTIME
+  // ===============================================================
+
+  void _listenToConsultationStatus() {
+    _consultationSubscription?.cancel();
+    _consultationSubscription = FirebaseFirestore.instance
+        .collection('consultations')
+        .doc(widget.consultationId)
+        .snapshots()
+        .listen(
+      (doc) {
+        if (!mounted) return;
+        final data = doc.data() ?? <String, dynamic>{};
+        final status = (data['status'] ?? '').toString().trim().toLowerCase();
+        final ts = data['consultationTimestamp'];
+        final endTime = _resolveEndTime(data);
+
+        String dateText = '';
+        if (ts is Timestamp) {
+          final d = ts.toDate();
+          final date =
+              '${d.year.toString().padLeft(4, '0')}-'
+              '${d.month.toString().padLeft(2, '0')}-'
+              '${d.day.toString().padLeft(2, '0')}';
+          final time = widget.selectedTime.trim().replaceAll(' WIB', '');
+          if (time.isNotEmpty) {
+            dateText = '$date • $time WIB';
+          }
+        }
+
+        final bool expired =
+            endTime != null && !DateTime.now().isBefore(endTime);
+        final bool completed = status == 'completed' ||
+            status == 'selesai' ||
+            status == 'done' ||
+            expired;
+
+        _consultationData = data;
+        _consultationEndTime = endTime;
+
+        if (!_statusLoaded ||
+            _isCompleted != completed ||
+            _consultationDateText != dateText) {
+          setState(() {
+            _isCompleted = completed;
+            _consultationDateText = dateText;
+            _statusLoaded = true;
+          });
+        }
+
+        if (status == 'active' &&
+            ((data['unreadForUser'] as num?)?.toInt() ?? 0) > 0) {
+          unawaited(_markAsRead());
+        } else if (expired && status != 'completed') {
+          unawaited(
+            NotificationService.syncConsultationStatusesForCurrentUser(),
+          );
+        } else if (status == 'completed') {
+          unawaited(
+            NotificationService.handleConsultationCompleted(
+              consultationId: widget.consultationId,
+              consultationData: data,
+            ),
+          );
+        }
+      },
+      onError: (_) {
+        if (mounted && !_statusLoaded) {
+          setState(() {
+            _statusLoaded = true;
+          });
+        }
+      },
+    );
   }
 
   @override
   void dispose() {
+    if (NotificationService.activeChatConsultationId == widget.consultationId) {
+      NotificationService.activeChatConsultationId = null;
+    }
+    _endTimeTimer?.cancel();
+    _consultationSubscription?.cancel();
+    _messageFocusNode.dispose();
     messageController.dispose();
 
     scrollController.dispose();
 
     super.dispose();
-  }
-
-  // ===============================================================
-  // STREAM PESAN
-  // ===============================================================
-
-  Stream<QuerySnapshot<Map<String, dynamic>>> _messageStream() {
-    return FirebaseFirestore.instance
-        .collection('consultations')
-        .doc(widget.consultationId)
-        .collection('messages')
-        .orderBy('createdAt', descending: false)
-        .snapshots();
   }
 
   // ===============================================================
@@ -327,75 +307,23 @@ Future<void> _markAsRead() async {
         continue;
       }
 
-      // Tandai SEBELUM membuat notif supaya jika ada rebuild
-      // saat proses berjalan, pesan ini tidak dibuat ulang.
       _notifiedDoctorMessageIds.add(doc.id);
 
-      // -----------------------------------------------------------
-      // CEgah notifikasi dobel dengan Global Chat Watcher.
-      //
-      // Jika watcher sudah memproses pesan ini (atau sebaliknya,
-      // layar chat memproses lebih dulu), pesan yang sama tidak
-      // akan pernah membuat dua notifikasi.
-      // -----------------------------------------------------------
+      final Map<String, dynamic> consultationMeta =
+          _consultationData.isNotEmpty
+              ? _consultationData
+              : <String, dynamic>{
+                  'doctorName': widget.doctorName,
+                };
 
-      if (!NotificationService.registerChatMessageIfNew(doc.id)) {
-        continue;
-      }
-
-      _createDoctorMessageNotification(messageId: doc.id, message: message);
-    }
-  }
-
-  // ===============================================================
-  // BUAT NOTIFIKASI BALASAN DOKTER
-  // ===============================================================
-
-  Future<void> _createDoctorMessageNotification({
-    required String messageId,
-    required String message,
-  }) async {
-    final User? currentUser = FirebaseAuth.instance.currentUser;
-
-    if (currentUser == null) return;
-
-    try {
-      final String doctorName = widget.doctorName.trim().isEmpty
-          ? 'Dokter'
-          : widget.doctorName.trim();
-
-      // -----------------------------------------------------------
-      // 1. NOTIFIKASI POPUP HP
-      // -----------------------------------------------------------
-
-      await NotificationService.showDoctorReply(
-        messageId: messageId,
-        doctorName: doctorName,
-        message: message,
+      unawaited(
+        NotificationService.processIncomingChatMessage(
+          messageId: doc.id,
+          messageData: data,
+          consultationId: widget.consultationId,
+          consultationData: consultationMeta,
+        ),
       );
-
-      // -----------------------------------------------------------
-      // 2. SIMPAN KE RIWAYAT NOTIFIKASI DALAM APLIKASI
-      //
-      // notificationId harus sama dengan yang dipakai watcher
-      // ('chat_$messageId') supaya AppNotification bisa mencegah
-      // entri dobel untuk pesan yang sama.
-      // -----------------------------------------------------------
-
-      await AppNotification.create(
-        uid: currentUser.uid,
-        type: 'chat',
-        title: 'Dokter Membalas Pesanmu',
-        body: '$doctorName: "$message"',
-        notificationId: 'chat_$messageId',
-      );
-
-      debugPrint(
-        'NOTIFIKASI CHAT USER: Dokter membalas pesan '
-        '(messageId: $messageId)',
-      );
-    } catch (e) {
-      debugPrint('NOTIFIKASI CHAT USER ERROR: $e');
     }
   }
 
@@ -427,10 +355,11 @@ Future<void> _markAsRead() async {
 
             Expanded(
               child: StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
-                stream: _messageStream(),
+                stream: _messagesStream,
 
                 builder: (context, snapshot) {
-                  if (snapshot.connectionState == ConnectionState.waiting) {
+                  if (snapshot.connectionState == ConnectionState.waiting &&
+                      !snapshot.hasData) {
                     return const Center(
                       child: CircularProgressIndicator(
                         color: Color(0xFFB65339),
@@ -463,11 +392,16 @@ Future<void> _markAsRead() async {
 
                   if (shouldScroll) {
                     WidgetsBinding.instance.addPostFrameCallback((_) {
-                      if (!mounted || !scrollController.hasClients) {
-                        return;
+                      if (!mounted) return;
+                      if (scrollController.hasClients) {
+                        _scrollToBottom();
                       }
-
-                      _scrollToBottom();
+                      if (!_isCompleted &&
+                          messages.isNotEmpty &&
+                          (messages.last.data()['senderId'] ?? '').toString() !=
+                              FirebaseAuth.instance.currentUser?.uid) {
+                        _markAsRead();
+                      }
                     });
                   }
 
@@ -1069,6 +1003,7 @@ Future<void> _markAsRead() async {
           Expanded(
             child: TextField(
               controller: messageController,
+              focusNode: _messageFocusNode,
 
               textInputAction: TextInputAction.send,
 
@@ -1230,7 +1165,7 @@ Future<void> _markAsRead() async {
   Future<void> _sendMessage() async {
     final String message = messageController.text.trim();
 
-    if (message.isEmpty) {
+    if (message.isEmpty || _isCompleted) {
       return;
     }
 
@@ -1240,51 +1175,81 @@ Future<void> _markAsRead() async {
       return;
     }
 
-    if (!await _isChatActive()) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Belum waktunya konsultasi.')),
-        );
-      }
-
-      return;
-    }
-
     setState(() => _isSending = true);
 
     try {
+      final FirebaseFirestore db = FirebaseFirestore.instance;
       final DocumentReference<Map<String, dynamic>> consultationReference =
-          FirebaseFirestore.instance
-              .collection('consultations')
-              .doc(widget.consultationId);
+          db.collection('consultations').doc(widget.consultationId);
+      final DocumentReference<Map<String, dynamic>> messageRef =
+          consultationReference.collection('messages').doc();
 
-      final DocumentReference<Map<String, dynamic>> messageDoc =
-          await consultationReference.collection('messages').add({
-            'senderId': user.uid,
-            'senderRole': 'user',
-            'message': message,
-            'createdAt': FieldValue.serverTimestamp(),
-          });
+      await db.runTransaction((transaction) async {
+        final snapshot = await transaction.get(consultationReference);
+        if (!snapshot.exists) {
+          throw StateError('CONSULTATION_NOT_FOUND');
+        }
 
-      await consultationReference.set({
-        'updatedAt': FieldValue.serverTimestamp(),
-        'lastMessage': message,
-        'lastSenderId': user.uid,
-        'lastMessageId': messageDoc.id,
-        'unreadForDoctor': FieldValue.increment(1),
-      }, SetOptions(merge: true));
+        final data = snapshot.data() ?? <String, dynamic>{};
+        final String status =
+            (data['status'] ?? '').toString().trim().toLowerCase();
+        final DateTime? endTime = _resolveEndTime(data);
+        final bool expired =
+            endTime != null && !DateTime.now().isBefore(endTime);
+
+        if (status == 'completed' ||
+            status == 'selesai' ||
+            status == 'done' ||
+            expired) {
+          throw StateError('CONSULTATION_COMPLETED');
+        }
+
+        if (status != 'active') {
+          throw StateError('CONSULTATION_NOT_ACTIVE');
+        }
+
+        transaction.set(messageRef, {
+          'senderId': user.uid,
+          'senderRole': 'user',
+          'message': message,
+          'createdAt': FieldValue.serverTimestamp(),
+        });
+
+        transaction.update(consultationReference, {
+          'updatedAt': FieldValue.serverTimestamp(),
+          'lastMessage': message,
+          'lastSenderId': user.uid,
+          'lastMessageId': messageRef.id,
+          'unreadForDoctor': FieldValue.increment(1),
+        });
+      });
 
       messageController.clear();
-    } catch (_) {
+    } catch (e) {
       if (!mounted) {
         return;
       }
 
+      String errorMessage = 'Pesan gagal dikirim.';
+      if (e is StateError && e.message == 'CONSULTATION_COMPLETED') {
+        setState(() {
+          _isCompleted = true;
+        });
+        errorMessage = 'Konsultasi sudah selesai. Pesan tidak dapat dikirim.';
+        unawaited(
+          NotificationService.syncConsultationStatusesForCurrentUser(),
+        );
+      } else if (e is StateError && e.message == 'CONSULTATION_NOT_ACTIVE') {
+        errorMessage = 'Belum waktunya konsultasi.';
+      } else if (e is StateError && e.message == 'CONSULTATION_NOT_FOUND') {
+        errorMessage = 'Data konsultasi tidak ditemukan.';
+      }
+
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+        SnackBar(
           content: Text(
-            'Pesan gagal dikirim.',
-            style: TextStyle(fontFamily: 'Nunito', fontSize: 11),
+            errorMessage,
+            style: const TextStyle(fontFamily: 'Nunito', fontSize: 11),
           ),
           behavior: SnackBarBehavior.floating,
         ),

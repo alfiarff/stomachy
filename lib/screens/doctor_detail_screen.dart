@@ -16,7 +16,6 @@ import 'doctor_screen.dart';
 import 'edukasi_screen.dart';
 import 'profile_screen.dart';
 import 'consultation_chat_screen.dart';
-import 'notification_screen.dart';
 import 'user_consultations_screen.dart';
 
 class DoctorDetailScreen extends StatefulWidget {
@@ -1089,21 +1088,8 @@ final Timestamp endTimestamp =
       });
     });
 
-    // Simpan notifikasi booking ke halaman notifikasi aplikasi.
-    try {
-      await AppNotification.create(
-        uid: user.uid,
-        type: 'consultation',
-        title: 'Booking Berhasil',
-        body:
-            'Konsultasi dengan $doctorName pada '
-            '$selectedDay, $selectedTime WIB berhasil dibuat.',
-      );
-    } catch (e) {
-      debugPrint('Notifikasi booking in-app gagal: $e');
-    }
-
-    // Tampilkan popup lokal bahwa booking berhasil.
+    // Simpan notifikasi & tampilkan popup lokal bahwa booking berhasil
+    // (1 kali per booking melalui ID deterministik).
     try {
       await NotificationService.showBookingSuccess(
         consultationId: consultationReference.id,
@@ -1288,7 +1274,7 @@ final Timestamp endTimestamp =
             ),
           ),
           content: const Text(
-            'Booking konsultasi berhasil disimpan. Kamu bisa membuka chat saat jadwal konsultasi sudah tiba.',
+            'Booking konsultasi berhasil disimpan. anda bisa membuka chat saat jadwal konsultasi sudah tiba.',
             style: TextStyle(
               fontFamily: 'Nunito',
               fontSize: 13,

@@ -149,7 +149,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       return;
     }
 
-    // BERANDA
+    // BERanda
     if (index == 0) {
       Navigator.pushReplacement(
         context,

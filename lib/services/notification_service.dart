@@ -241,8 +241,12 @@ static String _formatDoctorName(String name) {
     badgeSignal.value = badgeSignal.value + 1;
   }
 
+  static void notifyBadgeChanged() {
+    _notifyBadgeChanged();
+  }
+
   // =============================================================
-  // GLOBAL CHAT WATCHER
+  // GLOBAL CHAT & CONSULTATION WATCHER
   // =============================================================
 
   static StreamSubscription<QuerySnapshot<Map<String, dynamic>>>?
@@ -251,11 +255,28 @@ static String _formatDoctorName(String name) {
   static StreamSubscription<QuerySnapshot<Map<String, dynamic>>>?
       _watcherSubAsDoctor;
 
-  static String? _watcherUid;
+  static final Map<String, StreamSubscription<QuerySnapshot<Map<String, dynamic>>>>
+      _messageSubsByConsultation =
+      <String, StreamSubscription<QuerySnapshot<Map<String, dynamic>>>>{};
 
-  static final Set<String> _knownConsultationIds = <String>{};
+  static final Map<String, bool> _messageBaselineReady = <String, bool>{};
+
+  static final Map<String, Map<String, dynamic>> _watchedConsultations =
+      <String, Map<String, dynamic>>{};
+
+  static final Set<String> _scheduledConsultationIds = <String>{};
+  static final Set<String> _handledCompletedConsultations = <String>{};
+  static final Set<String> _processingCompletedConsultations = <String>{};
+  static final Set<String> _shownBookingIds = <String>{};
+
+  static Timer? _statusSyncTimer;
+  static bool _syncingConsultationStatuses = false;
+
+  static String? _watcherUid;
+  static String? activeChatConsultationId;
 
   static final Set<String> _shownChatMessageIds = <String>{};
+  static final Set<String> _processingChatMessageIds = <String>{};
 
   static bool registerChatMessageIfNew(String messageId) {
     if (messageId.isEmpty) return false;
@@ -309,148 +330,574 @@ static String _formatDoctorName(String name) {
         .snapshots()
         .listen(_handleConsultationSnapshot);
 
+    _statusSyncTimer = Timer.periodic(
+      const Duration(seconds: 15),
+      (_) => syncConsultationStatusesForCurrentUser(),
+    );
+    unawaited(syncConsultationStatusesForCurrentUser());
+
     debugPrint('WATCHER: aktif untuk user ${user.uid}');
   }
 
   static Future<void> stopChatWatcher() async {
+    _statusSyncTimer?.cancel();
+    _statusSyncTimer = null;
+
     await _watcherSubAsPatient?.cancel();
     await _watcherSubAsDoctor?.cancel();
+
+    for (final sub in _messageSubsByConsultation.values) {
+      await sub.cancel();
+    }
+    _messageSubsByConsultation.clear();
+    _messageBaselineReady.clear();
+    _watchedConsultations.clear();
+    _scheduledConsultationIds.clear();
+    _handledCompletedConsultations.clear();
+    _processingCompletedConsultations.clear();
+    _processingChatMessageIds.clear();
 
     _watcherSubAsPatient = null;
     _watcherSubAsDoctor = null;
     _watcherUid = null;
-    _knownConsultationIds.clear();
+    activeChatConsultationId = null;
 
     debugPrint('WATCHER: dihentikan.');
+  }
+
+  static DateTime? _parseTimestamp(dynamic value) {
+    if (value is Timestamp) return value.toDate();
+    if (value is DateTime) return value;
+    if (value != null) return DateTime.tryParse(value.toString());
+    return null;
+  }
+
+  static DateTime? _consultationStartTime(Map<String, dynamic> data) {
+    return _parseTimestamp(data['consultationTimestamp']);
+  }
+
+  static DateTime? _consultationEndTime(
+    Map<String, dynamic> data,
+    DateTime? startTime,
+  ) {
+    final explicitEnd = _parseTimestamp(data['consultationEndTimestamp']);
+    if (explicitEnd != null) return explicitEnd;
+    if (startTime == null) return null;
+    final duration = (data['durationMinutes'] as num?)?.toInt() ?? 60;
+    return startTime.add(Duration(minutes: duration));
+  }
+
+  static String _counterpartName({
+    required Map<String, dynamic> data,
+    required bool iAmDoctor,
+  }) {
+    String name = iAmDoctor
+        ? (data['userName'] ?? data['name'] ?? '').toString().trim()
+        : (data['doctorName'] ?? '').toString().trim();
+
+    if (name.isEmpty) {
+      return iAmDoctor ? 'Pasien' : 'Dokter';
+    }
+    return iAmDoctor ? name : _formatDoctorName(name);
   }
 
   static Future<void> _handleConsultationSnapshot(
     QuerySnapshot<Map<String, dynamic>> snapshot,
   ) async {
     final User? user = FirebaseAuth.instance.currentUser;
-
     if (user == null) return;
+
+    bool needsStatusSync = false;
+    final DateTime now = DateTime.now();
 
     for (final doc in snapshot.docs) {
       final data = doc.data();
+      _watchedConsultations[doc.id] = data;
 
-      final String lastMessage =
-          (data['lastMessage'] ?? '').toString().trim();
+      final String status =
+          (data['status'] ?? '').toString().trim().toLowerCase();
+      final bool iAmDoctor = (data['doctorId'] ?? '').toString() == user.uid;
+      final DateTime? startTime = _consultationStartTime(data);
+      final DateTime? endTime = _consultationEndTime(data, startTime);
 
-      final String lastSenderId =
-          (data['lastSenderId'] ?? '').toString();
+      if (status == 'booked') {
+        if (startTime != null && endTime != null) {
+          if (endTime.isAfter(now) &&
+              !_scheduledConsultationIds.contains(doc.id)) {
+            _scheduledConsultationIds.add(doc.id);
+            unawaited(
+              scheduleConsultationNotifications(
+                consultationId: doc.id,
+                consultationStartTime: startTime,
+                consultationEndTime: endTime,
+                doctorName: (data['doctorName'] ?? 'Dokter').toString(),
+                patientName:
+                    (data['userName'] ?? data['name'] ?? 'Pasien').toString(),
+                forDoctor: iAmDoctor,
+              ),
+            );
+          }
+          if (!now.isBefore(startTime)) {
+            needsStatusSync = true;
+          }
+        }
+      } else if (status == 'active') {
+        _ensureMessageSubscription(doc.id, data, user.uid);
 
-      final String lastMessageId =
-          (data['lastMessageId'] ?? '').toString();
+        if (startTime != null && endTime != null) {
+          if (endTime.isAfter(now) &&
+              !_scheduledConsultationIds.contains(doc.id)) {
+            _scheduledConsultationIds.add(doc.id);
+            unawaited(
+              scheduleConsultationNotifications(
+                consultationId: doc.id,
+                consultationStartTime: startTime,
+                consultationEndTime: endTime,
+                doctorName: (data['doctorName'] ?? 'Dokter').toString(),
+                patientName:
+                    (data['userName'] ?? data['name'] ?? 'Pasien').toString(),
+                forDoctor: iAmDoctor,
+              ),
+            );
+          }
+          if (!now.isBefore(endTime)) {
+            needsStatusSync = true;
+          }
+        }
+      } else if (status == 'completed' || status == 'selesai' || status == 'done') {
+        final sub = _messageSubsByConsultation.remove(doc.id);
+        if (sub != null) {
+          unawaited(sub.cancel());
+        }
+        _messageBaselineReady.remove(doc.id);
 
-      // BASELINE PER KONSULTASI
-      if (!_knownConsultationIds.contains(doc.id)) {
-        _knownConsultationIds.add(doc.id);
+        if (!_handledCompletedConsultations.contains(doc.id)) {
+          unawaited(
+            handleConsultationCompleted(
+              consultationId: doc.id,
+              consultationData: data,
+            ),
+          );
+        }
+      }
+    }
 
-        if (lastMessage.isEmpty || lastMessageId.isEmpty) {
-          continue;
+    if (needsStatusSync) {
+      unawaited(syncConsultationStatusesForCurrentUser());
+    }
+  }
+
+  static void _ensureMessageSubscription(
+    String consultationId,
+    Map<String, dynamic> consultationData,
+    String uid,
+  ) {
+    if (_messageSubsByConsultation.containsKey(consultationId)) return;
+
+    final stream = FirebaseFirestore.instance
+        .collection('consultations')
+        .doc(consultationId)
+        .collection('messages')
+        .orderBy('createdAt', descending: false)
+        .snapshots();
+
+    _messageSubsByConsultation[consultationId] = stream.listen(
+      (msgSnapshot) async {
+        final latestData =
+            _watchedConsultations[consultationId] ?? consultationData;
+        final bool isInitial = !(_messageBaselineReady[consultationId] ?? false);
+        _messageBaselineReady[consultationId] = true;
+
+        final bool iAmDoctor =
+            (latestData['doctorId'] ?? '').toString() == uid;
+        final int unreadCount = iAmDoctor
+            ? (latestData['unreadForDoctor'] as num?)?.toInt() ?? 0
+            : (latestData['unreadForUser'] as num?)?.toInt() ?? 0;
+        final DateTime? lastReadAt = _parseTimestamp(
+          iAmDoctor
+              ? latestData['lastReadByDoctorAt']
+              : latestData['lastReadByUserAt'],
+        );
+
+        if (isInitial) {
+          for (final doc in msgSnapshot.docs) {
+            final msgData = doc.data();
+            final DateTime? msgCreatedAt = _parseTimestamp(msgData['createdAt']);
+            final bool isUnreadInitial = unreadCount > 0 &&
+                (lastReadAt == null ||
+                    (msgCreatedAt != null && msgCreatedAt.isAfter(lastReadAt)));
+
+            if (isUnreadInitial) {
+              await processIncomingChatMessage(
+                messageId: doc.id,
+                messageData: msgData,
+                consultationId: consultationId,
+                consultationData: latestData,
+              );
+            } else {
+              _shownChatMessageIds.add(doc.id);
+            }
+          }
+          return;
         }
 
-        if (lastSenderId == user.uid) {
-          _shownChatMessageIds.add(lastMessageId);
-          continue;
+        for (final change in msgSnapshot.docChanges) {
+          if (change.type != DocumentChangeType.added) continue;
+          await processIncomingChatMessage(
+            messageId: change.doc.id,
+            messageData: change.doc.data() ?? const <String, dynamic>{},
+            consultationId: consultationId,
+            consultationData: latestData,
+          );
+        }
+      },
+      onError: (Object error) {
+        debugPrint('WATCHER MESSAGES ERROR ($consultationId): $error');
+      },
+    );
+  }
+
+  static Future<void> processIncomingChatMessage({
+    required String messageId,
+    required Map<String, dynamic> messageData,
+    required String consultationId,
+    required Map<String, dynamic> consultationData,
+  }) async {
+    final User? user = FirebaseAuth.instance.currentUser;
+    if (user == null || messageId.isEmpty) return;
+
+    if (_processingChatMessageIds.contains(messageId) ||
+        _shownChatMessageIds.contains(messageId)) {
+      return;
+    }
+
+    _processingChatMessageIds.add(messageId);
+    try {
+      final String senderId = (messageData['senderId'] ?? '').toString();
+      final String senderRole =
+          (messageData['senderRole'] ?? '').toString().trim().toLowerCase();
+      final String message = (messageData['message'] ?? '').toString().trim();
+
+      if (message.isEmpty || senderId == user.uid) {
+        _shownChatMessageIds.add(messageId);
+        return;
+      }
+
+      final bool iAmDoctor =
+          (consultationData['doctorId'] ?? '').toString() == user.uid;
+
+      if (iAmDoctor) {
+        final bool isPatientMsg = senderRole == 'user' ||
+            senderRole == 'patient' ||
+            senderRole == 'pasien';
+        if (!isPatientMsg) {
+          _shownChatMessageIds.add(messageId);
+          return;
+        }
+      } else {
+        final bool isDoctorMsg =
+            senderRole == 'doctor' || senderRole == 'dokter';
+        if (!isDoctorMsg) {
+          _shownChatMessageIds.add(messageId);
+          return;
         }
       }
 
-      if (lastMessage.isEmpty) continue;
-      if (lastMessageId.isEmpty) continue;
-
-      if (lastSenderId == user.uid) {
-        _shownChatMessageIds.add(lastMessageId);
-        continue;
-      }
-
-      // Cegah notifikasi duplikat dari Firestore.
+      final String notifId = 'chat_$messageId';
       final existingNotification = await FirebaseFirestore.instance
           .collection('users')
           .doc(user.uid)
           .collection('notifications')
-          .doc('chat_$lastMessageId')
+          .doc(notifId)
           .get();
 
       if (existingNotification.exists) {
-        _shownChatMessageIds.add(lastMessageId);
-        continue;
+        _shownChatMessageIds.add(messageId);
+        return;
       }
 
-      // Cegah pemrosesan berulang dalam sesi aplikasi.
-      if (_shownChatMessageIds.contains(lastMessageId)) continue;
+      _shownChatMessageIds.add(messageId);
 
-      _shownChatMessageIds.add(lastMessageId);
+      final String counterpart = _counterpartName(
+        data: consultationData,
+        iAmDoctor: iAmDoctor,
+      );
 
-      final String doctorId =
-          (data['doctorId'] ?? '').toString();
+      final bool alreadyViewedInOpenChat =
+          activeChatConsultationId == consultationId;
 
-      final bool iAmDoctor = doctorId == user.uid;
+      if (iAmDoctor) {
+        await showPatientMessage(
+          messageId: messageId,
+          patientName: counterpart,
+          message: message,
+        );
 
-      String counterpartName = iAmDoctor
-          ? (data['userName'] ?? data['name'] ?? '')
-              .toString()
-              .trim()
-          : (data['doctorName'] ?? '').toString().trim();
+        await AppNotification.create(
+          uid: user.uid,
+          type: 'pesan_pasien',
+          title: 'Pesan Baru dari $counterpart',
+          body: message,
+          notificationId: notifId,
+          contentId: consultationId,
+          overwriteExisting: false,
+          isRead: alreadyViewedInOpenChat,
+        );
+      } else {
+        await showDoctorReply(
+          messageId: messageId,
+          doctorName: counterpart,
+          message: message,
+        );
 
-      if (counterpartName.isEmpty) {
-        counterpartName = iAmDoctor ? 'Pasien' : 'Dokter';
+        await AppNotification.create(
+          uid: user.uid,
+          type: 'chat',
+          title: 'Pesan baru dari Dokter',
+          body: '$counterpart: "$message"',
+          notificationId: notifId,
+          respectSetting: false,
+          contentId: consultationId,
+          overwriteExisting: false,
+          isRead: alreadyViewedInOpenChat,
+        );
       }
 
-      // Tampilkan gelar dr. pada nama dokter di notifikasi pasien.
-      if (!iAmDoctor &&
-          counterpartName.isNotEmpty &&
-          !counterpartName.toLowerCase().startsWith('dr.')) {
-        counterpartName = 'dr. $counterpartName';
+      _notifyBadgeChanged();
+      debugPrint(
+        'WATCHER: notifikasi chat dibuat (messageId: $messageId)',
+      );
+    } catch (e) {
+      debugPrint('WATCHER: gagal membuat notifikasi chat = $e');
+    } finally {
+      _processingChatMessageIds.remove(messageId);
+    }
+  }
+
+  static Future<void> syncConsultationStatusesForCurrentUser() async {
+    if (_syncingConsultationStatuses) return;
+
+    final User? user = FirebaseAuth.instance.currentUser;
+    if (user == null) return;
+
+    _syncingConsultationStatuses = true;
+    try {
+      final db = FirebaseFirestore.instance;
+      final asPatient = await db
+          .collection('consultations')
+          .where('userId', isEqualTo: user.uid)
+          .get();
+      final asDoctor = await db
+          .collection('consultations')
+          .where('doctorId', isEqualTo: user.uid)
+          .get();
+
+      final docsById = <String, QueryDocumentSnapshot<Map<String, dynamic>>>{};
+      for (final d in asPatient.docs) {
+        docsById[d.id] = d;
+      }
+      for (final d in asDoctor.docs) {
+        docsById[d.id] = d;
       }
 
-      try {
-        if (iAmDoctor) {
-          // Notifikasi untuk dokter saat pasien mengirim pesan.
-          await showPatientMessage(
-            messageId: lastMessageId,
-            patientName: counterpartName,
-            message: lastMessage,
-          );
+      for (final doc in docsById.values) {
+        final rawStatus =
+            (doc.data()['status'] ?? '').toString().trim().toLowerCase();
+        if (rawStatus != 'booked' && rawStatus != 'active') continue;
 
-          await AppNotification.create(
-            uid: user.uid,
-            type: 'pesan_pasien',
-            title: 'Pesan Baru dari $counterpartName',
-            body: lastMessage,
-            notificationId: 'chat_$lastMessageId',
-            contentId: doc.id,
-          );
-        } else {
-          // Popup HP tetap mengikuti pengaturan Balasan Dokter.
-          await showDoctorReply(
-            messageId: lastMessageId,
-            doctorName: counterpartName,
-            message: lastMessage,
-          );
+        final consultationRef = doc.reference;
+        final transition = await db.runTransaction<String?>((transaction) async {
+          final freshSnapshot = await transaction.get(consultationRef);
+          if (!freshSnapshot.exists) return null;
 
-          // Notifikasi in-app tetap disimpan meskipun pengaturan OFF.
-          await AppNotification.create(
-            uid: user.uid,
-            type: 'chat',
-            title: 'Pesan baru dari Dokter',
-            body: '$counterpartName: "$lastMessage"',
-            notificationId: 'chat_$lastMessageId',
-            respectSetting: false,
-            contentId: doc.id,
-          );
+          final data = freshSnapshot.data() ?? {};
+          final status = (data['status'] ?? '').toString().trim().toLowerCase();
+          if (status != 'booked' && status != 'active') return null;
+
+          final startTime = _consultationStartTime(data);
+          if (startTime == null) return null;
+          final endTime = _consultationEndTime(data, startTime);
+          if (endTime == null) return null;
+
+          final now = DateTime.now();
+          if (now.isBefore(startTime)) return null;
+
+          if (!now.isBefore(endTime)) {
+            transaction.update(consultationRef, {
+              'status': 'completed',
+              'completedAt': FieldValue.serverTimestamp(),
+              'updatedAt': FieldValue.serverTimestamp(),
+            });
+            return status == 'booked' ? 'started_and_completed' : 'completed';
+          }
+
+          if (status == 'booked') {
+            transaction.update(consultationRef, {
+              'status': 'active',
+              'updatedAt': FieldValue.serverTimestamp(),
+            });
+            return 'started';
+          }
+
+          return null;
+        });
+
+        if (transition == null) continue;
+
+        final data = doc.data();
+        final bool iAmDoctor = (data['doctorId'] ?? '').toString() == user.uid;
+        final String counterpart = _counterpartName(
+          data: data,
+          iAmDoctor: iAmDoctor,
+        );
+
+        if (transition == 'started' || transition == 'started_and_completed') {
+          try {
+            await AppNotification.create(
+              uid: user.uid,
+              type: 'consultation',
+              title: iAmDoctor ? 'Konsultasi Dimulai' : 'Waktunya Konsultasi!',
+              body: iAmDoctor
+                  ? 'Konsultasi dengan $counterpart sudah dimulai.'
+                  : 'Konsultasi dengan $counterpart sudah dimulai. anda bisa mulai chat sekarang.',
+              notificationId: 'consultation_${doc.id}_started',
+              respectSetting: false,
+              overwriteExisting: false,
+            );
+          } catch (e) {
+            debugPrint('Notifikasi mulai konsultasi gagal: $e');
+          }
         }
 
-        _notifyBadgeChanged();
-
-        debugPrint(
-          'WATCHER: notifikasi chat dibuat '
-          '(messageId: $lastMessageId)',
-        );
-      } catch (e) {
-        debugPrint('WATCHER: gagal membuat notifikasi chat = $e');
+        if (transition == 'completed' ||
+            transition == 'started_and_completed') {
+          await handleConsultationCompleted(
+            consultationId: doc.id,
+            consultationData: {
+              ...data,
+              'status': 'completed',
+              'completedAt': Timestamp.now(),
+            },
+            forceShowPopup: true,
+          );
+        }
       }
+    } catch (e) {
+      debugPrint('Gagal sinkronisasi status konsultasi: $e');
+    } finally {
+      _syncingConsultationStatuses = false;
+    }
+  }
+
+  static Future<void> handleConsultationCompleted({
+    required String consultationId,
+    Map<String, dynamic>? consultationData,
+    bool forceShowPopup = false,
+  }) async {
+    final User? user = FirebaseAuth.instance.currentUser;
+    if (user == null || consultationId.trim().isEmpty) return;
+
+    if (_handledCompletedConsultations.contains(consultationId) ||
+        _processingCompletedConsultations.contains(consultationId)) {
+      return;
+    }
+
+    _processingCompletedConsultations.add(consultationId);
+    try {
+      await cancelConsultationReminder(consultationId);
+      await AppNotification.deletePendingConsultationReminders(
+        user.uid,
+        consultationId,
+      );
+
+      final Map<String, dynamic> data;
+      if (consultationData != null) {
+        data = consultationData;
+      } else {
+        final snap = await FirebaseFirestore.instance
+            .collection('consultations')
+            .doc(consultationId)
+            .get();
+        if (!snap.exists) return;
+        data = snap.data() ?? {};
+      }
+
+      final completedNotifId = 'consultation_${consultationId}_completed';
+      final notifRef = FirebaseFirestore.instance
+          .collection('users')
+          .doc(user.uid)
+          .collection('notifications')
+          .doc(completedNotifId);
+
+      final existingNotif = await notifRef.get();
+      if (existingNotif.exists) {
+        _handledCompletedConsultations.add(consultationId);
+        return;
+      }
+
+      final DateTime? completedAt = _parseTimestamp(data['completedAt']) ??
+          _parseTimestamp(data['updatedAt']) ??
+          _consultationEndTime(data, _consultationStartTime(data));
+      final bool isRecent = forceShowPopup ||
+          data['endedEarly'] == true ||
+          completedAt == null ||
+          completedAt.isAfter(
+            DateTime.now().subtract(AppNotification.freshWindow),
+          );
+
+      if (!isRecent) {
+        _handledCompletedConsultations.add(consultationId);
+        return;
+      }
+
+      final bool iAmDoctor = (data['doctorId'] ?? '').toString() == user.uid;
+      final String counterpart = _counterpartName(
+        data: data,
+        iAmDoctor: iAmDoctor,
+      );
+
+      final String body = iAmDoctor
+          ? 'Konsultasi dengan $counterpart telah berakhir.'
+          : 'Konsultasi dengan $counterpart telah berakhir. anda masih bisa melihat riwayat chat.';
+
+      await AppNotification.create(
+        uid: user.uid,
+        type: 'consultation',
+        title: 'Konsultasi Selesai',
+        body: body,
+        notificationId: completedNotifId,
+        respectSetting: false,
+        overwriteExisting: false,
+        contentId: consultationId,
+      );
+
+      const NotificationDetails details = NotificationDetails(
+        android: AndroidNotificationDetails(
+          'consultation_schedule_v2',
+          'Pengingat Jadwal Konsultasi',
+          channelDescription: 'Pengingat sebelum dan sesudah konsultasi',
+          importance: Importance.high,
+          priority: Priority.high,
+        ),
+        iOS: DarwinNotificationDetails(
+          presentAlert: true,
+          presentBadge: true,
+          presentSound: true,
+        ),
+      );
+
+      await _plugin.show(
+        _consultationId(consultationId) + 3,
+        'Konsultasi Selesai',
+        body,
+        details,
+      );
+
+      _handledCompletedConsultations.add(consultationId);
+    } catch (e) {
+      debugPrint('KONSULTASI SELESAI NOTIF ERROR: $e');
+    } finally {
+      _processingCompletedConsultations.remove(consultationId);
     }
   }
 
@@ -974,40 +1421,70 @@ static ({String notifType, String notifTitle}) _contentMeta(
       return;
     }
 
+    // Pastikan tidak menjadwalkan pengingat untuk konsultasi yang sudah selesai.
+    try {
+      final snap = await FirebaseFirestore.instance
+          .collection('consultations')
+          .doc(consultationId)
+          .get();
+      if (snap.exists) {
+        final status =
+            (snap.data()?['status'] ?? '').toString().trim().toLowerCase();
+        if (status == 'completed' || status == 'selesai' || status == 'done') {
+          await cancelConsultationReminder(consultationId);
+          return;
+        }
+      }
+    } catch (e) {
+      debugPrint('KONSULTASI: gagal cek status sebelum jadwal: $e');
+    }
+
     final location = _resolveLocation();
     final now = tz.TZDateTime.now(location);
     final start = tz.TZDateTime.from(consultationStartTime, location);
     final end = tz.TZDateTime.from(consultationEndTime, location);
 
-    // Hapus jadwal lama agar perubahan jadwal tidak menghasilkan duplikat.
+    if (!end.isAfter(now)) {
+      await cancelConsultationReminder(consultationId);
+      return;
+    }
+
+    // Hapus jadwal lokal lama agar perubahan jadwal tidak menghasilkan duplikat.
     await cancelConsultationReminder(consultationId);
+    _scheduledConsultationIds.add(consultationId);
 
     final String formattedDoctorName = _formatDoctorName(doctorName);
+    final String counterpart = forDoctor ? patientName : formattedDoctorName;
 
-final String counterpart = forDoctor
-    ? patientName
-    : formattedDoctorName;
-   final String beforeStartBody = forDoctor
-    ? 'Konsultasi dengan $patientName akan dimulai dalam 5 menit.'
-    : 'Konsultasi dengan $formattedDoctorName akan dimulai dalam 5 menit.';
+    final String beforeStartBody = forDoctor
+        ? 'Konsultasi dengan $patientName akan dimulai dalam 5 menit.'
+        : 'Konsultasi dengan $formattedDoctorName akan dimulai dalam 5 menit.';
 
-final String startBody = forDoctor
-    ? 'Konsultasi dengan $patientName sudah dimulai.'
-    : 'Konsultasi dengan $formattedDoctorName sudah dimulai. Kamu bisa mulai chat sekarang.';
+    final String startBody = forDoctor
+        ? 'Konsultasi dengan $patientName sudah dimulai.'
+        : 'Konsultasi dengan $formattedDoctorName sudah dimulai. anda bisa mulai chat sekarang.';
 
-final String beforeEndBody = forDoctor
-    ? 'Konsultasi dengan $patientName akan berakhir dalam 5 menit.'
-    : 'Konsultasi dengan $formattedDoctorName akan berakhir dalam 5 menit.';
+    final String beforeEndBody = forDoctor
+        ? 'Konsultasi dengan $patientName akan berakhir dalam 5 menit.'
+        : 'Konsultasi dengan $formattedDoctorName akan berakhir dalam 5 menit.';
 
-final String endBody = forDoctor
-    ? 'Konsultasi dengan $patientName telah berakhir.'
-    : 'Konsultasi dengan $formattedDoctorName telah berakhir.';
+    final String endBody = forDoctor
+        ? 'Konsultasi dengan $patientName telah berakhir.'
+        : 'Konsultasi dengan $formattedDoctorName telah berakhir.';
 
     final baseId = _consultationId(consultationId);
 
-    final notices = <({int id, String title, String body, tz.TZDateTime time, bool alarm})>[
+    final notices = <({
+      int id,
+      String? firestoreId,
+      String title,
+      String body,
+      tz.TZDateTime time,
+      bool alarm,
+    })>[
       (
         id: baseId,
+        firestoreId: 'consultation_${consultationId}_reminder_before_start',
         title: 'Konsultasi Segera Dimulai',
         body: beforeStartBody,
         time: start.subtract(const Duration(minutes: 5)),
@@ -1015,13 +1492,15 @@ final String endBody = forDoctor
       ),
       (
         id: baseId + 1,
-        title: 'Waktunya Konsultasi!',
+        firestoreId: 'consultation_${consultationId}_started',
+        title: forDoctor ? 'Konsultasi Dimulai' : 'Waktunya Konsultasi!',
         body: startBody,
         time: start,
         alarm: true,
       ),
       (
         id: baseId + 2,
+        firestoreId: 'consultation_${consultationId}_reminder_before_end',
         title: 'Konsultasi Segera Berakhir',
         body: beforeEndBody,
         time: end.subtract(const Duration(minutes: 5)),
@@ -1029,39 +1508,47 @@ final String endBody = forDoctor
       ),
       (
         id: baseId + 3,
-        title: 'Konsultasi Telah Berakhir',
+        firestoreId: null,
+        title: 'Konsultasi Selesai',
         body: endBody,
         time: end,
         alarm: false,
       ),
     ];
 
+    final currentUser = FirebaseAuth.instance.currentUser;
+
     for (final notice in notices) {
       if (!notice.time.isAfter(now)) {
-        debugPrint('KONSULTASI: jadwal dilewati karena waktunya sudah lewat (${notice.title}).');
+        debugPrint(
+          'KONSULTASI: jadwal dilewati karena waktunya sudah lewat (${notice.title}).',
+        );
         continue;
       }
 
-      final currentUser = FirebaseAuth.instance.currentUser;
-      if (currentUser != null) {
-        final reminderIndex = notice.id - baseId;
+      if (currentUser != null && notice.firestoreId != null) {
         await AppNotification.create(
           uid: currentUser.uid,
           type: 'consultation',
           title: notice.title,
           body: notice.body,
-          notificationId: 'consultation_${consultationId}_reminder_$reminderIndex',
+          notificationId: notice.firestoreId,
           createdAt: notice.time.toLocal(),
           visibleAt: notice.time.toLocal(),
           respectSetting: false,
-          overwriteExisting: true,
+          overwriteExisting: false,
+          contentId: consultationId,
         );
       }
 
       final details = NotificationDetails(
         android: AndroidNotificationDetails(
-          notice.alarm ? 'consultation_start_alarm_v2' : 'consultation_schedule_v2',
-          notice.alarm ? 'Alarm Mulai Konsultasi' : 'Pengingat Jadwal Konsultasi',
+          notice.alarm
+              ? 'consultation_start_alarm_v2'
+              : 'consultation_schedule_v2',
+          notice.alarm
+              ? 'Alarm Mulai Konsultasi'
+              : 'Pengingat Jadwal Konsultasi',
           channelDescription: notice.alarm
               ? 'Alarm saat konsultasi dimulai'
               : 'Pengingat sebelum dan sesudah konsultasi',
@@ -1093,10 +1580,14 @@ final String endBody = forDoctor
               UILocalNotificationDateInterpretation.absoluteTime,
           androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
         );
-        debugPrint('KONSULTASI: ${notice.title} dijadwalkan pada ${notice.time}.');
+        debugPrint(
+          'KONSULTASI: ${notice.title} dijadwalkan pada ${notice.time}.',
+        );
       } catch (e) {
         // Fallback agar pengingat tetap terjadwal jika izin exact alarm ditolak.
-        debugPrint('KONSULTASI: exact alarm gagal (${notice.title}): $e. Menggunakan inexact.');
+        debugPrint(
+          'KONSULTASI: exact alarm gagal (${notice.title}): $e. Menggunakan inexact.',
+        );
         await _plugin.zonedSchedule(
           notice.id,
           notice.title,
@@ -1110,7 +1601,9 @@ final String endBody = forDoctor
       }
     }
 
-    debugPrint('KONSULTASI: proses penjadwalan selesai untuk $consultationId ($counterpart).');
+    debugPrint(
+      'KONSULTASI: proses penjadwalan selesai untuk $consultationId ($counterpart).',
+    );
   }
 
   /// Kompatibilitas untuk pemanggilan lama. Method ini hanya menjadwalkan
@@ -1132,7 +1625,7 @@ final formattedDoctorName = _formatDoctorName(doctorName);
 
 final body = forDoctor
     ? 'Konsultasi dengan $patientName sudah dimulai.'
-    : 'Konsultasi dengan $formattedDoctorName sudah dimulai. Kamu bisa mulai chat sekarang.';
+    : 'Konsultasi dengan $formattedDoctorName sudah dimulai. anda bisa mulai chat sekarang.';
 
     const details = NotificationDetails(
       android: AndroidNotificationDetails(
@@ -1248,8 +1741,8 @@ await _plugin.show(
 
     await _plugin.show(
       _patientMessageId(messageId),
-      'Pesan Baru dari Pasien',
-      '$patientName: ${message.trim()}',
+      'Pesan Baru dari $patientName',
+      message.trim(),
       details,
     );
   }
@@ -1261,6 +1754,8 @@ await _plugin.show(
     required String time,
   }) async {
     if (consultationId.isEmpty) return;
+    if (_shownBookingIds.contains(consultationId)) return;
+    _shownBookingIds.add(consultationId);
 
     const NotificationDetails details = NotificationDetails(
       android: AndroidNotificationDetails(
@@ -1274,7 +1769,7 @@ await _plugin.show(
       iOS: DarwinNotificationDetails(),
     );
 
-final formattedDoctorName = _formatDoctorName(doctorName);
+    final formattedDoctorName = _formatDoctorName(doctorName);
     final bookingBody =
         'Konsultasi dengan $formattedDoctorName pada $day, $time WIB berhasil dibuat.';
 
@@ -1288,7 +1783,8 @@ final formattedDoctorName = _formatDoctorName(doctorName);
         notificationId: 'consultation_${consultationId}_booking',
         createdAt: DateTime.now(),
         respectSetting: false,
-        overwriteExisting: true,
+        overwriteExisting: false,
+        contentId: consultationId,
       );
     }
 
