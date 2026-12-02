@@ -94,7 +94,7 @@ class _EdukasiScreenState extends State<EdukasiScreen> {
                   fontFamily: 'Fredoka',
                   fontSize: 22,
                   fontWeight: FontWeight.w900,
-                  color: primaryBrown,
+                  color: Colors.black,
                 ),
               ),
             ),
@@ -185,7 +185,7 @@ class _EdukasiScreenState extends State<EdukasiScreen> {
             vertical: 20,
           ),
           decoration: BoxDecoration(
-            color: const Color(0xFFFFFCFA),
+            color: Colors.white,
             borderRadius: BorderRadius.circular(18),
             boxShadow: [
               BoxShadow(
@@ -219,11 +219,11 @@ class _EdukasiScreenState extends State<EdukasiScreen> {
                   children: [
                     Text(
                       title,
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontFamily: 'Nunito',
                         fontSize: 14,
                         fontWeight: FontWeight.w800,
-                        color: primaryBrown,
+                        color: Colors.black,
                       ),
                     ),
                     const SizedBox(height: 5),
@@ -233,7 +233,7 @@ class _EdukasiScreenState extends State<EdukasiScreen> {
                         fontFamily: 'Nunito',
                         fontSize: 11,
                         height: 1.4,
-                        color: Color(0xFF766D68),
+                        color: Colors.black,
                       ),
                     ),
                   ],
