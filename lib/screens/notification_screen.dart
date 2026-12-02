@@ -8,6 +8,13 @@ import '../services/notification_service.dart';
 import '../services/admin_content_service.dart';
 import 'user_content_detail_screen.dart';
 import 'admin/admin_article_detail_screen.dart';
+import 'food_recommendation_screen.dart';
+import 'sport_recommendation_screen.dart';
+import 'pengetahuan_screen.dart';
+import 'doctor_screen.dart';
+import 'consultation_chat_screen.dart';
+import 'consultation_history_screen.dart';
+import 'screening_screen.dart';
 
 // ===============================================================
 // PENYIMPANAN NOTIFIKASI DI FIRESTORE
@@ -174,6 +181,25 @@ class AppNotification {
 
   static bool isCountableUnread(LocalNotification item) {
     return !item.isRead && item.isVisible && isFresh(item);
+  }
+
+  static String? extractConsultationId(LocalNotification item) {
+    final rawContentId = item.contentId?.trim();
+    if (rawContentId != null && rawContentId.isNotEmpty) {
+      return rawContentId;
+    }
+
+    final match = RegExp(
+      r'^consultation_(.+?)_(?:booking|started|completed|reminder_.*)$',
+    ).firstMatch(item.id.trim());
+    if (match != null) {
+      final extracted = match.group(1)?.trim();
+      if (extracted != null && extracted.isNotEmpty) {
+        return extracted;
+      }
+    }
+
+    return null;
   }
 
   static Future<int> getRecentUnreadCount(String uid) async {
@@ -445,6 +471,72 @@ class LocalNotification {
 }
 
 // ===============================================================
+// ROUTE NAVIGASI NOTIFIKASI USER
+// ===============================================================
+
+enum UserNotificationRoute {
+  articleDetail,
+  foodRecommendation,
+  sportRecommendation,
+  educationContent,
+  consultationsTab,
+  consultationChat,
+  consultationCompleted,
+  screening,
+  none,
+}
+
+UserNotificationRoute resolveUserNotificationRoute(LocalNotification item) {
+  final type = item.type.trim().toLowerCase();
+  final id = item.id.trim().toLowerCase();
+  final title = item.title.trim().toLowerCase();
+
+  switch (type) {
+    case 'artikel':
+      return UserNotificationRoute.articleDetail;
+    case 'makanan':
+      return UserNotificationRoute.foodRecommendation;
+    case 'olahraga':
+      return UserNotificationRoute.sportRecommendation;
+    case 'edukasi':
+      return UserNotificationRoute.educationContent;
+    case 'skrining':
+      return UserNotificationRoute.screening;
+    case 'chat':
+      return UserNotificationRoute.consultationChat;
+    case 'consultation':
+      if (id.endsWith('_booking') || title.contains('booking')) {
+        return UserNotificationRoute.consultationsTab;
+      }
+      if (id.contains('reminder_before_start') ||
+          id.endsWith('_reminder_0') ||
+          title.contains('segera dimulai')) {
+        return UserNotificationRoute.consultationsTab;
+      }
+      if (id.endsWith('_completed') ||
+          id.endsWith('_reminder_3') ||
+          title.contains('selesai') ||
+          title.contains('berakhir')) {
+        if (id.contains('reminder_before_end') ||
+            id.endsWith('_reminder_2') ||
+            title.contains('segera berakhir')) {
+          return UserNotificationRoute.consultationChat;
+        }
+        return UserNotificationRoute.consultationCompleted;
+      }
+      if (id.endsWith('_started') ||
+          id.endsWith('_reminder_1') ||
+          title.contains('waktunya konsultasi') ||
+          title.contains('dimulai')) {
+        return UserNotificationRoute.consultationChat;
+      }
+      return UserNotificationRoute.consultationsTab;
+    default:
+      return UserNotificationRoute.none;
+  }
+}
+
+// ===============================================================
 // SCREEN NOTIFIKASI
 // ===============================================================
 
@@ -462,6 +554,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
 
   bool _isLoading = true;
   bool _markedAsReadOnOpen = false;
+  bool _isNavigating = false;
 
   List<LocalNotification> _unread = [];
   List<LocalNotification> _read = [];
@@ -554,97 +647,273 @@ class _NotificationScreenState extends State<NotificationScreen> {
   }
 
   // ===============================================================
-  // BUKA KONTEN NOTIFIKASI
+  // BUKA KONTEN / HALAMAN TUJUAN NOTIFIKASI
   // ===============================================================
+
+  DateTime? _parseConsultationEnd(Map<String, dynamic> data) {
+    final endVal = data['consultationEndTimestamp'];
+    if (endVal is Timestamp) return endVal.toDate();
+    final startVal = data['consultationTimestamp'];
+    if (startVal is! Timestamp) return null;
+    final duration = (data['durationMinutes'] as num?)?.toInt() ?? 60;
+    return startVal.toDate().add(Duration(minutes: duration));
+  }
+
+  Future<void> _openUserConsultationTarget(
+    LocalNotification item, {
+    required bool preferCompletedHistory,
+  }) async {
+    final user = FirebaseAuth.instance.currentUser;
+    if (user == null) return;
+
+    final consultationId = AppNotification.extractConsultationId(item);
+    if (consultationId == null || consultationId.isEmpty) {
+      await Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (_) => preferCompletedHistory
+              ? const ConsultationHistoryScreen()
+              : const DoctorScreen(initialTab: 1),
+        ),
+      );
+      return;
+    }
+
+    await NotificationService.syncConsultationStatusesForCurrentUser();
+    if (!mounted) return;
+
+    final doc = await FirebaseFirestore.instance
+        .collection('consultations')
+        .doc(consultationId)
+        .get();
+
+    if (!mounted) return;
+
+    if (!doc.exists) {
+      await Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (_) => preferCompletedHistory
+              ? const ConsultationHistoryScreen()
+              : const DoctorScreen(initialTab: 1),
+        ),
+      );
+      return;
+    }
+
+    final data = doc.data() ?? <String, dynamic>{};
+    if ((data['userId'] ?? '').toString() != user.uid) {
+      await Navigator.push(
+        context,
+        MaterialPageRoute(builder: (_) => const DoctorScreen(initialTab: 1)),
+      );
+      return;
+    }
+
+    final status = (data['status'] ?? '').toString().trim().toLowerCase();
+    final endTime = _parseConsultationEnd(data);
+    final bool expired =
+        endTime != null && !DateTime.now().isBefore(endTime);
+    final bool canOpenChat =
+        status == 'active' ||
+        status == 'completed' ||
+        status == 'selesai' ||
+        status == 'done' ||
+        expired;
+
+    if (!canOpenChat) {
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(
+          const SnackBar(
+            content: Text('Konsultasi belum aktif. Silakan cek jadwal Anda.'),
+            behavior: SnackBarBehavior.floating,
+          ),
+        );
+      await Navigator.push(
+        context,
+        MaterialPageRoute(builder: (_) => const DoctorScreen(initialTab: 1)),
+      );
+      return;
+    }
+
+    await Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => ConsultationChatScreen(
+          consultationId: consultationId,
+          doctorName: (data['doctorName'] ?? 'Dokter').toString(),
+          specialty: (data['specialty'] ?? '').toString(),
+          doctorImage: (data['doctorImage'] ?? '').toString(),
+          selectedTime: (data['consultationTime'] ?? '').toString(),
+        ),
+      ),
+    );
+  }
 
   Future<void> _openNotificationContent(
     LocalNotification item,
   ) async {
-    final contentId = item.contentId;
-
-    if (contentId == null || contentId.isEmpty) {
-      debugPrint('NOTIFIKASI: contentId tidak tersedia.');
-      return;
-    }
+    final route = resolveUserNotificationRoute(item);
+    final contentId = item.contentId?.trim();
 
     try {
-      if (item.type == 'artikel') {
-        final doc = await FirebaseFirestore.instance
-            .collection('articles')
-            .doc(contentId)
-            .get();
+      switch (route) {
+        case UserNotificationRoute.articleDetail:
+          if (contentId == null || contentId.isEmpty) {
+            if (mounted) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('Artikel tidak ditemukan.')),
+              );
+            }
+            return;
+          }
+          final doc = await FirebaseFirestore.instance
+              .collection('articles')
+              .doc(contentId)
+              .get();
 
-        if (!mounted || !doc.exists) return;
+          if (!mounted) return;
+          if (!doc.exists) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(content: Text('Artikel tidak lagi tersedia.')),
+            );
+            return;
+          }
 
-        final article = AdminArticle.fromFirestore(doc);
-
-        await Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (_) => AdminArticleDetailScreen(
-              article: article,
+          final article = AdminArticle.fromFirestore(doc);
+          await Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (_) => AdminArticleDetailScreen(
+                article: article,
+              ),
             ),
-          ),
-        );
+          );
+          return;
 
-        return;
-      }
-
-      if (['edukasi', 'makanan', 'olahraga']
-          .contains(item.type)) {
-        final doc = await FirebaseFirestore.instance
-            .collection('contents')
-            .doc(contentId)
-            .get();
-
-        if (!mounted || !doc.exists) return;
-
-        final content = AdminContentItem.fromFirestore(doc);
-
-        await Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (_) => UserContentDetailScreen(
-              item: content,
+        case UserNotificationRoute.foodRecommendation:
+          await Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (_) => const FoodRecommendationScreen(),
             ),
-          ),
-        );
+          );
+          return;
+
+        case UserNotificationRoute.sportRecommendation:
+          await Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (_) => const RecommendationSportScreen(),
+            ),
+          );
+          return;
+
+        case UserNotificationRoute.educationContent:
+          if (contentId != null && contentId.isNotEmpty) {
+            final doc = await FirebaseFirestore.instance
+                .collection('contents')
+                .doc(contentId)
+                .get();
+
+            if (!mounted) return;
+            if (doc.exists) {
+              final content = AdminContentItem.fromFirestore(doc);
+              await Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => UserContentDetailScreen(
+                    item: content,
+                  ),
+                ),
+              );
+              return;
+            }
+          }
+          await Navigator.push(
+            context,
+            MaterialPageRoute(builder: (_) => const PengetahuanScreen()),
+          );
+          return;
+
+        case UserNotificationRoute.consultationsTab:
+          await Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (_) => const DoctorScreen(initialTab: 1),
+            ),
+          );
+          return;
+
+        case UserNotificationRoute.consultationChat:
+          await _openUserConsultationTarget(
+            item,
+            preferCompletedHistory: false,
+          );
+          return;
+
+        case UserNotificationRoute.consultationCompleted:
+          await _openUserConsultationTarget(
+            item,
+            preferCompletedHistory: true,
+          );
+          return;
+
+        case UserNotificationRoute.screening:
+          await Navigator.push(
+            context,
+            MaterialPageRoute(builder: (_) => const ScreeningScreen()),
+          );
+          return;
+
+        case UserNotificationRoute.none:
+          debugPrint('NOTIFIKASI: tidak ada rute khusus untuk tipe ${item.type}.');
+          return;
       }
     } catch (e) {
-      debugPrint('NOTIFIKASI: gagal membuka konten: $e');
+      debugPrint('NOTIFIKASI: gagal membuka tujuan: $e');
 
       if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('Konten gagal dibuka.'),
+          content: Text('Halaman tujuan gagal dibuka.'),
         ),
       );
     }
   }
 
   // ===============================================================
-  // TandaI NOTIFIKASI DIBACA SAAT DIKLIK
+  // TANDAI NOTIFIKASI DIBACA SAAT DIKLIK & ARAHKAN KE HALAMAN TUJUAN
   // ===============================================================
 
   Future<void> _handleNotificationTap(LocalNotification item) async {
-    final user = FirebaseAuth.instance.currentUser;
-    if (user != null && !item.isRead) {
-      final index = _allNotifications.indexWhere((n) => n.id == item.id);
-      if (index != -1) {
-        _allNotifications[index] = _allNotifications[index].copyWith(
-          isRead: true,
-        );
-        _applyVisibleNotifications();
-      }
-      try {
-        await AppNotification.markAsRead(user.uid, item.id);
-      } catch (e) {
-        debugPrint('NOTIFIKASI MARK AS READ ERROR: $e');
-      }
-    }
+    if (_isNavigating) return;
+    _isNavigating = true;
 
-    await _openNotificationContent(item);
+    try {
+      final user = FirebaseAuth.instance.currentUser;
+      if (user != null && !item.isRead) {
+        final index = _allNotifications.indexWhere((n) => n.id == item.id);
+        if (index != -1) {
+          _allNotifications[index] = _allNotifications[index].copyWith(
+            isRead: true,
+          );
+          _applyVisibleNotifications();
+        }
+        try {
+          await AppNotification.markAsRead(user.uid, item.id);
+        } catch (e) {
+          debugPrint('NOTIFIKASI MARK AS READ ERROR: $e');
+        }
+      }
+
+      if (!mounted) return;
+      await _openNotificationContent(item);
+    } finally {
+      _isNavigating = false;
+    }
   }
 
   // ===============================================================

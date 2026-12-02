@@ -618,14 +618,14 @@ Future<void> _markAsRead() async {
             ),
           ),
 
-          Expanded(
+          const Expanded(
             child: Center(
               child: Text(
-                _isCompleted ? 'Riwayat Chat' : 'Chat dengan Pasien',
+                'Chat dengan Pasien',
 
                 textAlign: TextAlign.center,
 
-                style: const TextStyle(
+                style: TextStyle(
                   fontFamily: 'Fredoka',
 
                   fontSize: 22,

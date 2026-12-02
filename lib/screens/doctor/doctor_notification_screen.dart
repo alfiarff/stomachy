@@ -4,6 +4,59 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'dart:async';
 
 import '../notification_screen.dart';
+import '../../services/notification_service.dart';
+import 'doctor_patients_screen.dart';
+import 'doctor_chat_screen.dart';
+import 'doctor_patient_chat_screen.dart';
+
+enum DoctorNotificationRoute {
+  patientsList,
+  patientChat,
+  consultationCompleted,
+  none,
+}
+
+DoctorNotificationRoute resolveDoctorNotificationRoute(LocalNotification item) {
+  final type = item.type.trim().toLowerCase();
+  final id = item.id.trim().toLowerCase();
+  final title = item.title.trim().toLowerCase();
+
+  switch (type) {
+    case 'pesan_pasien':
+    case 'chat':
+      return DoctorNotificationRoute.patientChat;
+    case 'consultation':
+      if (id.endsWith('_booking') ||
+          title.contains('konsultasi baru') ||
+          title.contains('booking')) {
+        return DoctorNotificationRoute.patientsList;
+      }
+      if (id.contains('reminder_before_start') ||
+          id.endsWith('_reminder_0') ||
+          title.contains('segera dimulai')) {
+        return DoctorNotificationRoute.patientsList;
+      }
+      if (id.endsWith('_completed') ||
+          id.endsWith('_reminder_3') ||
+          title.contains('selesai') ||
+          title.contains('berakhir')) {
+        if (id.contains('reminder_before_end') ||
+            id.endsWith('_reminder_2') ||
+            title.contains('segera berakhir')) {
+          return DoctorNotificationRoute.patientChat;
+        }
+        return DoctorNotificationRoute.consultationCompleted;
+      }
+      if (id.endsWith('_started') ||
+          id.endsWith('_reminder_1') ||
+          title.contains('dimulai')) {
+        return DoctorNotificationRoute.patientChat;
+      }
+      return DoctorNotificationRoute.patientsList;
+    default:
+      return DoctorNotificationRoute.none;
+  }
+}
 
 class DoctorNotificationScreen extends StatefulWidget {
   const DoctorNotificationScreen({super.key});
@@ -19,6 +72,7 @@ class _DoctorNotificationScreenState extends State<DoctorNotificationScreen> {
 
   bool _isLoading = true;
   bool _markedAsReadOnOpen = false;
+  bool _isNavigating = false;
 
   List<LocalNotification> _unread = [];
   List<LocalNotification> _read = [];
@@ -111,22 +165,170 @@ class _DoctorNotificationScreenState extends State<DoctorNotificationScreen> {
     });
   }
 
-  Future<void> _handleNotificationTap(LocalNotification item) async {
-    final user = FirebaseAuth.instance.currentUser;
-    if (user == null || item.isRead) return;
+  DateTime? _parseConsultationEnd(Map<String, dynamic> data) {
+    final endVal = data['consultationEndTimestamp'];
+    if (endVal is Timestamp) return endVal.toDate();
+    final startVal = data['consultationTimestamp'];
+    if (startVal is! Timestamp) return null;
+    final duration = (data['durationMinutes'] as num?)?.toInt() ?? 60;
+    return startVal.toDate().add(Duration(minutes: duration));
+  }
 
-    final index = _allNotifications.indexWhere((n) => n.id == item.id);
-    if (index != -1) {
-      _allNotifications[index] = _allNotifications[index].copyWith(
-        isRead: true,
+  Future<void> _openDoctorConsultationTarget(
+    LocalNotification item, {
+    required bool preferPatientsFallback,
+  }) async {
+    final user = FirebaseAuth.instance.currentUser;
+    if (user == null) return;
+
+    final consultationId = AppNotification.extractConsultationId(item);
+    if (consultationId == null || consultationId.isEmpty) {
+      await Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (_) => preferPatientsFallback
+              ? const DoctorPatientsScreen()
+              : const DoctorChatScreen(),
+        ),
       );
-      _applyVisibleNotifications();
+      return;
     }
 
+    await NotificationService.syncConsultationStatusesForCurrentUser();
+    if (!mounted) return;
+
+    final doc = await FirebaseFirestore.instance
+        .collection('consultations')
+        .doc(consultationId)
+        .get();
+
+    if (!mounted) return;
+
+    if (!doc.exists) {
+      await Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (_) => preferPatientsFallback
+              ? const DoctorPatientsScreen()
+              : const DoctorChatScreen(),
+        ),
+      );
+      return;
+    }
+
+    final data = doc.data() ?? <String, dynamic>{};
+    if ((data['doctorId'] ?? '').toString() != user.uid) {
+      await Navigator.push(
+        context,
+        MaterialPageRoute(builder: (_) => const DoctorPatientsScreen()),
+      );
+      return;
+    }
+
+    final status = (data['status'] ?? '').toString().trim().toLowerCase();
+    final endTime = _parseConsultationEnd(data);
+    final bool expired =
+        endTime != null && !DateTime.now().isBefore(endTime);
+    final bool canOpenChat =
+        status == 'active' ||
+        status == 'completed' ||
+        status == 'selesai' ||
+        status == 'done' ||
+        expired;
+
+    if (!canOpenChat) {
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(
+          const SnackBar(
+            content: Text('Konsultasi belum aktif. Silakan cek daftar pasien.'),
+            behavior: SnackBarBehavior.floating,
+          ),
+        );
+      await Navigator.push(
+        context,
+        MaterialPageRoute(builder: (_) => const DoctorPatientsScreen()),
+      );
+      return;
+    }
+
+    await Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => DoctorPatientChatScreen(
+          patient: <String, dynamic>{
+            ...data,
+            'consultationId': consultationId,
+          },
+        ),
+      ),
+    );
+  }
+
+  Future<void> _openDoctorNotification(LocalNotification item) async {
+    final route = resolveDoctorNotificationRoute(item);
+
     try {
-      await AppNotification.markAsRead(user.uid, item.id);
+      switch (route) {
+        case DoctorNotificationRoute.patientsList:
+          await Navigator.push(
+            context,
+            MaterialPageRoute(builder: (_) => const DoctorPatientsScreen()),
+          );
+          return;
+
+        case DoctorNotificationRoute.patientChat:
+          await _openDoctorConsultationTarget(
+            item,
+            preferPatientsFallback: false,
+          );
+          return;
+
+        case DoctorNotificationRoute.consultationCompleted:
+          await _openDoctorConsultationTarget(
+            item,
+            preferPatientsFallback: true,
+          );
+          return;
+
+        case DoctorNotificationRoute.none:
+          return;
+      }
     } catch (e) {
-      debugPrint('GAGAL MENandaI NOTIFIKASI DIBACA: $e');
+      debugPrint('NOTIFIKASI DOKTER: gagal membuka tujuan: $e');
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Halaman tujuan gagal dibuka.')),
+      );
+    }
+  }
+
+  Future<void> _handleNotificationTap(LocalNotification item) async {
+    if (_isNavigating) return;
+    _isNavigating = true;
+
+    try {
+      final user = FirebaseAuth.instance.currentUser;
+      if (user != null && !item.isRead) {
+        final index = _allNotifications.indexWhere((n) => n.id == item.id);
+        if (index != -1) {
+          _allNotifications[index] = _allNotifications[index].copyWith(
+            isRead: true,
+          );
+          _applyVisibleNotifications();
+        }
+
+        try {
+          await AppNotification.markAsRead(user.uid, item.id);
+        } catch (e) {
+          debugPrint('GAGAL MENANDAI NOTIFIKASI DIBACA: $e');
+        }
+      }
+
+      if (!mounted) return;
+      await _openDoctorNotification(item);
+    } finally {
+      _isNavigating = false;
     }
   }
 

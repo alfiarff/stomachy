@@ -433,7 +433,9 @@ class _ConsultationChatScreenState extends State<ConsultationChatScreen> {
               ),
             ),
 
-            if (_statusLoaded && _isCompleted)
+            if (!_statusLoaded)
+              const SizedBox(height: 8)
+            else if (_isCompleted)
               _buildReadOnlyNotice()
             else ...[
               _buildMessageInput(),
@@ -471,12 +473,12 @@ class _ConsultationChatScreenState extends State<ConsultationChatScreen> {
             ),
           ),
 
-          Expanded(
+          const Expanded(
             child: Center(
               child: Text(
-                _isCompleted ? 'Riwayat Chat' : 'Konsultasi dengan Dokter',
+                'Chat dengan Dokter',
                 textAlign: TextAlign.center,
-                style: const TextStyle(
+                style: TextStyle(
                   fontFamily: 'Fredoka',
                   fontSize: 22,
                   fontWeight: FontWeight.w700,

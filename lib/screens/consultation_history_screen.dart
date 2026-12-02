@@ -16,6 +16,8 @@ import 'edukasi_screen.dart';
 
 import 'profile_screen.dart';
 
+import 'consultation_chat_screen.dart';
+
 import '../widgets/bottom_navigation.dart';
 
 class ConsultationHistoryScreen extends StatefulWidget {
@@ -190,16 +192,12 @@ class _ConsultationHistoryScreenState extends State<ConsultationHistoryScreen> {
       context,
 
       MaterialPageRoute(
-        builder: (_) => ConsultationHistoryChatScreen(
+        builder: (_) => ConsultationChatScreen(
           consultationId: id,
-
           doctorName: _doctorName(data),
-
           specialty: _specialty(data),
-
           doctorImage: _doctorImage(data),
-
-          consultationDate: _consultationDate(data),
+          selectedTime: (data['consultationTime'] ?? '').toString(),
         ),
       ),
     );
@@ -682,7 +680,7 @@ class _ConsultationHistoryChatScreenState
           const Expanded(
             child: Center(
               child: Text(
-                'Riwayat Chat',
+                'Chat dengan Dokter',
                 style: TextStyle(
                   fontFamily: 'Fredoka',
                   fontSize: 22,

@@ -873,6 +873,7 @@ static String _formatDoctorName(String name) {
               notificationId: 'consultation_${doc.id}_started',
               respectSetting: false,
               overwriteExisting: false,
+              contentId: doc.id,
             );
           } catch (e) {
             debugPrint('Notifikasi mulai konsultasi gagal: $e');
