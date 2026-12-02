@@ -64,5 +64,16 @@ void main() {
       expect(NotificationService.registerChatMessageIfNew('msg_a'), isFalse);
       expect(NotificationService.registerChatMessageIfNew('msg_b'), isFalse);
     });
+
+    test('doctor booking notification message formats patient name cleanly', () {
+      expect(
+        NotificationService.buildDoctorBookingBody("Alfiatul Rofi'ah"),
+        "Pasien Alfiatul Rofi'ah telah melakukan booking konsultasi dengan Anda.",
+      );
+      expect(
+        NotificationService.buildDoctorBookingBody('   '),
+        'Pasien Pasien telah melakukan booking konsultasi dengan Anda.',
+      );
+    });
   });
 }

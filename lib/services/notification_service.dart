@@ -267,6 +267,8 @@ static String _formatDoctorName(String name) {
   static final Set<String> _scheduledConsultationIds = <String>{};
   static final Set<String> _handledCompletedConsultations = <String>{};
   static final Set<String> _processingCompletedConsultations = <String>{};
+  static final Set<String> _handledDoctorBookingIds = <String>{};
+  static final Set<String> _processingDoctorBookingIds = <String>{};
   static final Set<String> _shownBookingIds = <String>{};
 
   static Timer? _statusSyncTimer;
@@ -355,6 +357,8 @@ static String _formatDoctorName(String name) {
     _scheduledConsultationIds.clear();
     _handledCompletedConsultations.clear();
     _processingCompletedConsultations.clear();
+    _handledDoctorBookingIds.clear();
+    _processingDoctorBookingIds.clear();
     _processingChatMessageIds.clear();
 
     _watcherSubAsPatient = null;
@@ -421,6 +425,15 @@ static String _formatDoctorName(String name) {
       final DateTime? endTime = _consultationEndTime(data, startTime);
 
       if (status == 'booked') {
+        if (iAmDoctor && (endTime == null || endTime.isAfter(now))) {
+          unawaited(
+            handleDoctorNewBooking(
+              consultationId: doc.id,
+              consultationData: data,
+            ),
+          );
+        }
+
         if (startTime != null && endTime != null) {
           if (endTime.isAfter(now) &&
               !_scheduledConsultationIds.contains(doc.id)) {
@@ -442,6 +455,19 @@ static String _formatDoctorName(String name) {
           }
         }
       } else if (status == 'active') {
+        if (iAmDoctor) {
+          final createdAt = _parseTimestamp(data['createdAt']);
+          if (createdAt != null &&
+              createdAt.isAfter(now.subtract(AppNotification.freshWindow))) {
+            unawaited(
+              handleDoctorNewBooking(
+                consultationId: doc.id,
+                consultationData: data,
+              ),
+            );
+          }
+        }
+
         _ensureMessageSubscription(doc.id, data, user.uid);
 
         if (startTime != null && endTime != null) {
@@ -484,6 +510,90 @@ static String _formatDoctorName(String name) {
 
     if (needsStatusSync) {
       unawaited(syncConsultationStatusesForCurrentUser());
+    }
+  }
+
+  static String buildDoctorBookingBody(String patientName) {
+    final trimmed = patientName.trim();
+    final displayName = trimmed.isEmpty ? 'Pasien' : trimmed;
+    return 'Pasien $displayName telah melakukan booking konsultasi dengan Anda.';
+  }
+
+  static Future<void> handleDoctorNewBooking({
+    required String consultationId,
+    required Map<String, dynamic> consultationData,
+  }) async {
+    final User? user = FirebaseAuth.instance.currentUser;
+    if (user == null || consultationId.trim().isEmpty) return;
+
+    final String doctorId = (consultationData['doctorId'] ?? '').toString();
+    if (doctorId != user.uid) return;
+
+    if (_handledDoctorBookingIds.contains(consultationId) ||
+        _processingDoctorBookingIds.contains(consultationId)) {
+      return;
+    }
+
+    _processingDoctorBookingIds.add(consultationId);
+    try {
+      final String notifId = 'consultation_${consultationId}_booking';
+      final existingNotif = await FirebaseFirestore.instance
+          .collection('users')
+          .doc(user.uid)
+          .collection('notifications')
+          .doc(notifId)
+          .get();
+
+      if (existingNotif.exists) {
+        _handledDoctorBookingIds.add(consultationId);
+        return;
+      }
+
+      final String patientName =
+          (consultationData['userName'] ?? consultationData['name'] ?? '')
+              .toString()
+              .trim();
+      final String body = buildDoctorBookingBody(patientName);
+
+      await AppNotification.create(
+        uid: user.uid,
+        type: 'consultation',
+        title: 'Konsultasi Baru',
+        body: body,
+        notificationId: notifId,
+        createdAt: DateTime.now(),
+        respectSetting: false,
+        overwriteExisting: false,
+        contentId: consultationId,
+      );
+
+      const NotificationDetails details = NotificationDetails(
+        android: AndroidNotificationDetails(
+          'consultation_booking',
+          'Booking Konsultasi',
+          channelDescription: 'Notifikasi saat booking konsultasi berhasil',
+          importance: Importance.high,
+          priority: Priority.high,
+        ),
+        iOS: DarwinNotificationDetails(
+          presentAlert: true,
+          presentBadge: true,
+          presentSound: true,
+        ),
+      );
+
+      await _plugin.show(
+        _consultationId(consultationId) + 50001,
+        'Konsultasi Baru',
+        body,
+        details,
+      );
+
+      _handledDoctorBookingIds.add(consultationId);
+    } catch (e) {
+      debugPrint('NOTIFIKASI BOOKING DOKTER ERROR: $e');
+    } finally {
+      _processingDoctorBookingIds.remove(consultationId);
     }
   }
 
