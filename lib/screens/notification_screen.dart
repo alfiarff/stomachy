@@ -8,8 +8,6 @@ import '../services/notification_service.dart';
 import '../services/admin_content_service.dart';
 import 'user_content_detail_screen.dart';
 import 'admin/admin_article_detail_screen.dart';
-import 'food_recommendation_screen.dart';
-import 'sport_recommendation_screen.dart';
 import 'pengetahuan_screen.dart';
 import 'doctor_screen.dart';
 import 'consultation_chat_screen.dart';
@@ -191,6 +189,25 @@ class AppNotification {
 
     final match = RegExp(
       r'^consultation_(.+?)_(?:booking|started|completed|reminder_.*)$',
+    ).firstMatch(item.id.trim());
+    if (match != null) {
+      final extracted = match.group(1)?.trim();
+      if (extracted != null && extracted.isNotEmpty) {
+        return extracted;
+      }
+    }
+
+    return null;
+  }
+
+  static String? extractContentId(LocalNotification item) {
+    final rawContentId = item.contentId?.trim();
+    if (rawContentId != null && rawContentId.isNotEmpty) {
+      return rawContentId;
+    }
+
+    final match = RegExp(
+      r'^(?:content_(?:edukasi|makanan|olahraga)|article)_(.+)$',
     ).firstMatch(item.id.trim());
     if (match != null) {
       final extracted = match.group(1)?.trim();
@@ -751,11 +768,76 @@ class _NotificationScreenState extends State<NotificationScreen> {
     );
   }
 
+  Future<void> _openRecommendationDetail(
+    LocalNotification item, {
+    required String expectedType,
+  }) async {
+    final resolvedId = AppNotification.extractContentId(item);
+
+    if (resolvedId != null && resolvedId.isNotEmpty) {
+      final doc = await FirebaseFirestore.instance
+          .collection('contents')
+          .doc(resolvedId)
+          .get();
+
+      if (!mounted) return;
+      if (!doc.exists) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Rekomendasi tidak lagi tersedia.'),
+          ),
+        );
+        return;
+      }
+
+      final content = AdminContentItem.fromFirestore(doc);
+      await Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (_) => UserContentDetailScreen(item: content),
+        ),
+      );
+      return;
+    }
+
+    // Fallback aman untuk notifikasi lama tanpa contentId: cocokkan berdasarkan judul/isi notifikasi.
+    final targetTitle = item.body.trim().toLowerCase();
+    if (targetTitle.isNotEmpty) {
+      final snapshot = await FirebaseFirestore.instance
+          .collection('contents')
+          .where('type', isEqualTo: expectedType)
+          .get();
+
+      if (!mounted) return;
+
+      for (final doc in snapshot.docs) {
+        final content = AdminContentItem.fromFirestore(doc);
+        if (content.title.trim().toLowerCase() == targetTitle ||
+            content.summary.trim().toLowerCase() == targetTitle) {
+          await Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (_) => UserContentDetailScreen(item: content),
+            ),
+          );
+          return;
+        }
+      }
+    }
+
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text('Detail rekomendasi tidak ditemukan.'),
+      ),
+    );
+  }
+
   Future<void> _openNotificationContent(
     LocalNotification item,
   ) async {
     final route = resolveUserNotificationRoute(item);
-    final contentId = item.contentId?.trim();
+    final contentId = AppNotification.extractContentId(item);
 
     try {
       switch (route) {
@@ -793,21 +875,11 @@ class _NotificationScreenState extends State<NotificationScreen> {
           return;
 
         case UserNotificationRoute.foodRecommendation:
-          await Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (_) => const FoodRecommendationScreen(),
-            ),
-          );
+          await _openRecommendationDetail(item, expectedType: 'makanan');
           return;
 
         case UserNotificationRoute.sportRecommendation:
-          await Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (_) => const RecommendationSportScreen(),
-            ),
-          );
+          await _openRecommendationDetail(item, expectedType: 'olahraga');
           return;
 
         case UserNotificationRoute.educationContent:

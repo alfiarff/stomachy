@@ -10,7 +10,14 @@ import 'doctor_patient_chat_screen.dart';
 import 'doctor_profile_screen.dart';
 
 class DoctorChatScreen extends StatefulWidget {
-  const DoctorChatScreen({super.key});
+  final String? initialConsultationId;
+  final String? initialPatientId;
+
+  const DoctorChatScreen({
+    super.key,
+    this.initialConsultationId,
+    this.initialPatientId,
+  });
   @override
   State<DoctorChatScreen> createState() => _DoctorChatScreenState();
 }
@@ -89,6 +96,22 @@ class _DoctorChatScreenState extends State<DoctorChatScreen> {
       chats.add({...data, 'consultationId': document.id});
     }
     chats.sort((a, b) {
+      final String targetCid = (widget.initialConsultationId ?? '').trim();
+      final String targetPid = (widget.initialPatientId ?? '').trim();
+      if (targetCid.isNotEmpty) {
+        final bool aMatch =
+            (a['consultationId'] ?? '').toString() == targetCid &&
+            (targetPid.isEmpty ||
+                (a['userId'] ?? '').toString().trim() == targetPid);
+        final bool bMatch =
+            (b['consultationId'] ?? '').toString() == targetCid &&
+            (targetPid.isEmpty ||
+                (b['userId'] ?? '').toString().trim() == targetPid);
+        if (aMatch != bMatch) {
+          return aMatch ? -1 : 1;
+        }
+      }
+
       final Timestamp? aTime =
           _getTimestamp(a['updatedAt']) ??
           _getTimestamp(a['createdAt']) ??

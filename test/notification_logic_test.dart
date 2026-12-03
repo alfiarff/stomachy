@@ -143,6 +143,26 @@ void main() {
         ),
         isNull,
       );
+      expect(
+        AppNotification.extractContentId(
+          makeNotif(
+            id: 'content_makanan_food123',
+            type: 'makanan',
+            title: 'Rekomendasi Makanan Baru',
+          ),
+        ),
+        'food123',
+      );
+      expect(
+        AppNotification.extractContentId(
+          makeNotif(
+            id: 'content_olahraga_sport456',
+            type: 'olahraga',
+            title: 'Rekomendasi Olahraga Baru',
+          ),
+        ),
+        'sport456',
+      );
     });
 
     test('resolves all 8 User notification routes accurately', () {
@@ -221,7 +241,7 @@ void main() {
             contentId: 'c1',
           ),
         ),
-        DoctorNotificationRoute.patientsList,
+        DoctorNotificationRoute.chatList,
       );
       expect(
         resolveDoctorNotificationRoute(

@@ -10,6 +10,7 @@ import 'doctor_chat_screen.dart';
 import 'doctor_patient_chat_screen.dart';
 
 enum DoctorNotificationRoute {
+  chatList,
   patientsList,
   patientChat,
   consultationCompleted,
@@ -29,7 +30,7 @@ DoctorNotificationRoute resolveDoctorNotificationRoute(LocalNotification item) {
       if (id.endsWith('_booking') ||
           title.contains('konsultasi baru') ||
           title.contains('booking')) {
-        return DoctorNotificationRoute.patientsList;
+        return DoctorNotificationRoute.chatList;
       }
       if (id.contains('reminder_before_start') ||
           id.endsWith('_reminder_0') ||
@@ -265,11 +266,55 @@ class _DoctorNotificationScreenState extends State<DoctorNotificationScreen> {
     );
   }
 
+  Future<void> _openDoctorChatListForBooking(LocalNotification item) async {
+    final user = FirebaseAuth.instance.currentUser;
+    final consultationId = AppNotification.extractConsultationId(item);
+    String? verifiedConsultationId;
+    String? verifiedPatientId;
+
+    if (user != null &&
+        consultationId != null &&
+        consultationId.isNotEmpty) {
+      final doc = await FirebaseFirestore.instance
+          .collection('consultations')
+          .doc(consultationId)
+          .get();
+
+      if (!mounted) return;
+
+      if (doc.exists) {
+        final data = doc.data() ?? <String, dynamic>{};
+        if ((data['doctorId'] ?? '').toString() == user.uid) {
+          verifiedConsultationId = consultationId;
+          final pid = (data['userId'] ?? '').toString().trim();
+          if (pid.isNotEmpty) {
+            verifiedPatientId = pid;
+          }
+        }
+      }
+    }
+
+    if (!mounted) return;
+    await Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => DoctorChatScreen(
+          initialConsultationId: verifiedConsultationId,
+          initialPatientId: verifiedPatientId,
+        ),
+      ),
+    );
+  }
+
   Future<void> _openDoctorNotification(LocalNotification item) async {
     final route = resolveDoctorNotificationRoute(item);
 
     try {
       switch (route) {
+        case DoctorNotificationRoute.chatList:
+          await _openDoctorChatListForBooking(item);
+          return;
+
         case DoctorNotificationRoute.patientsList:
           await Navigator.push(
             context,
