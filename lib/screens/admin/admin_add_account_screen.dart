@@ -670,79 +670,81 @@ class _AdminAddAccountScreenState extends State<AdminAddAccountScreen> {
   // TOMBOL BATAL DAN SIMPAN
   // ============================================================
 
-  Widget _buildActionButtons() {
-    return Row(
-      children: [
-        Expanded(
-          child: SizedBox(
-            height: 48,
-            child: ElevatedButton(
-              onPressed: _isSaving ? null : () => Navigator.pop(context),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.white,
-                foregroundColor: brown,
-                disabledBackgroundColor: Colors.white,
-                elevation: 2,
-                shadowColor: Colors.black.withOpacity(0.09),
-                side: BorderSide.none,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(25),
-                ),
+ 
+Widget _buildActionButtons() {
+  return Row(
+    children: [
+      Expanded(
+        child: SizedBox(
+          height: 48,
+          child: ElevatedButton(
+            onPressed: _isSaving ? null : () => Navigator.pop(context),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.white,
+              foregroundColor: brown,
+              disabledBackgroundColor: Colors.white,
+              elevation: 2,
+              shadowColor: Colors.black.withOpacity(0.09),
+              side: BorderSide.none,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(25),
               ),
-              child: const Text(
-                'Batal',
-                style: TextStyle(
-                  fontFamily: 'Nunito',
-                  fontSize: 12,
-                  fontWeight: FontWeight.w800,
-                  color: brown,
-                ),
+            ),
+            child: const Text(
+              'Batal',
+              style: TextStyle(
+                fontFamily: 'Nunito',
+                fontSize: 12,
+                fontWeight: FontWeight.w800,
+                color: brown,
               ),
             ),
           ),
         ),
+      ),
 
-        const SizedBox(width: 12),
+      const SizedBox(width: 12),
 
-        Expanded(
-          child: SizedBox(
-            height: 48,
-            child: ElevatedButton(
-              onPressed: _isSaving ? null : _saveAccount,
-              style: ElevatedButton.styleFrom(
-                backgroundColor: softOrange,
-                foregroundColor: const Color(0xFF5A392F),
-                disabledBackgroundColor: softOrange,
-                elevation: 2,
-                shadowColor: Colors.black.withOpacity(0.12),
-                side: BorderSide.none,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(25),
-                ),
+      Expanded(
+        child: SizedBox(
+          height: 48,
+          child: ElevatedButton(
+            onPressed: _isSaving ? null : _saveAccount,
+            style: ElevatedButton.styleFrom(
+              backgroundColor: const Color(0xFFB9543A),
+              foregroundColor: Colors.white,
+              disabledBackgroundColor: const Color(0xFFD9B9AD),
+              disabledForegroundColor: Colors.white70,
+              elevation: 3,
+              shadowColor: Colors.black.withOpacity(0.20),
+              side: BorderSide.none,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(25),
               ),
-              child: _isSaving
-                  ? const SizedBox(
-                      width: 19,
-                      height: 19,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2,
-                        color: brown,
-                      ),
-                    )
-                  : const Text(
-                      'Simpan Data Akun',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontFamily: 'Nunito',
-                        fontSize: 12,
-                        fontWeight: FontWeight.w800,
-                        color: Color(0xFF5A392F),
-                      ),
+            ),
+            child: _isSaving
+                ? const SizedBox(
+                    width: 19,
+                    height: 19,
+                    child: CircularProgressIndicator(
+                      strokeWidth: 2,
+                      color: Colors.white,
                     ),
-            ),
+                  )
+                : const Text(
+                    'Simpan Data Akun',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontFamily: 'Nunito',
+                      fontSize: 12,
+                      fontWeight: FontWeight.w800,
+                      color: Colors.white,
+                    ),
+                  ),
           ),
         ),
-      ],
-    );
-  }
+      ),
+    ],
+  );
+}
 }
