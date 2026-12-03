@@ -362,6 +362,9 @@ class _ScreeningLoadingScreenState extends State<ScreeningLoadingScreen> {
     }
 
     switch (frequency) {
+      case 'Harian':
+        return 'Daily';
+
       case 'Mingguan':
         return 'Weekly';
 
@@ -378,12 +381,18 @@ class _ScreeningLoadingScreenState extends State<ScreeningLoadingScreen> {
   // MAPPING SYMPTOM
   // ===============================================================
 
-  String _mapSymptom({required bool? step2Value, required String? frequency}) {
+  String _mapSymptom({
+    required bool? step2Value,
+    required String? frequency,
+  }) {
     if (step2Value == false) {
       return 'No';
     }
 
     switch (frequency) {
+      case 'Harian':
+        return 'All the time';
+
       case 'Mingguan':
         return 'Once a week';
 
@@ -395,6 +404,7 @@ class _ScreeningLoadingScreenState extends State<ScreeningLoadingScreen> {
         return 'No';
     }
   }
+
 
   // ===============================================================
   // BOTTOM NAVIGATION
