@@ -2,13 +2,28 @@ import 'package:tflite_flutter/tflite_flutter.dart';
 
 class StomachyModelService {
   late Interpreter _interpreter;
-
   bool _isLoaded = false;
+
+  static const int expectedFeatures = 27;
+  static const double threshold = 0.5;
 
   Future<void> loadModel() async {
     _interpreter = await Interpreter.fromAsset(
       'assets/models/stomachy_ann.tflite',
     );
+
+    // Pastikan jumlah input model sesuai encoder terbaru.
+    final inputShape = _interpreter.getInputTensor(0).shape;
+
+    if (inputShape.last != expectedFeatures) {
+      _interpreter.close();
+
+      throw StateError(
+        'Input model tidak sesuai. '
+        'Shape model: $inputShape, '
+        'seharusnya memiliki $expectedFeatures fitur.',
+      );
+    }
 
     _isLoaded = true;
   }
@@ -70,148 +85,235 @@ class StomachyModelService {
   }) {
     final List<double> input = [];
 
-    // ============================================================
-    // 0. AGE
-    // MinMaxScaler:
-    // scaled = (age - (-18)) * 0.01923077
-    // ============================================================
+    // =====================================================
+    // 1. AGE
+    // MinMaxScaler: min = 18, max = 70
+    // =====================================================
 
-    final double scaledAge = (age - (-18.0)) * 0.01923077;
-
+    final double scaledAge = (age - 18.0) / 52.0;
     input.add(scaledAge);
 
-    // ============================================================
-    // 1 - 2. GENDER
-    // ============================================================
+    // =====================================================
+    // 2. GENDER (2 fitur)
+    // =====================================================
 
-    input.add(gender == 'Female' ? 1.0 : 0.0);
+    final normalizedGender = gender.trim().toLowerCase();
 
-    input.add(gender == 'Male' ? 1.0 : 0.0);
+    final genderValue = normalizedGender == 'perempuan'
+        ? 'Female'
+        : normalizedGender == 'laki-laki'
+            ? 'Male'
+            : gender.trim();
 
-    // ============================================================
-    // 3 - 7. HEARTBURN
-    // ============================================================
+    input.addAll(
+      _oneHot(
+        genderValue,
+        ['Female', 'Male'],
+        'Gender',
+      ),
+    );
 
-    input.add(heartBurn == 'All the time' ? 1.0 : 0.0);
+    // =====================================================
+    // 3. HEARTBURN (2 fitur)
+    // =====================================================
 
-    input.add(heartBurn == 'No' ? 1.0 : 0.0);
+    final heartBurnValue = _normalizeYesNo(heartBurn);
 
-    input.add(heartBurn == 'Once a month' ? 1.0 : 0.0);
+    input.addAll(
+      _oneHot(
+        heartBurnValue,
+        ['no', 'yes'],
+        'HeartBurn',
+      ),
+    );
 
-    input.add(heartBurn == 'Once a week' ? 1.0 : 0.0);
+    // =====================================================
+    // 4. HEARTBURN FREQUENCY (4 fitur)
+    // =====================================================
 
-    input.add(heartBurn == 'Twice a week' ? 1.0 : 0.0);
+    input.addAll(
+      _oneHot(
+        _normalizeFrequency(hbFrequency),
+        ['Daily', 'Monthly', 'No symptoms', 'Weekly'],
+        'Hbfrequency',
+      ),
+    );
 
-    // ============================================================
-    // 8 - 11. HEARTBURN FREQUENCY
-    // ============================================================
+    // =====================================================
+    // 5. REFLUX (2 fitur)
+    // =====================================================
 
-    input.add(hbFrequency == 'Daily' ? 1.0 : 0.0);
+    final refluxValue = _normalizeYesNo(reflux);
 
-    input.add(hbFrequency == 'Monthly' ? 1.0 : 0.0);
+    input.addAll(
+      _oneHot(
+        refluxValue,
+        ['no', 'yes'],
+        'Reflux',
+      ),
+    );
 
-    input.add(hbFrequency == 'No symptoms' ? 1.0 : 0.0);
+    // =====================================================
+    // 6. REFLUX FREQUENCY (4 fitur)
+    // =====================================================
 
-    input.add(hbFrequency == 'Weekly' ? 1.0 : 0.0);
+    input.addAll(
+      _oneHot(
+        _normalizeFrequency(refluxFrequency),
+        ['Daily', 'Monthly', 'No symptoms', 'Weekly'],
+        'RefluxFrequency',
+      ),
+    );
 
-    // ============================================================
-    // 12 - 16. REFLUX
-    // ============================================================
+    // =====================================================
+    // 7. CHEST PAIN (2 fitur)
+    // =====================================================
 
-    input.add(reflux == 'All the time' ? 1.0 : 0.0);
+    final chestPainValue = _normalizeYesNo(chestPain);
 
-    input.add(reflux == 'No' ? 1.0 : 0.0);
+    input.addAll(
+      _oneHot(
+        chestPainValue,
+        ['no', 'yes'],
+        'ChestPain',
+      ),
+    );
 
-    input.add(reflux == 'Once a month' ? 1.0 : 0.0);
+    // =====================================================
+    // 8. CHEST PAIN FREQUENCY (4 fitur)
+    // =====================================================
 
-    input.add(reflux == 'Once a week' ? 1.0 : 0.0);
+    input.addAll(
+      _oneHot(
+        _normalizeFrequency(cpFrequency),
+        ['Daily', 'Monthly', 'No symptoms', 'Weekly'],
+        'CPfrequency',
+      ),
+    );
 
-    input.add(reflux == 'Twice a week' ? 1.0 : 0.0);
+    // =====================================================
+    // 9. ABDOMINAL FULLNESS (2 fitur)
+    // =====================================================
 
-    // ============================================================
-    // 17 - 20. REFLUX FREQUENCY
-    // ============================================================
+    input.addAll(
+      _oneHot(
+        _normalizeYesNo(abdFullness),
+        ['no', 'yes'],
+        'AbdFullness',
+      ),
+    );
 
-    input.add(refluxFrequency == 'Daily' ? 1.0 : 0.0);
+    // =====================================================
+    // 10. MEDICATION (2 fitur)
+    // =====================================================
 
-    input.add(refluxFrequency == 'Monthly' ? 1.0 : 0.0);
+    input.addAll(
+      _oneHot(
+        _normalizeYesNo(medication),
+        ['no', 'yes'],
+        'Medication',
+      ),
+    );
 
-    input.add(refluxFrequency == 'No symptoms' ? 1.0 : 0.0);
+    // =====================================================
+    // 11. ENOUGH SLEEP (2 fitur)
+    // =====================================================
 
-    input.add(refluxFrequency == 'Weekly' ? 1.0 : 0.0);
+    input.addAll(
+      _oneHot(
+        _normalizeYesNo(enoughSleep),
+        ['no', 'yes'],
+        'EnoughSleep',
+      ),
+    );
 
-    // ============================================================
-    // 21 - 25. CHEST PAIN
-    // ============================================================
+    // =====================================================
+    // VALIDASI JUMLAH FITUR
+    // =====================================================
 
-    input.add(chestPain == 'All the time' ? 1.0 : 0.0);
-
-    input.add(chestPain == 'No' ? 1.0 : 0.0);
-
-    input.add(chestPain == 'Once a month' ? 1.0 : 0.0);
-
-    input.add(chestPain == 'Once a week' ? 1.0 : 0.0);
-
-    input.add(chestPain == 'Twice a week' ? 1.0 : 0.0);
-
-    // ============================================================
-    // 26 - 29. CHEST PAIN FREQUENCY
-    // ============================================================
-
-    input.add(cpFrequency == 'Daily' ? 1.0 : 0.0);
-
-    input.add(cpFrequency == 'Monthly' ? 1.0 : 0.0);
-
-    input.add(cpFrequency == 'No symptoms' ? 1.0 : 0.0);
-
-    input.add(cpFrequency == 'Weekly' ? 1.0 : 0.0);
-
-    // ============================================================
-    // 30 - 34. ABDOMINAL FULLNESS
-    // ============================================================
-
-    input.add(abdFullness == 'All the time' ? 1.0 : 0.0);
-
-    input.add(abdFullness == 'No' ? 1.0 : 0.0);
-
-    input.add(abdFullness == 'Once a month' ? 1.0 : 0.0);
-
-    input.add(abdFullness == 'Once a week' ? 1.0 : 0.0);
-
-    input.add(abdFullness == 'Twice a week' ? 1.0 : 0.0);
-
-    // ============================================================
-    // 35 - 36. MEDICATION
-    // ============================================================
-
-    input.add(medication == 'No' ? 1.0 : 0.0);
-
-    input.add(medication == 'yes' ? 1.0 : 0.0);
-
-    // ============================================================
-    // 37 - 38. ENOUGH SLEEP
-    // ============================================================
-
-    input.add(enoughSleep == 'no' ? 1.0 : 0.0);
-
-    input.add(enoughSleep == 'yes' ? 1.0 : 0.0);
-
-    // ============================================================
-    // VALIDASI
-    // ============================================================
-
-    if (input.length != 39) {
+    if (input.length != expectedFeatures) {
       throw Exception(
-        'Jumlah feature salah: ${input.length}. '
-        'Seharusnya 39.',
+        'Jumlah fitur salah: ${input.length}. '
+        'Seharusnya $expectedFeatures.',
       );
     }
 
     return [input];
   }
 
+  // Mengubah jawaban menjadi kategori no / yes.
+  String _normalizeYesNo(String value) {
+    final normalized = value.trim().toLowerCase();
+
+    switch (normalized) {
+      case 'no':
+      case 'tidak':
+      case 'false':
+        return 'no';
+
+      case 'yes':
+      case 'ya':
+      case 'true':
+      case 'all the time':
+      case 'once a month':
+      case 'once a week':
+      case 'twice a week':
+        return 'yes';
+
+      default:
+        throw ArgumentError(
+          'Kategori jawaban tidak dikenal: $value',
+        );
+    }
+  }
+
+  // Mengubah frekuensi ke kategori encoder.
+  String _normalizeFrequency(String value) {
+    final normalized = value.trim().toLowerCase();
+
+    switch (normalized) {
+      case 'harian':
+      case 'daily':
+        return 'Daily';
+
+      case 'mingguan':
+      case 'weekly':
+        return 'Weekly';
+
+      case 'bulanan':
+      case 'monthly':
+        return 'Monthly';
+
+      case 'tidak ada':
+      case 'no symptoms':
+        return 'No symptoms';
+
+      default:
+        throw ArgumentError(
+          'Kategori frekuensi tidak dikenal: $value',
+        );
+    }
+  }
+
+  // Membuat One-Hot Encoding berdasarkan urutan kategori.
+  List<double> _oneHot(
+    String value,
+    List<String> categories,
+    String featureName,
+  ) {
+    if (!categories.contains(value)) {
+      throw ArgumentError(
+        'Kategori "$value" tidak valid untuk $featureName.',
+      );
+    }
+
+    return categories
+        .map((category) => category == value ? 1.0 : 0.0)
+        .toList();
+  }
+
   String classify(double probability) {
-    return probability >= 0.5 ? 'GORD+' : 'GORD-';
+    return probability >= threshold ? 'GORD+' : 'GORD-';
   }
 
   void dispose() {
