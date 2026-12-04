@@ -1,0 +1,1888 @@
+{
+    "1201": [
+        {
+            "code": "120101",
+            "name": "Barus"
+        },
+        {
+            "code": "120102",
+            "name": "Sorkam"
+        },
+        {
+            "code": "120103",
+            "name": "Pandan"
+        },
+        {
+            "code": "120104",
+            "name": "Pinangsori"
+        },
+        {
+            "code": "120105",
+            "name": "Manduamas"
+        },
+        {
+            "code": "120106",
+            "name": "Kolang"
+        },
+        {
+            "code": "120107",
+            "name": "Tapian Nauli"
+        },
+        {
+            "code": "120108",
+            "name": "Sibabangun"
+        },
+        {
+            "code": "120109",
+            "name": "Sosorgadong"
+        },
+        {
+            "code": "120110",
+            "name": "Sorkam Barat"
+        },
+        {
+            "code": "120111",
+            "name": "Sirandorung"
+        },
+        {
+            "code": "120112",
+            "name": "Andam Dewi"
+        },
+        {
+            "code": "120113",
+            "name": "Sitahuis"
+        },
+        {
+            "code": "120114",
+            "name": "Tukka"
+        },
+        {
+            "code": "120115",
+            "name": "Badiri"
+        },
+        {
+            "code": "120116",
+            "name": "Pasaribu Tobing"
+        },
+        {
+            "code": "120117",
+            "name": "Barus Utara"
+        },
+        {
+            "code": "120118",
+            "name": "Suka Bangun"
+        },
+        {
+            "code": "120119",
+            "name": "Lumut"
+        },
+        {
+            "code": "120120",
+            "name": "Sarudik"
+        }
+    ],
+    "1202": [
+        {
+            "code": "120201",
+            "name": "Tarutung"
+        },
+        {
+            "code": "120202",
+            "name": "Siatas Barita"
+        },
+        {
+            "code": "120203",
+            "name": "Adiankoting"
+        },
+        {
+            "code": "120204",
+            "name": "Sipoholon"
+        },
+        {
+            "code": "120205",
+            "name": "Pahae Julu"
+        },
+        {
+            "code": "120206",
+            "name": "Pahae Jae"
+        },
+        {
+            "code": "120207",
+            "name": "Simangumban"
+        },
+        {
+            "code": "120208",
+            "name": "Purbatua"
+        },
+        {
+            "code": "120209",
+            "name": "Siborongborong"
+        },
+        {
+            "code": "120210",
+            "name": "Pagaran"
+        },
+        {
+            "code": "120211",
+            "name": "Parmonangan"
+        },
+        {
+            "code": "120212",
+            "name": "Sipahutar"
+        },
+        {
+            "code": "120213",
+            "name": "Pangaribuan"
+        },
+        {
+            "code": "120214",
+            "name": "Garoga"
+        },
+        {
+            "code": "120215",
+            "name": "Muara"
+        }
+    ],
+    "1203": [
+        {
+            "code": "120301",
+            "name": "Angkola Barat"
+        },
+        {
+            "code": "120302",
+            "name": "Batang Toru"
+        },
+        {
+            "code": "120303",
+            "name": "Angkola Timur"
+        },
+        {
+            "code": "120304",
+            "name": "Sipirok"
+        },
+        {
+            "code": "120305",
+            "name": "Saipar Dolok Hole"
+        },
+        {
+            "code": "120306",
+            "name": "Angkola Selatan"
+        },
+        {
+            "code": "120307",
+            "name": "Batang Angkola"
+        },
+        {
+            "code": "120314",
+            "name": "Arse"
+        },
+        {
+            "code": "120320",
+            "name": "Marancar"
+        },
+        {
+            "code": "120321",
+            "name": "Sayur Matinggi"
+        },
+        {
+            "code": "120322",
+            "name": "Aek Bilah"
+        },
+        {
+            "code": "120329",
+            "name": "Muara Batang Toru"
+        },
+        {
+            "code": "120330",
+            "name": "Tano Tombangan Angkola"
+        },
+        {
+            "code": "120331",
+            "name": "Angkola Sangkunur"
+        },
+        {
+            "code": "120332",
+            "name": "Angkola Muara Tais"
+        }
+    ],
+    "1204": [
+        {
+            "code": "120405",
+            "name": "Hiliduho"
+        },
+        {
+            "code": "120406",
+            "name": "Gido"
+        },
+        {
+            "code": "120410",
+            "name": "Idanogawo"
+        },
+        {
+            "code": "120411",
+            "name": "Bawolato"
+        },
+        {
+            "code": "120420",
+            "name": "Hiliserangkai"
+        },
+        {
+            "code": "120421",
+            "name": "Botomuzoi"
+        },
+        {
+            "code": "120427",
+            "name": "Ulugawo"
+        },
+        {
+            "code": "120428",
+            "name": "Ma'u"
+        },
+        {
+            "code": "120429",
+            "name": "Somolo-molo"
+        },
+        {
+            "code": "120435",
+            "name": "Sogae'adu"
+        }
+    ],
+    "1205": [
+        {
+            "code": "120501",
+            "name": "Bahorok"
+        },
+        {
+            "code": "120502",
+            "name": "Salapian"
+        },
+        {
+            "code": "120503",
+            "name": "Kuala"
+        },
+        {
+            "code": "120504",
+            "name": "Sei Bingai"
+        },
+        {
+            "code": "120505",
+            "name": "Binjai"
+        },
+        {
+            "code": "120506",
+            "name": "Selesai"
+        },
+        {
+            "code": "120507",
+            "name": "Stabat"
+        },
+        {
+            "code": "120508",
+            "name": "Wampu"
+        },
+        {
+            "code": "120509",
+            "name": "Secanggang"
+        },
+        {
+            "code": "120510",
+            "name": "Hinai"
+        },
+        {
+            "code": "120511",
+            "name": "Tanjung Pura"
+        },
+        {
+            "code": "120512",
+            "name": "Padang Tualang"
+        },
+        {
+            "code": "120513",
+            "name": "Gebang"
+        },
+        {
+            "code": "120514",
+            "name": "Babalan"
+        },
+        {
+            "code": "120515",
+            "name": "Pangkalan Susu"
+        },
+        {
+            "code": "120516",
+            "name": "Besitang"
+        },
+        {
+            "code": "120517",
+            "name": "Sei Lepan"
+        },
+        {
+            "code": "120518",
+            "name": "Berandan Barat"
+        },
+        {
+            "code": "120519",
+            "name": "Batang Serangan"
+        },
+        {
+            "code": "120520",
+            "name": "Sawit Seberang"
+        },
+        {
+            "code": "120521",
+            "name": "Sirapit"
+        },
+        {
+            "code": "120522",
+            "name": "Kutambaru"
+        },
+        {
+            "code": "120523",
+            "name": "Pematang Jaya"
+        }
+    ],
+    "1206": [
+        {
+            "code": "120601",
+            "name": "Kabanjahe"
+        },
+        {
+            "code": "120602",
+            "name": "Berastagi"
+        },
+        {
+            "code": "120603",
+            "name": "Barusjahe"
+        },
+        {
+            "code": "120604",
+            "name": "Tigapanah"
+        },
+        {
+            "code": "120605",
+            "name": "Merek"
+        },
+        {
+            "code": "120606",
+            "name": "Munte"
+        },
+        {
+            "code": "120607",
+            "name": "Juhar"
+        },
+        {
+            "code": "120608",
+            "name": "Tigabinanga"
+        },
+        {
+            "code": "120609",
+            "name": "Laubaleng"
+        },
+        {
+            "code": "120610",
+            "name": "Mardingding"
+        },
+        {
+            "code": "120611",
+            "name": "Payung"
+        },
+        {
+            "code": "120612",
+            "name": "Simpang Empat"
+        },
+        {
+            "code": "120613",
+            "name": "Kutabuluh"
+        },
+        {
+            "code": "120614",
+            "name": "Dolat Rayat"
+        },
+        {
+            "code": "120615",
+            "name": "Merdeka"
+        },
+        {
+            "code": "120616",
+            "name": "Naman Teran"
+        },
+        {
+            "code": "120617",
+            "name": "Tiganderket"
+        }
+    ],
+    "1207": [
+        {
+            "code": "120701",
+            "name": "Gunung Meriah"
+        },
+        {
+            "code": "120702",
+            "name": "Tanjung Morawa"
+        },
+        {
+            "code": "120703",
+            "name": "Sibolangit"
+        },
+        {
+            "code": "120704",
+            "name": "Kutalimbaru"
+        },
+        {
+            "code": "120705",
+            "name": "Pancur Batu"
+        },
+        {
+            "code": "120706",
+            "name": "Namo Rambe"
+        },
+        {
+            "code": "120707",
+            "name": "Biru-Biru"
+        },
+        {
+            "code": "120708",
+            "name": "Sinembah Tanjung Muda Hilir"
+        },
+        {
+            "code": "120709",
+            "name": "Bangun Purba"
+        },
+        {
+            "code": "120719",
+            "name": "Galang"
+        },
+        {
+            "code": "120720",
+            "name": "Sinembah Tanjung Muda Hulu"
+        },
+        {
+            "code": "120721",
+            "name": "Patumbak"
+        },
+        {
+            "code": "120722",
+            "name": "Deli Tua"
+        },
+        {
+            "code": "120723",
+            "name": "Sunggal"
+        },
+        {
+            "code": "120724",
+            "name": "Hamparan Perak"
+        },
+        {
+            "code": "120725",
+            "name": "Labuhan Deli"
+        },
+        {
+            "code": "120726",
+            "name": "Percut Sei Tuan"
+        },
+        {
+            "code": "120727",
+            "name": "Batang Kuis"
+        },
+        {
+            "code": "120728",
+            "name": "Lubuk Pakam"
+        },
+        {
+            "code": "120731",
+            "name": "Pagar Merbau"
+        },
+        {
+            "code": "120732",
+            "name": "Pantai Labu"
+        },
+        {
+            "code": "120733",
+            "name": "Beringin"
+        }
+    ],
+    "1208": [
+        {
+            "code": "120801",
+            "name": "Siantar"
+        },
+        {
+            "code": "120802",
+            "name": "Gunung Malela"
+        },
+        {
+            "code": "120803",
+            "name": "Gunung Maligas"
+        },
+        {
+            "code": "120804",
+            "name": "Panei"
+        },
+        {
+            "code": "120805",
+            "name": "Panombeian Panei"
+        },
+        {
+            "code": "120806",
+            "name": "Jorlang Hataran"
+        },
+        {
+            "code": "120807",
+            "name": "Raya Kahean"
+        },
+        {
+            "code": "120808",
+            "name": "Bosar Maligas"
+        },
+        {
+            "code": "120809",
+            "name": "Sidamanik"
+        },
+        {
+            "code": "120810",
+            "name": "Pamatang Sidamanik"
+        },
+        {
+            "code": "120811",
+            "name": "Tanah Jawa"
+        },
+        {
+            "code": "120812",
+            "name": "Hatonduhan"
+        },
+        {
+            "code": "120813",
+            "name": "Dolok Panribuan"
+        },
+        {
+            "code": "120814",
+            "name": "Purba"
+        },
+        {
+            "code": "120815",
+            "name": "Haranggaol Horisan"
+        },
+        {
+            "code": "120816",
+            "name": "Girsang Sipangan Bolon"
+        },
+        {
+            "code": "120817",
+            "name": "Dolok Batu Nanggar"
+        },
+        {
+            "code": "120818",
+            "name": "Hutabayu Raja"
+        },
+        {
+            "code": "120819",
+            "name": "Jawa Maraja Bah Jambi"
+        },
+        {
+            "code": "120820",
+            "name": "Dolok Pardamean"
+        },
+        {
+            "code": "120821",
+            "name": "Pematang Bandar"
+        },
+        {
+            "code": "120822",
+            "name": "Bandar Huluan"
+        },
+        {
+            "code": "120823",
+            "name": "Bandar"
+        },
+        {
+            "code": "120824",
+            "name": "Bandar Masilam"
+        },
+        {
+            "code": "120825",
+            "name": "Silimakuta"
+        },
+        {
+            "code": "120826",
+            "name": "Dolok Silao"
+        },
+        {
+            "code": "120827",
+            "name": "Silou Kahean"
+        },
+        {
+            "code": "120828",
+            "name": "Tapian Dolok"
+        },
+        {
+            "code": "120829",
+            "name": "Raya"
+        },
+        {
+            "code": "120830",
+            "name": "Ujung Padang"
+        },
+        {
+            "code": "120831",
+            "name": "Pamatang Silima Huta"
+        },
+        {
+            "code": "120832",
+            "name": "Dolog Masagal"
+        }
+    ],
+    "1209": [
+        {
+            "code": "120908",
+            "name": "Meranti"
+        },
+        {
+            "code": "120909",
+            "name": "Air Joman"
+        },
+        {
+            "code": "120910",
+            "name": "Tanjung Balai"
+        },
+        {
+            "code": "120911",
+            "name": "Sei Kepayang"
+        },
+        {
+            "code": "120912",
+            "name": "Simpang Empat"
+        },
+        {
+            "code": "120913",
+            "name": "Air Batu"
+        },
+        {
+            "code": "120914",
+            "name": "Pulau Rakyat"
+        },
+        {
+            "code": "120915",
+            "name": "Bandar Pulau"
+        },
+        {
+            "code": "120916",
+            "name": "Buntu Pane"
+        },
+        {
+            "code": "120917",
+            "name": "Bandar Pasir Mandoge"
+        },
+        {
+            "code": "120918",
+            "name": "Aek Kuasan"
+        },
+        {
+            "code": "120919",
+            "name": "Kota Kisaran Barat"
+        },
+        {
+            "code": "120920",
+            "name": "Kota Kisaran Timur"
+        },
+        {
+            "code": "120921",
+            "name": "Aek Songsongan"
+        },
+        {
+            "code": "120922",
+            "name": "Rahuning"
+        },
+        {
+            "code": "120923",
+            "name": "Sei Dadap"
+        },
+        {
+            "code": "120924",
+            "name": "Sei Kepayang Barat"
+        },
+        {
+            "code": "120925",
+            "name": "Sei Kepayang Timur"
+        },
+        {
+            "code": "120926",
+            "name": "Tinggi Raja"
+        },
+        {
+            "code": "120927",
+            "name": "Setia Janji"
+        },
+        {
+            "code": "120928",
+            "name": "Silau Laut"
+        },
+        {
+            "code": "120929",
+            "name": "Rawang Panca Arga"
+        },
+        {
+            "code": "120930",
+            "name": "Pulo Bandring"
+        },
+        {
+            "code": "120931",
+            "name": "Teluk Dalam"
+        },
+        {
+            "code": "120932",
+            "name": "Aek Ledong"
+        }
+    ],
+    "1210": [
+        {
+            "code": "121001",
+            "name": "Rantau Utara"
+        },
+        {
+            "code": "121002",
+            "name": "Rantau Selatan"
+        },
+        {
+            "code": "121007",
+            "name": "Bilah Barat"
+        },
+        {
+            "code": "121008",
+            "name": "Bilah Hilir"
+        },
+        {
+            "code": "121009",
+            "name": "Bilah Hulu"
+        },
+        {
+            "code": "121014",
+            "name": "Pangkatan"
+        },
+        {
+            "code": "121018",
+            "name": "Panai Tengah"
+        },
+        {
+            "code": "121019",
+            "name": "Panai Hilir"
+        },
+        {
+            "code": "121020",
+            "name": "Panai Hulu"
+        }
+    ],
+    "1211": [
+        {
+            "code": "121101",
+            "name": "Sidikalang"
+        },
+        {
+            "code": "121102",
+            "name": "Sumbul"
+        },
+        {
+            "code": "121103",
+            "name": "Tigalingga"
+        },
+        {
+            "code": "121104",
+            "name": "Siempat Nempu"
+        },
+        {
+            "code": "121105",
+            "name": "Silima Pungga Pungga"
+        },
+        {
+            "code": "121106",
+            "name": "Tanah Pinem"
+        },
+        {
+            "code": "121107",
+            "name": "Siempat Nempu Hulu"
+        },
+        {
+            "code": "121108",
+            "name": "Siempat Nempu Hilir"
+        },
+        {
+            "code": "121109",
+            "name": "Pegagan Hilir"
+        },
+        {
+            "code": "121110",
+            "name": "Parbuluan"
+        },
+        {
+            "code": "121111",
+            "name": "Lae Parira"
+        },
+        {
+            "code": "121112",
+            "name": "Gunung Sitember"
+        },
+        {
+            "code": "121113",
+            "name": "Berampu"
+        },
+        {
+            "code": "121114",
+            "name": "Silahisabungan"
+        },
+        {
+            "code": "121115",
+            "name": "Sitinjo"
+        }
+    ],
+    "1212": [
+        {
+            "code": "121201",
+            "name": "Balige"
+        },
+        {
+            "code": "121202",
+            "name": "Laguboti"
+        },
+        {
+            "code": "121203",
+            "name": "Silaen"
+        },
+        {
+            "code": "121204",
+            "name": "Habinsaran"
+        },
+        {
+            "code": "121205",
+            "name": "Pintu Pohan Meranti"
+        },
+        {
+            "code": "121206",
+            "name": "Borbor"
+        },
+        {
+            "code": "121207",
+            "name": "Porsea"
+        },
+        {
+            "code": "121208",
+            "name": "Ajibata"
+        },
+        {
+            "code": "121209",
+            "name": "Lumban Julu"
+        },
+        {
+            "code": "121210",
+            "name": "Uluan"
+        },
+        {
+            "code": "121219",
+            "name": "Sigumpar"
+        },
+        {
+            "code": "121220",
+            "name": "Siantar Narumonda"
+        },
+        {
+            "code": "121221",
+            "name": "Nassau"
+        },
+        {
+            "code": "121222",
+            "name": "Tampahan"
+        },
+        {
+            "code": "121223",
+            "name": "Bonatua Lunasi"
+        },
+        {
+            "code": "121224",
+            "name": "Parmaksian"
+        }
+    ],
+    "1213": [
+        {
+            "code": "121301",
+            "name": "Panyabungan"
+        },
+        {
+            "code": "121302",
+            "name": "Panyabungan Utara"
+        },
+        {
+            "code": "121303",
+            "name": "Panyabungan Timur"
+        },
+        {
+            "code": "121304",
+            "name": "Panyabungan Selatan"
+        },
+        {
+            "code": "121305",
+            "name": "Panyabungan Barat"
+        },
+        {
+            "code": "121306",
+            "name": "Siabu"
+        },
+        {
+            "code": "121307",
+            "name": "Bukit Malintang"
+        },
+        {
+            "code": "121308",
+            "name": "Kotanopan"
+        },
+        {
+            "code": "121309",
+            "name": "Lembah Sorik Marapi"
+        },
+        {
+            "code": "121310",
+            "name": "Tambangan"
+        },
+        {
+            "code": "121311",
+            "name": "Ulu Pungkut"
+        },
+        {
+            "code": "121312",
+            "name": "Muara Sipongi"
+        },
+        {
+            "code": "121313",
+            "name": "Batang Natal"
+        },
+        {
+            "code": "121314",
+            "name": "Lingga Bayu"
+        },
+        {
+            "code": "121315",
+            "name": "Batahan"
+        },
+        {
+            "code": "121316",
+            "name": "Natal"
+        },
+        {
+            "code": "121317",
+            "name": "Muara Batang Gadis"
+        },
+        {
+            "code": "121318",
+            "name": "Ranto Baek"
+        },
+        {
+            "code": "121319",
+            "name": "Huta Bargot"
+        },
+        {
+            "code": "121320",
+            "name": "Puncak Sorik Marapi"
+        },
+        {
+            "code": "121321",
+            "name": "Pakantan"
+        },
+        {
+            "code": "121322",
+            "name": "Sinunukan"
+        },
+        {
+            "code": "121323",
+            "name": "Naga Juang"
+        }
+    ],
+    "1214": [
+        {
+            "code": "121401",
+            "name": "Lolomatua"
+        },
+        {
+            "code": "121402",
+            "name": "Gomo"
+        },
+        {
+            "code": "121403",
+            "name": "Lahusa"
+        },
+        {
+            "code": "121404",
+            "name": "Hibala"
+        },
+        {
+            "code": "121405",
+            "name": "Pulau-Pulau Batu"
+        },
+        {
+            "code": "121406",
+            "name": "Teluk Dalam"
+        },
+        {
+            "code": "121407",
+            "name": "Amandraya"
+        },
+        {
+            "code": "121408",
+            "name": "Lolowau"
+        },
+        {
+            "code": "121409",
+            "name": "Susua"
+        },
+        {
+            "code": "121410",
+            "name": "Maniamolo"
+        },
+        {
+            "code": "121411",
+            "name": "Hilimegai"
+        },
+        {
+            "code": "121412",
+            "name": "Toma"
+        },
+        {
+            "code": "121413",
+            "name": "Mazino"
+        },
+        {
+            "code": "121414",
+            "name": "Umbunasi"
+        },
+        {
+            "code": "121415",
+            "name": "Aramo"
+        },
+        {
+            "code": "121416",
+            "name": "Pulau-Pulau Batu Timur"
+        },
+        {
+            "code": "121417",
+            "name": "Mazo"
+        },
+        {
+            "code": "121418",
+            "name": "Fanayama"
+        },
+        {
+            "code": "121419",
+            "name": "Ulunoyo"
+        },
+        {
+            "code": "121420",
+            "name": "Huruna"
+        },
+        {
+            "code": "121421",
+            "name": "O'o'u"
+        },
+        {
+            "code": "121422",
+            "name": "Onohazumba"
+        },
+        {
+            "code": "121423",
+            "name": "Hilisalawa'ahe"
+        },
+        {
+            "code": "121424",
+            "name": "Ulususua"
+        },
+        {
+            "code": "121425",
+            "name": "Sidua'ori"
+        },
+        {
+            "code": "121426",
+            "name": "Somambawa"
+        },
+        {
+            "code": "121427",
+            "name": "Boronadu"
+        },
+        {
+            "code": "121428",
+            "name": "Simuk"
+        },
+        {
+            "code": "121429",
+            "name": "Pulau-Pulau Batu Barat"
+        },
+        {
+            "code": "121430",
+            "name": "Pulau-Pulau Batu Utara"
+        },
+        {
+            "code": "121431",
+            "name": "Tanah Masa"
+        },
+        {
+            "code": "121432",
+            "name": "Luahagundre Maniamolo"
+        },
+        {
+            "code": "121433",
+            "name": "Onolalu"
+        },
+        {
+            "code": "121434",
+            "name": "Ulu Idanotae"
+        },
+        {
+            "code": "121435",
+            "name": "Idanotae"
+        }
+    ],
+    "1215": [
+        {
+            "code": "121501",
+            "name": "Sitelu Tali Urang Jehe"
+        },
+        {
+            "code": "121502",
+            "name": "Kerajaan"
+        },
+        {
+            "code": "121503",
+            "name": "Salak"
+        },
+        {
+            "code": "121504",
+            "name": "Sitelu Tali Urang Julu"
+        },
+        {
+            "code": "121505",
+            "name": "Pergetteng Getteng Sengkut"
+        },
+        {
+            "code": "121506",
+            "name": "Pagindar"
+        },
+        {
+            "code": "121507",
+            "name": "Tinada"
+        },
+        {
+            "code": "121508",
+            "name": "Siempat Rube"
+        }
+    ],
+    "1216": [
+        {
+            "code": "121601",
+            "name": "Parlilitan"
+        },
+        {
+            "code": "121602",
+            "name": "Pollung"
+        },
+        {
+            "code": "121603",
+            "name": "Baktiraja"
+        },
+        {
+            "code": "121604",
+            "name": "Paranginan"
+        },
+        {
+            "code": "121605",
+            "name": "Lintong Nihuta"
+        },
+        {
+            "code": "121606",
+            "name": "Dolok Sanggul"
+        },
+        {
+            "code": "121607",
+            "name": "Sijamapolang"
+        },
+        {
+            "code": "121608",
+            "name": "Onan Ganjang"
+        },
+        {
+            "code": "121609",
+            "name": "Pakkat"
+        },
+        {
+            "code": "121610",
+            "name": "Tarabintang"
+        }
+    ],
+    "1217": [
+        {
+            "code": "121701",
+            "name": "Simanindo"
+        },
+        {
+            "code": "121702",
+            "name": "Onan Runggu"
+        },
+        {
+            "code": "121703",
+            "name": "Nainggolan"
+        },
+        {
+            "code": "121704",
+            "name": "Palipi"
+        },
+        {
+            "code": "121705",
+            "name": "Harian"
+        },
+        {
+            "code": "121706",
+            "name": "Sianjar Mula Mula"
+        },
+        {
+            "code": "121707",
+            "name": "Ronggur Nihuta"
+        },
+        {
+            "code": "121708",
+            "name": "Pangururan"
+        },
+        {
+            "code": "121709",
+            "name": "Sitio-tio"
+        }
+    ],
+    "1218": [
+        {
+            "code": "121801",
+            "name": "Pantai Cermin"
+        },
+        {
+            "code": "121802",
+            "name": "Perbaungan"
+        },
+        {
+            "code": "121803",
+            "name": "Teluk Mengkudu"
+        },
+        {
+            "code": "121804",
+            "name": "Sei Rampah"
+        },
+        {
+            "code": "121805",
+            "name": "Tanjung Beringin"
+        },
+        {
+            "code": "121806",
+            "name": "Bandar Khalipah"
+        },
+        {
+            "code": "121807",
+            "name": "Dolok Merawan"
+        },
+        {
+            "code": "121808",
+            "name": "Sipispis"
+        },
+        {
+            "code": "121809",
+            "name": "Dolok Masihul"
+        },
+        {
+            "code": "121810",
+            "name": "Kotarih"
+        },
+        {
+            "code": "121811",
+            "name": "Silinda"
+        },
+        {
+            "code": "121812",
+            "name": "Serba Jadi"
+        },
+        {
+            "code": "121813",
+            "name": "Tebing Tinggi"
+        },
+        {
+            "code": "121814",
+            "name": "Pegajahan"
+        },
+        {
+            "code": "121815",
+            "name": "Sei Bamban"
+        },
+        {
+            "code": "121816",
+            "name": "Tebing Syahbandar"
+        },
+        {
+            "code": "121817",
+            "name": "Bintang Bayu"
+        }
+    ],
+    "1219": [
+        {
+            "code": "121901",
+            "name": "Medang Deras"
+        },
+        {
+            "code": "121902",
+            "name": "Sei Suka"
+        },
+        {
+            "code": "121903",
+            "name": "Air Putih"
+        },
+        {
+            "code": "121904",
+            "name": "Lima Puluh"
+        },
+        {
+            "code": "121905",
+            "name": "Talawi"
+        },
+        {
+            "code": "121906",
+            "name": "Tanjung Tiram"
+        },
+        {
+            "code": "121907",
+            "name": "Sei Balai"
+        },
+        {
+            "code": "121908",
+            "name": "Laut Tador"
+        },
+        {
+            "code": "121909",
+            "name": "Lima Puluh Pesisir"
+        },
+        {
+            "code": "121910",
+            "name": "Datuk Lima Puluh"
+        },
+        {
+            "code": "121911",
+            "name": "Datuk Tanah Datar"
+        },
+        {
+            "code": "121912",
+            "name": "Nibung Hangus"
+        }
+    ],
+    "1220": [
+        {
+            "code": "122001",
+            "name": "Dolok Sigompulon"
+        },
+        {
+            "code": "122002",
+            "name": "Dolok"
+        },
+        {
+            "code": "122003",
+            "name": "Halongonan"
+        },
+        {
+            "code": "122004",
+            "name": "Padang Bolak"
+        },
+        {
+            "code": "122005",
+            "name": "Padang Bolak Julu"
+        },
+        {
+            "code": "122006",
+            "name": "Portibi"
+        },
+        {
+            "code": "122007",
+            "name": "Batang Onang"
+        },
+        {
+            "code": "122008",
+            "name": "Simangambat"
+        },
+        {
+            "code": "122009",
+            "name": "Hulu Sihapas"
+        },
+        {
+            "code": "122010",
+            "name": "Padang Bolak Tenggara"
+        },
+        {
+            "code": "122011",
+            "name": "Halongonan Timur"
+        },
+        {
+            "code": "122012",
+            "name": "Ujung Batu"
+        }
+    ],
+    "1221": [
+        {
+            "code": "122101",
+            "name": "Sosopan"
+        },
+        {
+            "code": "122102",
+            "name": "Barumun Tengah"
+        },
+        {
+            "code": "122103",
+            "name": "Huristak"
+        },
+        {
+            "code": "122104",
+            "name": "Lubuk Barumun"
+        },
+        {
+            "code": "122105",
+            "name": "Hutaraja Tinggi"
+        },
+        {
+            "code": "122106",
+            "name": "Ulu Barumun"
+        },
+        {
+            "code": "122107",
+            "name": "Barumun"
+        },
+        {
+            "code": "122108",
+            "name": "Sosa"
+        },
+        {
+            "code": "122109",
+            "name": "Batang Lubu Sutam"
+        },
+        {
+            "code": "122110",
+            "name": "Barumun Selatan"
+        },
+        {
+            "code": "122111",
+            "name": "Aek Nabara Barumun"
+        },
+        {
+            "code": "122112",
+            "name": "Sihapas Barumun"
+        },
+        {
+            "code": "122113",
+            "name": "Barumun Baru"
+        },
+        {
+            "code": "122114",
+            "name": "Ulu Sosa"
+        },
+        {
+            "code": "122115",
+            "name": "Sosa Julu"
+        },
+        {
+            "code": "122116",
+            "name": "Barumun Barat"
+        },
+        {
+            "code": "122117",
+            "name": "Sosa Timur"
+        }
+    ],
+    "1222": [
+        {
+            "code": "122201",
+            "name": "Kotapinang"
+        },
+        {
+            "code": "122202",
+            "name": "Kampung Rakyat"
+        },
+        {
+            "code": "122203",
+            "name": "Torgamba"
+        },
+        {
+            "code": "122204",
+            "name": "Sungai Kanan"
+        },
+        {
+            "code": "122205",
+            "name": "Silangkitang"
+        }
+    ],
+    "1223": [
+        {
+            "code": "122301",
+            "name": "Kualuh Hulu"
+        },
+        {
+            "code": "122302",
+            "name": "Kualuh Leidong"
+        },
+        {
+            "code": "122303",
+            "name": "Kualuh Hilir"
+        },
+        {
+            "code": "122304",
+            "name": "Aek Kuo"
+        },
+        {
+            "code": "122305",
+            "name": "Marbau"
+        },
+        {
+            "code": "122306",
+            "name": "Na IX-X"
+        },
+        {
+            "code": "122307",
+            "name": "Aek Natas"
+        },
+        {
+            "code": "122308",
+            "name": "Kualuh Selatan"
+        }
+    ],
+    "1224": [
+        {
+            "code": "122401",
+            "name": "Lotu"
+        },
+        {
+            "code": "122402",
+            "name": "Sawo"
+        },
+        {
+            "code": "122403",
+            "name": "Tuhemberua"
+        },
+        {
+            "code": "122404",
+            "name": "Sitolu Ori"
+        },
+        {
+            "code": "122405",
+            "name": "Namohalu Esiwa"
+        },
+        {
+            "code": "122406",
+            "name": "Alasa Talumuzoi"
+        },
+        {
+            "code": "122407",
+            "name": "Alasa"
+        },
+        {
+            "code": "122408",
+            "name": "Tugala Oyo"
+        },
+        {
+            "code": "122409",
+            "name": "Afulu"
+        },
+        {
+            "code": "122410",
+            "name": "Lahewa"
+        },
+        {
+            "code": "122411",
+            "name": "Lahewa Timur"
+        }
+    ],
+    "1225": [
+        {
+            "code": "122501",
+            "name": "Lahomi"
+        },
+        {
+            "code": "122502",
+            "name": "Sirombu"
+        },
+        {
+            "code": "122503",
+            "name": "Mandrehe Barat"
+        },
+        {
+            "code": "122504",
+            "name": "Moro'o"
+        },
+        {
+            "code": "122505",
+            "name": "Mandrehe"
+        },
+        {
+            "code": "122506",
+            "name": "Mandrehe Utara"
+        },
+        {
+            "code": "122507",
+            "name": "Lolofitu Moi"
+        },
+        {
+            "code": "122508",
+            "name": "Ulu Moro'o"
+        }
+    ],
+    "1271": [
+        {
+            "code": "127101",
+            "name": "Medan Kota"
+        },
+        {
+            "code": "127102",
+            "name": "Medan Sunggal"
+        },
+        {
+            "code": "127103",
+            "name": "Medan Helvetia"
+        },
+        {
+            "code": "127104",
+            "name": "Medan Denai"
+        },
+        {
+            "code": "127105",
+            "name": "Medan Barat"
+        },
+        {
+            "code": "127106",
+            "name": "Medan Deli"
+        },
+        {
+            "code": "127107",
+            "name": "Medan Tuntungan"
+        },
+        {
+            "code": "127108",
+            "name": "Medan Belawan"
+        },
+        {
+            "code": "127109",
+            "name": "Medan Amplas"
+        },
+        {
+            "code": "127110",
+            "name": "Medan Area"
+        },
+        {
+            "code": "127111",
+            "name": "Medan Johor"
+        },
+        {
+            "code": "127112",
+            "name": "Medan Marelan"
+        },
+        {
+            "code": "127113",
+            "name": "Medan Labuhan"
+        },
+        {
+            "code": "127114",
+            "name": "Medan Tembung"
+        },
+        {
+            "code": "127115",
+            "name": "Medan Maimun"
+        },
+        {
+            "code": "127116",
+            "name": "Medan Polonia"
+        },
+        {
+            "code": "127117",
+            "name": "Medan Baru"
+        },
+        {
+            "code": "127118",
+            "name": "Medan Perjuangan"
+        },
+        {
+            "code": "127119",
+            "name": "Medan Petisah"
+        },
+        {
+            "code": "127120",
+            "name": "Medan Timur"
+        },
+        {
+            "code": "127121",
+            "name": "Medan Selayang"
+        }
+    ],
+    "1272": [
+        {
+            "code": "127201",
+            "name": "Siantar Timur"
+        },
+        {
+            "code": "127202",
+            "name": "Siantar Barat"
+        },
+        {
+            "code": "127203",
+            "name": "Siantar Utara"
+        },
+        {
+            "code": "127204",
+            "name": "Siantar Selatan"
+        },
+        {
+            "code": "127205",
+            "name": "Siantar Marihat"
+        },
+        {
+            "code": "127206",
+            "name": "Siantar Martoba"
+        },
+        {
+            "code": "127207",
+            "name": "Siantar Sitalasari"
+        },
+        {
+            "code": "127208",
+            "name": "Siantar Marimbun"
+        }
+    ],
+    "1273": [
+        {
+            "code": "127301",
+            "name": "Sibolga Utara"
+        },
+        {
+            "code": "127302",
+            "name": "Sibolga Kota"
+        },
+        {
+            "code": "127303",
+            "name": "Sibolga Selatan"
+        },
+        {
+            "code": "127304",
+            "name": "Sibolga Sambas"
+        }
+    ],
+    "1274": [
+        {
+            "code": "127401",
+            "name": "Tanjungbalai Selatan"
+        },
+        {
+            "code": "127402",
+            "name": "Tanjungbalai Utara"
+        },
+        {
+            "code": "127403",
+            "name": "Sei Tualang Raso"
+        },
+        {
+            "code": "127404",
+            "name": "Teluk Nibung"
+        },
+        {
+            "code": "127405",
+            "name": "Datuk Bandar"
+        },
+        {
+            "code": "127406",
+            "name": "Datuk Bandar Timur"
+        }
+    ],
+    "1275": [
+        {
+            "code": "127501",
+            "name": "Binjai Utara"
+        },
+        {
+            "code": "127502",
+            "name": "Binjai Kota"
+        },
+        {
+            "code": "127503",
+            "name": "Binjai Barat"
+        },
+        {
+            "code": "127504",
+            "name": "Binjai Timur"
+        },
+        {
+            "code": "127505",
+            "name": "Binjai Selatan"
+        }
+    ],
+    "1276": [
+        {
+            "code": "127601",
+            "name": "Padang Hulu"
+        },
+        {
+            "code": "127602",
+            "name": "Rambutan"
+        },
+        {
+            "code": "127603",
+            "name": "Padang Hilir"
+        },
+        {
+            "code": "127604",
+            "name": "Bajenis"
+        },
+        {
+            "code": "127605",
+            "name": "Tebing Tinggi Kota"
+        }
+    ],
+    "1277": [
+        {
+            "code": "127701",
+            "name": "Padangsidimpuan Utara"
+        },
+        {
+            "code": "127702",
+            "name": "Padangsidimpuan Selatan"
+        },
+        {
+            "code": "127703",
+            "name": "Padangsidimpuan Batunadua"
+        },
+        {
+            "code": "127704",
+            "name": "Padangsidimpuan Hutaimbaru"
+        },
+        {
+            "code": "127705",
+            "name": "Padangsidimpuan Tenggara"
+        },
+        {
+            "code": "127706",
+            "name": "Padangsidimpuan Angkola Julu"
+        }
+    ],
+    "1278": [
+        {
+            "code": "127801",
+            "name": "Gunungsitoli"
+        },
+        {
+            "code": "127802",
+            "name": "Gunungsitoli Selatan"
+        },
+        {
+            "code": "127803",
+            "name": "Gunungsitoli Utara"
+        },
+        {
+            "code": "127804",
+            "name": "Gunungsitoli Idanoi"
+        },
+        {
+            "code": "127805",
+            "name": "Gunungsitoli Alo'oa"
+        },
+        {
+            "code": "127806",
+            "name": "Gunungsitoli Barat"
+        }
+    ]
+}

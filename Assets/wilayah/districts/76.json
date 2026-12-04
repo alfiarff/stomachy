@@ -1,0 +1,290 @@
+{
+    "7601": [
+        {
+            "code": "760101",
+            "name": "Bambalamotu"
+        },
+        {
+            "code": "760102",
+            "name": "Pasangkayu"
+        },
+        {
+            "code": "760103",
+            "name": "Baras"
+        },
+        {
+            "code": "760104",
+            "name": "Sarudu"
+        },
+        {
+            "code": "760105",
+            "name": "Dapurang"
+        },
+        {
+            "code": "760106",
+            "name": "Duripoku"
+        },
+        {
+            "code": "760107",
+            "name": "Bulu Taba"
+        },
+        {
+            "code": "760108",
+            "name": "Tikke Raya"
+        },
+        {
+            "code": "760109",
+            "name": "Pedongga"
+        },
+        {
+            "code": "760110",
+            "name": "Bambaira"
+        },
+        {
+            "code": "760111",
+            "name": "Sarjo"
+        },
+        {
+            "code": "760112",
+            "name": "Lariang"
+        }
+    ],
+    "7602": [
+        {
+            "code": "760201",
+            "name": "Mamuju"
+        },
+        {
+            "code": "760202",
+            "name": "Tapalang"
+        },
+        {
+            "code": "760203",
+            "name": "Kalukku"
+        },
+        {
+            "code": "760204",
+            "name": "Kalumpang"
+        },
+        {
+            "code": "760207",
+            "name": "Papalang"
+        },
+        {
+            "code": "760208",
+            "name": "Sampaga"
+        },
+        {
+            "code": "760211",
+            "name": "Tommo"
+        },
+        {
+            "code": "760212",
+            "name": "Simboro"
+        },
+        {
+            "code": "760213",
+            "name": "Tapalang Barat"
+        },
+        {
+            "code": "760215",
+            "name": "Bonehau"
+        },
+        {
+            "code": "760216",
+            "name": "Kepulauan Bala Balakang"
+        }
+    ],
+    "7603": [
+        {
+            "code": "760301",
+            "name": "Mambi"
+        },
+        {
+            "code": "760302",
+            "name": "Aralle"
+        },
+        {
+            "code": "760303",
+            "name": "Mamasa"
+        },
+        {
+            "code": "760304",
+            "name": "Pana"
+        },
+        {
+            "code": "760305",
+            "name": "Tabulahan"
+        },
+        {
+            "code": "760306",
+            "name": "Sumarorong"
+        },
+        {
+            "code": "760307",
+            "name": "Messawa"
+        },
+        {
+            "code": "760308",
+            "name": "Sesenapadang"
+        },
+        {
+            "code": "760309",
+            "name": "Tanduk Kalua"
+        },
+        {
+            "code": "760310",
+            "name": "Tabang"
+        },
+        {
+            "code": "760311",
+            "name": "Bambang"
+        },
+        {
+            "code": "760312",
+            "name": "Balla"
+        },
+        {
+            "code": "760313",
+            "name": "Nosu"
+        },
+        {
+            "code": "760314",
+            "name": "Tawalian"
+        },
+        {
+            "code": "760315",
+            "name": "Rantebulahan Timur"
+        },
+        {
+            "code": "760316",
+            "name": "Buntumalangka"
+        },
+        {
+            "code": "760317",
+            "name": "Mehalaan"
+        }
+    ],
+    "7604": [
+        {
+            "code": "760401",
+            "name": "Tinambung"
+        },
+        {
+            "code": "760402",
+            "name": "Campalagian"
+        },
+        {
+            "code": "760403",
+            "name": "Wonomulyo"
+        },
+        {
+            "code": "760404",
+            "name": "Polewali"
+        },
+        {
+            "code": "760405",
+            "name": "Tutar"
+        },
+        {
+            "code": "760406",
+            "name": "Binuang"
+        },
+        {
+            "code": "760407",
+            "name": "Tapango"
+        },
+        {
+            "code": "760408",
+            "name": "Mapilli"
+        },
+        {
+            "code": "760409",
+            "name": "Matangnga"
+        },
+        {
+            "code": "760410",
+            "name": "Luyo"
+        },
+        {
+            "code": "760411",
+            "name": "Limboro"
+        },
+        {
+            "code": "760412",
+            "name": "Balanipa"
+        },
+        {
+            "code": "760413",
+            "name": "Anreapi"
+        },
+        {
+            "code": "760414",
+            "name": "Matakali"
+        },
+        {
+            "code": "760415",
+            "name": "Allu"
+        },
+        {
+            "code": "760416",
+            "name": "Bulo"
+        }
+    ],
+    "7605": [
+        {
+            "code": "760501",
+            "name": "Banggae"
+        },
+        {
+            "code": "760502",
+            "name": "Pamboang"
+        },
+        {
+            "code": "760503",
+            "name": "Sendana"
+        },
+        {
+            "code": "760504",
+            "name": "Malunda"
+        },
+        {
+            "code": "760505",
+            "name": "Ulumanda"
+        },
+        {
+            "code": "760506",
+            "name": "Tammerodo Sendana"
+        },
+        {
+            "code": "760507",
+            "name": "Tubo Sendana"
+        },
+        {
+            "code": "760508",
+            "name": "Banggae Timur"
+        }
+    ],
+    "7606": [
+        {
+            "code": "760601",
+            "name": "Tobadak"
+        },
+        {
+            "code": "760602",
+            "name": "Pangale"
+        },
+        {
+            "code": "760603",
+            "name": "Budong-Budong"
+        },
+        {
+            "code": "760604",
+            "name": "Topoyo"
+        },
+        {
+            "code": "760605",
+            "name": "Karossa"
+        }
+    ]
+}

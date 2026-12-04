@@ -1,0 +1,324 @@
+{
+    "3401": [
+        {
+            "code": "340101",
+            "name": "Temon"
+        },
+        {
+            "code": "340102",
+            "name": "Wates"
+        },
+        {
+            "code": "340103",
+            "name": "Panjatan"
+        },
+        {
+            "code": "340104",
+            "name": "Galur"
+        },
+        {
+            "code": "340105",
+            "name": "Lendah"
+        },
+        {
+            "code": "340106",
+            "name": "Sentolo"
+        },
+        {
+            "code": "340107",
+            "name": "Pengasih"
+        },
+        {
+            "code": "340108",
+            "name": "Kokap"
+        },
+        {
+            "code": "340109",
+            "name": "Girimulyo"
+        },
+        {
+            "code": "340110",
+            "name": "Nanggulan"
+        },
+        {
+            "code": "340111",
+            "name": "Samigaluh"
+        },
+        {
+            "code": "340112",
+            "name": "Kalibawang"
+        }
+    ],
+    "3402": [
+        {
+            "code": "340201",
+            "name": "Srandakan"
+        },
+        {
+            "code": "340202",
+            "name": "Sanden"
+        },
+        {
+            "code": "340203",
+            "name": "Kretek"
+        },
+        {
+            "code": "340204",
+            "name": "Pundong"
+        },
+        {
+            "code": "340205",
+            "name": "Bambanglipuro"
+        },
+        {
+            "code": "340206",
+            "name": "Pandak"
+        },
+        {
+            "code": "340207",
+            "name": "Pajangan"
+        },
+        {
+            "code": "340208",
+            "name": "Bantul"
+        },
+        {
+            "code": "340209",
+            "name": "Jetis"
+        },
+        {
+            "code": "340210",
+            "name": "Imogiri"
+        },
+        {
+            "code": "340211",
+            "name": "Dlingo"
+        },
+        {
+            "code": "340212",
+            "name": "Banguntapan"
+        },
+        {
+            "code": "340213",
+            "name": "Pleret"
+        },
+        {
+            "code": "340214",
+            "name": "Piyungan"
+        },
+        {
+            "code": "340215",
+            "name": "Sewon"
+        },
+        {
+            "code": "340216",
+            "name": "Kasihan"
+        },
+        {
+            "code": "340217",
+            "name": "Sedayu"
+        }
+    ],
+    "3403": [
+        {
+            "code": "340301",
+            "name": "Wonosari"
+        },
+        {
+            "code": "340302",
+            "name": "Nglipar"
+        },
+        {
+            "code": "340303",
+            "name": "Playen"
+        },
+        {
+            "code": "340304",
+            "name": "Patuk"
+        },
+        {
+            "code": "340305",
+            "name": "Paliyan"
+        },
+        {
+            "code": "340306",
+            "name": "Panggang"
+        },
+        {
+            "code": "340307",
+            "name": "Tepus"
+        },
+        {
+            "code": "340308",
+            "name": "Semanu"
+        },
+        {
+            "code": "340309",
+            "name": "Karangmojo"
+        },
+        {
+            "code": "340310",
+            "name": "Ponjong"
+        },
+        {
+            "code": "340311",
+            "name": "Rongkop"
+        },
+        {
+            "code": "340312",
+            "name": "Semin"
+        },
+        {
+            "code": "340313",
+            "name": "Ngawen"
+        },
+        {
+            "code": "340314",
+            "name": "Gedangsari"
+        },
+        {
+            "code": "340315",
+            "name": "Saptosari"
+        },
+        {
+            "code": "340316",
+            "name": "Girisubo"
+        },
+        {
+            "code": "340317",
+            "name": "Tanjungsari"
+        },
+        {
+            "code": "340318",
+            "name": "Purwosari"
+        }
+    ],
+    "3404": [
+        {
+            "code": "340401",
+            "name": "Gamping"
+        },
+        {
+            "code": "340402",
+            "name": "Godean"
+        },
+        {
+            "code": "340403",
+            "name": "Moyudan"
+        },
+        {
+            "code": "340404",
+            "name": "Minggir"
+        },
+        {
+            "code": "340405",
+            "name": "Seyegan"
+        },
+        {
+            "code": "340406",
+            "name": "Mlati"
+        },
+        {
+            "code": "340407",
+            "name": "Depok"
+        },
+        {
+            "code": "340408",
+            "name": "Berbah"
+        },
+        {
+            "code": "340409",
+            "name": "Prambanan"
+        },
+        {
+            "code": "340410",
+            "name": "Kalasan"
+        },
+        {
+            "code": "340411",
+            "name": "Ngemplak"
+        },
+        {
+            "code": "340412",
+            "name": "Ngaglik"
+        },
+        {
+            "code": "340413",
+            "name": "Sleman"
+        },
+        {
+            "code": "340414",
+            "name": "Tempel"
+        },
+        {
+            "code": "340415",
+            "name": "Turi"
+        },
+        {
+            "code": "340416",
+            "name": "Pakem"
+        },
+        {
+            "code": "340417",
+            "name": "Cangkringan"
+        }
+    ],
+    "3471": [
+        {
+            "code": "347101",
+            "name": "Tegalrejo"
+        },
+        {
+            "code": "347102",
+            "name": "Jetis"
+        },
+        {
+            "code": "347103",
+            "name": "Gondokusuman"
+        },
+        {
+            "code": "347104",
+            "name": "Danurejan"
+        },
+        {
+            "code": "347105",
+            "name": "Gedongtengen"
+        },
+        {
+            "code": "347106",
+            "name": "Ngampilan"
+        },
+        {
+            "code": "347107",
+            "name": "Wirobrajan"
+        },
+        {
+            "code": "347108",
+            "name": "Mantrijeron"
+        },
+        {
+            "code": "347109",
+            "name": "Kraton"
+        },
+        {
+            "code": "347110",
+            "name": "Gondomanan"
+        },
+        {
+            "code": "347111",
+            "name": "Pakualaman"
+        },
+        {
+            "code": "347112",
+            "name": "Mergangsan"
+        },
+        {
+            "code": "347113",
+            "name": "Umbulharjo"
+        },
+        {
+            "code": "347114",
+            "name": "Kotagede"
+        }
+    ]
+}

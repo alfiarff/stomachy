@@ -3,13 +3,20 @@ import 'package:flutter/material.dart';
 
 import 'home_screen.dart';
 import 'doctor_screen.dart';
+import '../services/satusehat_service.dart';
 import '../widgets/bottom_navigation.dart';
 import 'edukasi_screen.dart';
+import 'personal_information_screen.dart';
 import 'profile_screen.dart';
 import 'screening_question_screen.dart';
 
 class ScreeningScreen extends StatefulWidget {
-  const ScreeningScreen({super.key});
+  final Future<SatusehatScreeningEligibility> Function()? eligibilityChecker;
+
+  const ScreeningScreen({
+    super.key,
+    this.eligibilityChecker,
+  });
 
   @override
   State<ScreeningScreen> createState() => _ScreeningScreenState();
@@ -17,9 +24,155 @@ class ScreeningScreen extends StatefulWidget {
 
 class _ScreeningScreenState extends State<ScreeningScreen> {
   int _selectedIndex = 1;
+  bool _isCheckingEligibility = false;
+  bool _initialDialogShown = false;
 
   final Color backgroundColor = const Color(0xFFFFF5ED);
   final Color brown = const Color(0xFFB05039);
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _checkOnEntry();
+    });
+  }
+
+  Future<SatusehatScreeningEligibility> _checkEligibility() {
+    if (widget.eligibilityChecker != null) {
+      return widget.eligibilityChecker!();
+    }
+    return SatusehatService.checkScreeningEligibility();
+  }
+
+  Future<void> _checkOnEntry() async {
+    if (!mounted || _initialDialogShown) return;
+    try {
+      final eligibility = await _checkEligibility();
+      if (!mounted) return;
+      if (!eligibility.isEligible && !_initialDialogShown) {
+        _initialDialogShown = true;
+        await _showIncompleteProfileDialog();
+      }
+    } catch (_) {
+      // Abaikan error entry check agar pengguna tetap bisa melihat halaman dan mencoba ulang saat menekan Mulai Sekarang.
+    }
+  }
+
+  Future<void> _handleStartScreening() async {
+    if (_isCheckingEligibility) return;
+
+    setState(() {
+      _isCheckingEligibility = true;
+    });
+
+    try {
+      final eligibility = await _checkEligibility();
+      if (!mounted) return;
+
+      setState(() {
+        _isCheckingEligibility = false;
+      });
+
+      if (!eligibility.isEligible) {
+        await _showIncompleteProfileDialog();
+        return;
+      }
+
+      await Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) => const ScreeningQuestionScreen(),
+        ),
+      );
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _isCheckingEligibility = false;
+      });
+      await _showIncompleteProfileDialog();
+    } finally {
+      if (mounted && _isCheckingEligibility) {
+        setState(() {
+          _isCheckingEligibility = false;
+        });
+      }
+    }
+  }
+
+  Future<void> _showIncompleteProfileDialog() async {
+    await showDialog<void>(
+      context: context,
+      barrierDismissible: true,
+      builder: (dialogContext) {
+        return AlertDialog(
+          backgroundColor: const Color(0xFFFFFCF9),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(18),
+          ),
+          title: const Text(
+            'Informasi Pribadi Belum Lengkap',
+            style: TextStyle(
+              fontFamily: 'Fredoka',
+              fontSize: 18,
+              fontWeight: FontWeight.w700,
+              color: Color(0xFF5A392F),
+            ),
+          ),
+          content: const Text(
+            'Silakan lengkapi informasi pribadi dan hubungkan identitas pasien dengan SATUSEHAT terlebih dahulu sebelum melakukan skrining.',
+            style: TextStyle(
+              fontFamily: 'Nunito',
+              fontSize: 12.5,
+              height: 1.45,
+              color: Color(0xFF493C37),
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialogContext),
+              child: const Text(
+                'Nanti',
+                style: TextStyle(
+                  fontFamily: 'Nunito',
+                  fontSize: 12,
+                  fontWeight: FontWeight.w700,
+                  color: Color(0xFF6B5B53),
+                ),
+              ),
+            ),
+            ElevatedButton(
+              onPressed: () async {
+                Navigator.pop(dialogContext);
+                await Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const PersonalInformationScreen(),
+                  ),
+                );
+              },
+              style: ElevatedButton.styleFrom(
+                backgroundColor: brown,
+                foregroundColor: Colors.white,
+                elevation: 0,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(20),
+                ),
+              ),
+              child: const Text(
+                'Lengkapi Sekarang',
+                style: TextStyle(
+                  fontFamily: 'Nunito',
+                  fontSize: 12,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
 
   void _onNavigationTap(int index) {
     if (index == 0) {
@@ -182,31 +335,35 @@ class _ScreeningScreenState extends State<ScreeningScreen> {
                       width: double.infinity,
                       height: 38,
                       child: ElevatedButton(
-                        onPressed: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) =>
-                                  const ScreeningQuestionScreen(),
-                            ),
-                          );
-                        },
+                        onPressed:
+                            _isCheckingEligibility ? null : _handleStartScreening,
                         style: ElevatedButton.styleFrom(
                           backgroundColor: brown,
                           foregroundColor: Colors.white,
+                          disabledBackgroundColor: const Color(0xFFB9543A),
+                          disabledForegroundColor: Colors.white,
                           elevation: 0,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(25),
                           ),
                         ),
-                        child: const Text(
-                          'Mulai Sekarang',
-                          style: TextStyle(
-                            fontFamily: 'Nunito',
-                            fontSize: 15,
-                            fontWeight: FontWeight.w800,
-                          ),
-                        ),
+                        child: _isCheckingEligibility
+                            ? const SizedBox(
+                                width: 18,
+                                height: 18,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                  color: Colors.white,
+                                ),
+                              )
+                            : const Text(
+                                'Mulai Sekarang',
+                                style: TextStyle(
+                                  fontFamily: 'Nunito',
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              ),
                       ),
                     ),
 

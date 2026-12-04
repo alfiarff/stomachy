@@ -1,0 +1,920 @@
+{
+    "7401": [
+        {
+            "code": "740101",
+            "name": "Wundulako"
+        },
+        {
+            "code": "740104",
+            "name": "Kolaka"
+        },
+        {
+            "code": "740107",
+            "name": "Pomalaa"
+        },
+        {
+            "code": "740108",
+            "name": "Watubangga"
+        },
+        {
+            "code": "740110",
+            "name": "Wolo"
+        },
+        {
+            "code": "740112",
+            "name": "Baula"
+        },
+        {
+            "code": "740114",
+            "name": "Latambaga"
+        },
+        {
+            "code": "740118",
+            "name": "Tanggetada"
+        },
+        {
+            "code": "740120",
+            "name": "Samaturu"
+        },
+        {
+            "code": "740124",
+            "name": "Toari"
+        },
+        {
+            "code": "740125",
+            "name": "Polinggona"
+        },
+        {
+            "code": "740127",
+            "name": "Iwoimendaa"
+        }
+    ],
+    "7402": [
+        {
+            "code": "740201",
+            "name": "Lambuya"
+        },
+        {
+            "code": "740202",
+            "name": "Unaaha"
+        },
+        {
+            "code": "740203",
+            "name": "Wawotobi"
+        },
+        {
+            "code": "740204",
+            "name": "Pondidaha"
+        },
+        {
+            "code": "740205",
+            "name": "Sampara"
+        },
+        {
+            "code": "740210",
+            "name": "Abuki"
+        },
+        {
+            "code": "740211",
+            "name": "Soropia"
+        },
+        {
+            "code": "740215",
+            "name": "Tongauna"
+        },
+        {
+            "code": "740216",
+            "name": "Latoma"
+        },
+        {
+            "code": "740217",
+            "name": "Puriala"
+        },
+        {
+            "code": "740218",
+            "name": "Uepai"
+        },
+        {
+            "code": "740219",
+            "name": "Wonggeduku"
+        },
+        {
+            "code": "740220",
+            "name": "Besulutu"
+        },
+        {
+            "code": "740221",
+            "name": "Bondoala"
+        },
+        {
+            "code": "740223",
+            "name": "Routa"
+        },
+        {
+            "code": "740224",
+            "name": "Anggaberi"
+        },
+        {
+            "code": "740225",
+            "name": "Meluhu"
+        },
+        {
+            "code": "740228",
+            "name": "Amonggedo"
+        },
+        {
+            "code": "740231",
+            "name": "Asinua"
+        },
+        {
+            "code": "740232",
+            "name": "Konawe"
+        },
+        {
+            "code": "740233",
+            "name": "Kapoiala"
+        },
+        {
+            "code": "740236",
+            "name": "Lalonggasumeeto"
+        },
+        {
+            "code": "740237",
+            "name": "Onembute"
+        },
+        {
+            "code": "740238",
+            "name": "Padangguni"
+        },
+        {
+            "code": "740239",
+            "name": "Morosi"
+        },
+        {
+            "code": "740240",
+            "name": "Anggalomoare"
+        },
+        {
+            "code": "740241",
+            "name": "Wonggeduku Barat"
+        },
+        {
+            "code": "740242",
+            "name": "Tongauna Utara"
+        }
+    ],
+    "7403": [
+        {
+            "code": "740306",
+            "name": "Napabalano"
+        },
+        {
+            "code": "740307",
+            "name": "Maligano"
+        },
+        {
+            "code": "740313",
+            "name": "Wakorumba Selatan"
+        },
+        {
+            "code": "740314",
+            "name": "Lasalepa"
+        },
+        {
+            "code": "740315",
+            "name": "Batalaiworu"
+        },
+        {
+            "code": "740316",
+            "name": "Katobu"
+        },
+        {
+            "code": "740317",
+            "name": "Duruka"
+        },
+        {
+            "code": "740318",
+            "name": "Lohia"
+        },
+        {
+            "code": "740319",
+            "name": "Watopute"
+        },
+        {
+            "code": "740320",
+            "name": "Kontunaga"
+        },
+        {
+            "code": "740323",
+            "name": "Kabangka"
+        },
+        {
+            "code": "740324",
+            "name": "Kabawo"
+        },
+        {
+            "code": "740325",
+            "name": "Parigi"
+        },
+        {
+            "code": "740326",
+            "name": "Bone"
+        },
+        {
+            "code": "740327",
+            "name": "Tongkuno"
+        },
+        {
+            "code": "740328",
+            "name": "Pasir Putih"
+        },
+        {
+            "code": "740330",
+            "name": "Kontu Kowuna"
+        },
+        {
+            "code": "740331",
+            "name": "Marobo"
+        },
+        {
+            "code": "740332",
+            "name": "Tongkuno Selatan"
+        },
+        {
+            "code": "740333",
+            "name": "Pasi Kolaga"
+        },
+        {
+            "code": "740334",
+            "name": "Batukara"
+        },
+        {
+            "code": "740337",
+            "name": "Towea"
+        }
+    ],
+    "7404": [
+        {
+            "code": "740411",
+            "name": "Pasarwajo"
+        },
+        {
+            "code": "740422",
+            "name": "Kapontori"
+        },
+        {
+            "code": "740423",
+            "name": "Lasalimu"
+        },
+        {
+            "code": "740424",
+            "name": "Lasalimu Selatan"
+        },
+        {
+            "code": "740427",
+            "name": "Siotapina"
+        },
+        {
+            "code": "740428",
+            "name": "Wolowa"
+        },
+        {
+            "code": "740429",
+            "name": "Wabula"
+        }
+    ],
+    "7405": [
+        {
+            "code": "740501",
+            "name": "Tinanggea"
+        },
+        {
+            "code": "740502",
+            "name": "Angata"
+        },
+        {
+            "code": "740503",
+            "name": "Andoolo"
+        },
+        {
+            "code": "740504",
+            "name": "Palangga"
+        },
+        {
+            "code": "740505",
+            "name": "Landono"
+        },
+        {
+            "code": "740506",
+            "name": "Lainea"
+        },
+        {
+            "code": "740507",
+            "name": "Konda"
+        },
+        {
+            "code": "740508",
+            "name": "Ranomeeto"
+        },
+        {
+            "code": "740509",
+            "name": "Kolono"
+        },
+        {
+            "code": "740510",
+            "name": "Moramo"
+        },
+        {
+            "code": "740511",
+            "name": "Laonti"
+        },
+        {
+            "code": "740512",
+            "name": "Lalembuu"
+        },
+        {
+            "code": "740513",
+            "name": "Benua"
+        },
+        {
+            "code": "740514",
+            "name": "Palangga Selatan"
+        },
+        {
+            "code": "740515",
+            "name": "Mowila"
+        },
+        {
+            "code": "740516",
+            "name": "Moramo Utara"
+        },
+        {
+            "code": "740517",
+            "name": "Buke"
+        },
+        {
+            "code": "740518",
+            "name": "Wolasi"
+        },
+        {
+            "code": "740519",
+            "name": "Laeya"
+        },
+        {
+            "code": "740520",
+            "name": "Baito"
+        },
+        {
+            "code": "740521",
+            "name": "Basala"
+        },
+        {
+            "code": "740522",
+            "name": "Ranomeeto Barat"
+        },
+        {
+            "code": "740523",
+            "name": "Kolono Timur"
+        },
+        {
+            "code": "740524",
+            "name": "Sabulakoa"
+        },
+        {
+            "code": "740525",
+            "name": "Andoolo Barat"
+        }
+    ],
+    "7406": [
+        {
+            "code": "740601",
+            "name": "Poleang"
+        },
+        {
+            "code": "740602",
+            "name": "Poleang Timur"
+        },
+        {
+            "code": "740603",
+            "name": "Rarowatu"
+        },
+        {
+            "code": "740604",
+            "name": "Rumbia"
+        },
+        {
+            "code": "740605",
+            "name": "Kabaena"
+        },
+        {
+            "code": "740606",
+            "name": "Kabaena Timur"
+        },
+        {
+            "code": "740607",
+            "name": "Poleang Barat"
+        },
+        {
+            "code": "740608",
+            "name": "Mata Oleo"
+        },
+        {
+            "code": "740609",
+            "name": "Rarowatu Utara"
+        },
+        {
+            "code": "740610",
+            "name": "Poleang Utara"
+        },
+        {
+            "code": "740611",
+            "name": "Poleang Selatan"
+        },
+        {
+            "code": "740612",
+            "name": "Poleang Tenggara"
+        },
+        {
+            "code": "740613",
+            "name": "Kabaena Selatan"
+        },
+        {
+            "code": "740614",
+            "name": "Kabaena Barat"
+        },
+        {
+            "code": "740615",
+            "name": "Kabaena Utara"
+        },
+        {
+            "code": "740616",
+            "name": "Kabaena Tengah"
+        },
+        {
+            "code": "740617",
+            "name": "Kep. Masaloka Raya"
+        },
+        {
+            "code": "740618",
+            "name": "Rumbia Tengah"
+        },
+        {
+            "code": "740619",
+            "name": "Poleang Tengah"
+        },
+        {
+            "code": "740620",
+            "name": "Tontonunu"
+        },
+        {
+            "code": "740621",
+            "name": "Lantari Jaya"
+        },
+        {
+            "code": "740622",
+            "name": "Mata Usu"
+        }
+    ],
+    "7407": [
+        {
+            "code": "740701",
+            "name": "Wangi-Wangi"
+        },
+        {
+            "code": "740702",
+            "name": "Kaledupa"
+        },
+        {
+            "code": "740703",
+            "name": "Tomia"
+        },
+        {
+            "code": "740704",
+            "name": "Binongko"
+        },
+        {
+            "code": "740705",
+            "name": "Wangi Wangi Selatan"
+        },
+        {
+            "code": "740706",
+            "name": "Kaledupa Selatan"
+        },
+        {
+            "code": "740707",
+            "name": "Tomia Timur"
+        },
+        {
+            "code": "740708",
+            "name": "Togo Binongko"
+        }
+    ],
+    "7408": [
+        {
+            "code": "740801",
+            "name": "Lasusua"
+        },
+        {
+            "code": "740802",
+            "name": "Pakue"
+        },
+        {
+            "code": "740803",
+            "name": "Batu Putih"
+        },
+        {
+            "code": "740804",
+            "name": "Rante Angin"
+        },
+        {
+            "code": "740805",
+            "name": "Kodeoha"
+        },
+        {
+            "code": "740806",
+            "name": "Ngapa"
+        },
+        {
+            "code": "740807",
+            "name": "Wawo"
+        },
+        {
+            "code": "740808",
+            "name": "Lambai"
+        },
+        {
+            "code": "740809",
+            "name": "Watunohu"
+        },
+        {
+            "code": "740810",
+            "name": "Pakue Tengah"
+        },
+        {
+            "code": "740811",
+            "name": "Pakue Utara"
+        },
+        {
+            "code": "740812",
+            "name": "Porehu"
+        },
+        {
+            "code": "740813",
+            "name": "Katoi"
+        },
+        {
+            "code": "740814",
+            "name": "Tiwu"
+        },
+        {
+            "code": "740815",
+            "name": "Tolala"
+        }
+    ],
+    "7409": [
+        {
+            "code": "740901",
+            "name": "Asera"
+        },
+        {
+            "code": "740902",
+            "name": "Wiwirano"
+        },
+        {
+            "code": "740903",
+            "name": "Langgikima"
+        },
+        {
+            "code": "740904",
+            "name": "Molawe"
+        },
+        {
+            "code": "740905",
+            "name": "Lasolo"
+        },
+        {
+            "code": "740906",
+            "name": "Lembo"
+        },
+        {
+            "code": "740907",
+            "name": "Sawa"
+        },
+        {
+            "code": "740908",
+            "name": "Oheo"
+        },
+        {
+            "code": "740909",
+            "name": "Andowia"
+        },
+        {
+            "code": "740910",
+            "name": "Motui"
+        },
+        {
+            "code": "740911",
+            "name": "Wawolesea"
+        },
+        {
+            "code": "740912",
+            "name": "Lasolo Kepulauan"
+        },
+        {
+            "code": "740913",
+            "name": "Landawe"
+        }
+    ],
+    "7410": [
+        {
+            "code": "741001",
+            "name": "Kulisusu"
+        },
+        {
+            "code": "741002",
+            "name": "Kambowa"
+        },
+        {
+            "code": "741003",
+            "name": "Bonegunu"
+        },
+        {
+            "code": "741004",
+            "name": "Kulisusu Barat"
+        },
+        {
+            "code": "741005",
+            "name": "Kulisusu Utara"
+        },
+        {
+            "code": "741006",
+            "name": "Wakorumba Utara"
+        }
+    ],
+    "7411": [
+        {
+            "code": "741101",
+            "name": "Tirawuta"
+        },
+        {
+            "code": "741102",
+            "name": "Loea"
+        },
+        {
+            "code": "741103",
+            "name": "Ladongi"
+        },
+        {
+            "code": "741104",
+            "name": "Poli Polia"
+        },
+        {
+            "code": "741105",
+            "name": "Lambandia"
+        },
+        {
+            "code": "741106",
+            "name": "Lalolae"
+        },
+        {
+            "code": "741107",
+            "name": "Mowewe"
+        },
+        {
+            "code": "741108",
+            "name": "Uluiwoi"
+        },
+        {
+            "code": "741109",
+            "name": "Tinondo"
+        },
+        {
+            "code": "741110",
+            "name": "Aere"
+        },
+        {
+            "code": "741111",
+            "name": "Ueesi"
+        },
+        {
+            "code": "741112",
+            "name": "Dangia"
+        }
+    ],
+    "7412": [
+        {
+            "code": "741201",
+            "name": "Wawonii Barat"
+        },
+        {
+            "code": "741202",
+            "name": "Wawonii Utara"
+        },
+        {
+            "code": "741203",
+            "name": "Wawonii Timur Laut"
+        },
+        {
+            "code": "741204",
+            "name": "Wawonii Timur"
+        },
+        {
+            "code": "741205",
+            "name": "Wawonii Tenggara"
+        },
+        {
+            "code": "741206",
+            "name": "Wawonii Selatan"
+        },
+        {
+            "code": "741207",
+            "name": "Wawonii Tengah"
+        }
+    ],
+    "7413": [
+        {
+            "code": "741301",
+            "name": "Sawerigadi"
+        },
+        {
+            "code": "741302",
+            "name": "Barangka"
+        },
+        {
+            "code": "741303",
+            "name": "Lawa"
+        },
+        {
+            "code": "741304",
+            "name": "Wadaga"
+        },
+        {
+            "code": "741305",
+            "name": "Tiworo Selatan"
+        },
+        {
+            "code": "741306",
+            "name": "Maginti"
+        },
+        {
+            "code": "741307",
+            "name": "Tiworo Tengah"
+        },
+        {
+            "code": "741308",
+            "name": "Tiworo Utara"
+        },
+        {
+            "code": "741309",
+            "name": "Tiworo Kepulauan"
+        },
+        {
+            "code": "741310",
+            "name": "Kusambi"
+        },
+        {
+            "code": "741311",
+            "name": "Napano Kusambi"
+        }
+    ],
+    "7414": [
+        {
+            "code": "741401",
+            "name": "Lakudo"
+        },
+        {
+            "code": "741402",
+            "name": "Mawasangka Timur"
+        },
+        {
+            "code": "741403",
+            "name": "Mawasangka Tengah"
+        },
+        {
+            "code": "741404",
+            "name": "Mawasangka"
+        },
+        {
+            "code": "741405",
+            "name": "Talaga Raya"
+        },
+        {
+            "code": "741406",
+            "name": "Gu"
+        },
+        {
+            "code": "741407",
+            "name": "Sangia Wambulu"
+        }
+    ],
+    "7415": [
+        {
+            "code": "741501",
+            "name": "Batauga"
+        },
+        {
+            "code": "741502",
+            "name": "Sampolawa"
+        },
+        {
+            "code": "741503",
+            "name": "Lapandewa"
+        },
+        {
+            "code": "741504",
+            "name": "Batu Atas"
+        },
+        {
+            "code": "741505",
+            "name": "Siompu Barat"
+        },
+        {
+            "code": "741506",
+            "name": "Siompu"
+        },
+        {
+            "code": "741507",
+            "name": "Kadatua"
+        }
+    ],
+    "7471": [
+        {
+            "code": "747101",
+            "name": "Mandonga"
+        },
+        {
+            "code": "747102",
+            "name": "Kendari"
+        },
+        {
+            "code": "747103",
+            "name": "Baruga"
+        },
+        {
+            "code": "747104",
+            "name": "Poasia"
+        },
+        {
+            "code": "747105",
+            "name": "Kendari Barat"
+        },
+        {
+            "code": "747106",
+            "name": "Abeli"
+        },
+        {
+            "code": "747107",
+            "name": "Wua-Wua"
+        },
+        {
+            "code": "747108",
+            "name": "Kadia"
+        },
+        {
+            "code": "747109",
+            "name": "Puuwatu"
+        },
+        {
+            "code": "747110",
+            "name": "Kambu"
+        },
+        {
+            "code": "747111",
+            "name": "Nambo"
+        }
+    ],
+    "7472": [
+        {
+            "code": "747201",
+            "name": "Betoambari"
+        },
+        {
+            "code": "747202",
+            "name": "Wolio"
+        },
+        {
+            "code": "747203",
+            "name": "Sorawolio"
+        },
+        {
+            "code": "747204",
+            "name": "Bungi"
+        },
+        {
+            "code": "747205",
+            "name": "Kokalukuna"
+        },
+        {
+            "code": "747206",
+            "name": "Murhum"
+        },
+        {
+            "code": "747207",
+            "name": "Lea-Lea"
+        },
+        {
+            "code": "747208",
+            "name": "Batupoaro"
+        }
+    ]
+}

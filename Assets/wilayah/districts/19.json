@@ -1,0 +1,204 @@
+{
+    "1901": [
+        {
+            "code": "190101",
+            "name": "Sungailiat"
+        },
+        {
+            "code": "190102",
+            "name": "Belinyu"
+        },
+        {
+            "code": "190103",
+            "name": "Merawang"
+        },
+        {
+            "code": "190104",
+            "name": "Mendo Barat"
+        },
+        {
+            "code": "190105",
+            "name": "Pemali"
+        },
+        {
+            "code": "190106",
+            "name": "Bakam"
+        },
+        {
+            "code": "190107",
+            "name": "Riau Silip"
+        },
+        {
+            "code": "190108",
+            "name": "Puding Besar"
+        }
+    ],
+    "1902": [
+        {
+            "code": "190201",
+            "name": "Tanjungpandan"
+        },
+        {
+            "code": "190202",
+            "name": "Membalong"
+        },
+        {
+            "code": "190203",
+            "name": "Selat Nasik"
+        },
+        {
+            "code": "190204",
+            "name": "Sijuk"
+        },
+        {
+            "code": "190205",
+            "name": "Badau"
+        }
+    ],
+    "1903": [
+        {
+            "code": "190301",
+            "name": "Toboali"
+        },
+        {
+            "code": "190302",
+            "name": "Lepar"
+        },
+        {
+            "code": "190303",
+            "name": "Airgegas"
+        },
+        {
+            "code": "190304",
+            "name": "Simpang Rimba"
+        },
+        {
+            "code": "190305",
+            "name": "Payung"
+        },
+        {
+            "code": "190306",
+            "name": "Tukak Sadai"
+        },
+        {
+            "code": "190307",
+            "name": "Pulau Besar"
+        },
+        {
+            "code": "190308",
+            "name": "Kepulauan Pongok"
+        }
+    ],
+    "1904": [
+        {
+            "code": "190401",
+            "name": "Koba"
+        },
+        {
+            "code": "190402",
+            "name": "Pangkalan Baru"
+        },
+        {
+            "code": "190403",
+            "name": "Sungai Selan"
+        },
+        {
+            "code": "190404",
+            "name": "Simpang Katis"
+        },
+        {
+            "code": "190405",
+            "name": "Namang"
+        },
+        {
+            "code": "190406",
+            "name": "Lubuk Besar"
+        }
+    ],
+    "1905": [
+        {
+            "code": "190501",
+            "name": "Mentok"
+        },
+        {
+            "code": "190502",
+            "name": "Simpang Teritip"
+        },
+        {
+            "code": "190503",
+            "name": "Jebus"
+        },
+        {
+            "code": "190504",
+            "name": "Kelapa"
+        },
+        {
+            "code": "190505",
+            "name": "Tempilang"
+        },
+        {
+            "code": "190506",
+            "name": "Parittiga"
+        }
+    ],
+    "1906": [
+        {
+            "code": "190601",
+            "name": "Manggar"
+        },
+        {
+            "code": "190602",
+            "name": "Gantung"
+        },
+        {
+            "code": "190603",
+            "name": "Dendang"
+        },
+        {
+            "code": "190604",
+            "name": "Kelapa Kampit"
+        },
+        {
+            "code": "190605",
+            "name": "Damar"
+        },
+        {
+            "code": "190606",
+            "name": "Simpang Renggiang"
+        },
+        {
+            "code": "190607",
+            "name": "Simpang Pesak"
+        }
+    ],
+    "1971": [
+        {
+            "code": "197101",
+            "name": "Bukit Intan"
+        },
+        {
+            "code": "197102",
+            "name": "Taman Sari"
+        },
+        {
+            "code": "197103",
+            "name": "Pangkal Balam"
+        },
+        {
+            "code": "197104",
+            "name": "Rangkui"
+        },
+        {
+            "code": "197105",
+            "name": "Gerunggang"
+        },
+        {
+            "code": "197106",
+            "name": "Gabek"
+        },
+        {
+            "code": "197107",
+            "name": "Girimaya"
+        }
+    ]
+}

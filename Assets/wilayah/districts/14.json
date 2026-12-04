@@ -1,0 +1,714 @@
+{
+    "1401": [
+        {
+            "code": "140101",
+            "name": "Bangkinang Kota"
+        },
+        {
+            "code": "140102",
+            "name": "Kampar"
+        },
+        {
+            "code": "140103",
+            "name": "Tambang"
+        },
+        {
+            "code": "140104",
+            "name": "XIII Koto Kampar"
+        },
+        {
+            "code": "140105",
+            "name": "Kuok"
+        },
+        {
+            "code": "140106",
+            "name": "Siak Hulu"
+        },
+        {
+            "code": "140107",
+            "name": "Kampar Kiri"
+        },
+        {
+            "code": "140108",
+            "name": "Kampar Kiri Hilir"
+        },
+        {
+            "code": "140109",
+            "name": "Kampar Kiri Hulu"
+        },
+        {
+            "code": "140110",
+            "name": "Tapung"
+        },
+        {
+            "code": "140111",
+            "name": "Tapung Hilir"
+        },
+        {
+            "code": "140112",
+            "name": "Tapung Hulu"
+        },
+        {
+            "code": "140113",
+            "name": "Salo"
+        },
+        {
+            "code": "140114",
+            "name": "Rumbio Jaya"
+        },
+        {
+            "code": "140115",
+            "name": "Bangkinang"
+        },
+        {
+            "code": "140116",
+            "name": "Perhentian Raja"
+        },
+        {
+            "code": "140117",
+            "name": "Kampa"
+        },
+        {
+            "code": "140118",
+            "name": "Kampar Utara"
+        },
+        {
+            "code": "140119",
+            "name": "Kampar Kiri Tengah"
+        },
+        {
+            "code": "140120",
+            "name": "Gunung Sahilan"
+        },
+        {
+            "code": "140121",
+            "name": "Koto Kampar Hulu"
+        }
+    ],
+    "1402": [
+        {
+            "code": "140201",
+            "name": "Rengat"
+        },
+        {
+            "code": "140202",
+            "name": "Rengat Barat"
+        },
+        {
+            "code": "140203",
+            "name": "Kelayang"
+        },
+        {
+            "code": "140204",
+            "name": "Pasir Penyu"
+        },
+        {
+            "code": "140205",
+            "name": "Peranap"
+        },
+        {
+            "code": "140206",
+            "name": "Seberida"
+        },
+        {
+            "code": "140207",
+            "name": "Batang Cenaku"
+        },
+        {
+            "code": "140208",
+            "name": "Batang Gansal"
+        },
+        {
+            "code": "140209",
+            "name": "Lirik"
+        },
+        {
+            "code": "140210",
+            "name": "Kuala Cenaku"
+        },
+        {
+            "code": "140211",
+            "name": "Sungai Lala"
+        },
+        {
+            "code": "140212",
+            "name": "Lubuk Batu Jaya"
+        },
+        {
+            "code": "140213",
+            "name": "Rakit Kulim"
+        },
+        {
+            "code": "140214",
+            "name": "Batang Peranap"
+        }
+    ],
+    "1403": [
+        {
+            "code": "140301",
+            "name": "Bengkalis"
+        },
+        {
+            "code": "140302",
+            "name": "Bantan"
+        },
+        {
+            "code": "140303",
+            "name": "Bukit Batu"
+        },
+        {
+            "code": "140309",
+            "name": "Mandau"
+        },
+        {
+            "code": "140310",
+            "name": "Rupat"
+        },
+        {
+            "code": "140311",
+            "name": "Rupat Utara"
+        },
+        {
+            "code": "140312",
+            "name": "Siak Kecil"
+        },
+        {
+            "code": "140313",
+            "name": "Pinggir"
+        },
+        {
+            "code": "140314",
+            "name": "Bandar Laksamana"
+        },
+        {
+            "code": "140315",
+            "name": "Talang Muandau"
+        },
+        {
+            "code": "140316",
+            "name": "Bathin Solapan"
+        }
+    ],
+    "1404": [
+        {
+            "code": "140401",
+            "name": "Reteh"
+        },
+        {
+            "code": "140402",
+            "name": "Enok"
+        },
+        {
+            "code": "140403",
+            "name": "Kuala Indragiri"
+        },
+        {
+            "code": "140404",
+            "name": "Tembilahan"
+        },
+        {
+            "code": "140405",
+            "name": "Tempuling"
+        },
+        {
+            "code": "140406",
+            "name": "Gaung Anak Serka"
+        },
+        {
+            "code": "140407",
+            "name": "Mandah"
+        },
+        {
+            "code": "140408",
+            "name": "Kateman"
+        },
+        {
+            "code": "140409",
+            "name": "Keritang"
+        },
+        {
+            "code": "140410",
+            "name": "Tanah Merah"
+        },
+        {
+            "code": "140411",
+            "name": "Batang Tuaka"
+        },
+        {
+            "code": "140412",
+            "name": "Gaung"
+        },
+        {
+            "code": "140413",
+            "name": "Tembilahan Hulu"
+        },
+        {
+            "code": "140414",
+            "name": "Kemuning"
+        },
+        {
+            "code": "140415",
+            "name": "Pelangiran"
+        },
+        {
+            "code": "140416",
+            "name": "Teluk Belengkong"
+        },
+        {
+            "code": "140417",
+            "name": "Pulau Burung"
+        },
+        {
+            "code": "140418",
+            "name": "Concong"
+        },
+        {
+            "code": "140419",
+            "name": "Kempas"
+        },
+        {
+            "code": "140420",
+            "name": "Sungai Batang"
+        }
+    ],
+    "1405": [
+        {
+            "code": "140501",
+            "name": "Ukui"
+        },
+        {
+            "code": "140502",
+            "name": "Pangkalan Kerinci"
+        },
+        {
+            "code": "140503",
+            "name": "Pangkalan Kuras"
+        },
+        {
+            "code": "140504",
+            "name": "Pangkalan Lesung"
+        },
+        {
+            "code": "140505",
+            "name": "Langgam"
+        },
+        {
+            "code": "140506",
+            "name": "Pelalawan"
+        },
+        {
+            "code": "140507",
+            "name": "Kerumutan"
+        },
+        {
+            "code": "140508",
+            "name": "Bunut"
+        },
+        {
+            "code": "140509",
+            "name": "Teluk Meranti"
+        },
+        {
+            "code": "140510",
+            "name": "Kuala Kampar"
+        },
+        {
+            "code": "140511",
+            "name": "Bandar Sei Kijang"
+        },
+        {
+            "code": "140512",
+            "name": "Bandar Petalangan"
+        }
+    ],
+    "1406": [
+        {
+            "code": "140601",
+            "name": "Ujung Batu"
+        },
+        {
+            "code": "140602",
+            "name": "Rokan IV Koto"
+        },
+        {
+            "code": "140603",
+            "name": "Rambah"
+        },
+        {
+            "code": "140604",
+            "name": "Tambusai"
+        },
+        {
+            "code": "140605",
+            "name": "Kepenuhan"
+        },
+        {
+            "code": "140606",
+            "name": "Kunto Darussalam"
+        },
+        {
+            "code": "140607",
+            "name": "Rambah Samo"
+        },
+        {
+            "code": "140608",
+            "name": "Rambah Hilir"
+        },
+        {
+            "code": "140609",
+            "name": "Tambusai Utara"
+        },
+        {
+            "code": "140610",
+            "name": "Bangun Purba"
+        },
+        {
+            "code": "140611",
+            "name": "Tandun"
+        },
+        {
+            "code": "140612",
+            "name": "Kabun"
+        },
+        {
+            "code": "140613",
+            "name": "Bonai Darussalam"
+        },
+        {
+            "code": "140614",
+            "name": "Pagaran Tapah Darussalam"
+        },
+        {
+            "code": "140615",
+            "name": "Kepenuhan Hulu"
+        },
+        {
+            "code": "140616",
+            "name": "Pendalian IV Koto"
+        }
+    ],
+    "1407": [
+        {
+            "code": "140701",
+            "name": "Kubu"
+        },
+        {
+            "code": "140702",
+            "name": "Bangko"
+        },
+        {
+            "code": "140703",
+            "name": "Tanah Putih"
+        },
+        {
+            "code": "140704",
+            "name": "Rimba Melintang"
+        },
+        {
+            "code": "140705",
+            "name": "Bagansinembah"
+        },
+        {
+            "code": "140706",
+            "name": "Pasir Limau Kapas"
+        },
+        {
+            "code": "140707",
+            "name": "Sinaboi"
+        },
+        {
+            "code": "140708",
+            "name": "Pujud"
+        },
+        {
+            "code": "140709",
+            "name": "Tanah Putih Tanjung Melawan"
+        },
+        {
+            "code": "140710",
+            "name": "Bangko Pusako"
+        },
+        {
+            "code": "140711",
+            "name": "Simpang Kanan"
+        },
+        {
+            "code": "140712",
+            "name": "Batu Hampar"
+        },
+        {
+            "code": "140713",
+            "name": "Rantau Kopar"
+        },
+        {
+            "code": "140714",
+            "name": "Pekaitan"
+        },
+        {
+            "code": "140715",
+            "name": "Kubu Babussalam"
+        },
+        {
+            "code": "140716",
+            "name": "Tanjung Medan"
+        },
+        {
+            "code": "140717",
+            "name": "Bagan Sinembah Raya"
+        },
+        {
+            "code": "140718",
+            "name": "Balai Jaya"
+        }
+    ],
+    "1408": [
+        {
+            "code": "140801",
+            "name": "Siak"
+        },
+        {
+            "code": "140802",
+            "name": "Sungai Apit"
+        },
+        {
+            "code": "140803",
+            "name": "Minas"
+        },
+        {
+            "code": "140804",
+            "name": "Tualang"
+        },
+        {
+            "code": "140805",
+            "name": "Sungai Mandau"
+        },
+        {
+            "code": "140806",
+            "name": "Dayun"
+        },
+        {
+            "code": "140807",
+            "name": "Kerinci Kanan"
+        },
+        {
+            "code": "140808",
+            "name": "Bunga Raya"
+        },
+        {
+            "code": "140809",
+            "name": "Koto Gasib"
+        },
+        {
+            "code": "140810",
+            "name": "Kandis"
+        },
+        {
+            "code": "140811",
+            "name": "Lubuk Dalam"
+        },
+        {
+            "code": "140812",
+            "name": "Sabak Auh"
+        },
+        {
+            "code": "140813",
+            "name": "Mempura"
+        },
+        {
+            "code": "140814",
+            "name": "Pusako"
+        }
+    ],
+    "1409": [
+        {
+            "code": "140901",
+            "name": "Kuantan Mudik"
+        },
+        {
+            "code": "140902",
+            "name": "Kuantan Tengah"
+        },
+        {
+            "code": "140903",
+            "name": "Singingi"
+        },
+        {
+            "code": "140904",
+            "name": "Kuantan Hilir"
+        },
+        {
+            "code": "140905",
+            "name": "Cerenti"
+        },
+        {
+            "code": "140906",
+            "name": "Benai"
+        },
+        {
+            "code": "140907",
+            "name": "Gunungtoar"
+        },
+        {
+            "code": "140908",
+            "name": "Singingi Hilir"
+        },
+        {
+            "code": "140909",
+            "name": "Pangean"
+        },
+        {
+            "code": "140910",
+            "name": "Logas Tanah Darat"
+        },
+        {
+            "code": "140911",
+            "name": "Inuman"
+        },
+        {
+            "code": "140912",
+            "name": "Hulu Kuantan"
+        },
+        {
+            "code": "140913",
+            "name": "Kuantan Hilir Seberang"
+        },
+        {
+            "code": "140914",
+            "name": "Sentajo Raya"
+        },
+        {
+            "code": "140915",
+            "name": "Pucuk Rantau"
+        }
+    ],
+    "1410": [
+        {
+            "code": "141001",
+            "name": "Tebing Tinggi"
+        },
+        {
+            "code": "141002",
+            "name": "Rangsang Barat"
+        },
+        {
+            "code": "141003",
+            "name": "Rangsang"
+        },
+        {
+            "code": "141004",
+            "name": "Tebing Tinggi Barat"
+        },
+        {
+            "code": "141005",
+            "name": "Merbau"
+        },
+        {
+            "code": "141006",
+            "name": "Pulaumerbau"
+        },
+        {
+            "code": "141007",
+            "name": "Tebing Tinggi Timur"
+        },
+        {
+            "code": "141008",
+            "name": "Tasik Putri Puyu"
+        },
+        {
+            "code": "141009",
+            "name": "Rangsang Pesisir"
+        }
+    ],
+    "1471": [
+        {
+            "code": "147101",
+            "name": "Sukajadi"
+        },
+        {
+            "code": "147102",
+            "name": "Pekanbaru Kota"
+        },
+        {
+            "code": "147103",
+            "name": "Sail"
+        },
+        {
+            "code": "147104",
+            "name": "Limapuluh"
+        },
+        {
+            "code": "147105",
+            "name": "Senapelan"
+        },
+        {
+            "code": "147106",
+            "name": "Rumbai Barat"
+        },
+        {
+            "code": "147107",
+            "name": "Bukit Raya"
+        },
+        {
+            "code": "147108",
+            "name": "Binawidya"
+        },
+        {
+            "code": "147109",
+            "name": "Marpoyan Damai"
+        },
+        {
+            "code": "147110",
+            "name": "Tenayan Raya"
+        },
+        {
+            "code": "147111",
+            "name": "Payung Sekaki"
+        },
+        {
+            "code": "147112",
+            "name": "Rumbai"
+        },
+        {
+            "code": "147113",
+            "name": "Tuahmadani"
+        },
+        {
+            "code": "147114",
+            "name": "Kulim"
+        },
+        {
+            "code": "147115",
+            "name": "Rumbai Timur"
+        }
+    ],
+    "1472": [
+        {
+            "code": "147201",
+            "name": "Dumai Barat"
+        },
+        {
+            "code": "147202",
+            "name": "Dumai Timur"
+        },
+        {
+            "code": "147203",
+            "name": "Bukit Kapur"
+        },
+        {
+            "code": "147204",
+            "name": "Sungai Sembilan"
+        },
+        {
+            "code": "147205",
+            "name": "Medang Kampai"
+        },
+        {
+            "code": "147206",
+            "name": "Dumai Kota"
+        },
+        {
+            "code": "147207",
+            "name": "Dumai Selatan"
+        }
+    ]
+}

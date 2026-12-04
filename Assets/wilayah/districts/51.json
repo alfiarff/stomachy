@@ -1,0 +1,248 @@
+{
+    "5101": [
+        {
+            "code": "510101",
+            "name": "Negara"
+        },
+        {
+            "code": "510102",
+            "name": "Mendoyo"
+        },
+        {
+            "code": "510103",
+            "name": "Pekutatan"
+        },
+        {
+            "code": "510104",
+            "name": "Melaya"
+        },
+        {
+            "code": "510105",
+            "name": "Jembrana"
+        }
+    ],
+    "5102": [
+        {
+            "code": "510201",
+            "name": "Selemadeg"
+        },
+        {
+            "code": "510202",
+            "name": "Selemadeg Timur"
+        },
+        {
+            "code": "510203",
+            "name": "Selemadeg Barat"
+        },
+        {
+            "code": "510204",
+            "name": "Kerambitan"
+        },
+        {
+            "code": "510205",
+            "name": "Tabanan"
+        },
+        {
+            "code": "510206",
+            "name": "Kediri"
+        },
+        {
+            "code": "510207",
+            "name": "Marga"
+        },
+        {
+            "code": "510208",
+            "name": "Penebel"
+        },
+        {
+            "code": "510209",
+            "name": "Baturiti"
+        },
+        {
+            "code": "510210",
+            "name": "Pupuan"
+        }
+    ],
+    "5103": [
+        {
+            "code": "510301",
+            "name": "Kuta"
+        },
+        {
+            "code": "510302",
+            "name": "Mengwi"
+        },
+        {
+            "code": "510303",
+            "name": "Abiansemal"
+        },
+        {
+            "code": "510304",
+            "name": "Petang"
+        },
+        {
+            "code": "510305",
+            "name": "Kuta Selatan"
+        },
+        {
+            "code": "510306",
+            "name": "Kuta Utara"
+        }
+    ],
+    "5104": [
+        {
+            "code": "510401",
+            "name": "Sukawati"
+        },
+        {
+            "code": "510402",
+            "name": "Blahbatuh"
+        },
+        {
+            "code": "510403",
+            "name": "Gianyar"
+        },
+        {
+            "code": "510404",
+            "name": "Tampaksiring"
+        },
+        {
+            "code": "510405",
+            "name": "Ubud"
+        },
+        {
+            "code": "510406",
+            "name": "Tegallalang"
+        },
+        {
+            "code": "510407",
+            "name": "Payangan"
+        }
+    ],
+    "5105": [
+        {
+            "code": "510501",
+            "name": "Nusa Penida"
+        },
+        {
+            "code": "510502",
+            "name": "Banjarangkan"
+        },
+        {
+            "code": "510503",
+            "name": "Klungkung"
+        },
+        {
+            "code": "510504",
+            "name": "Dawan"
+        }
+    ],
+    "5106": [
+        {
+            "code": "510601",
+            "name": "Susut"
+        },
+        {
+            "code": "510602",
+            "name": "Bangli"
+        },
+        {
+            "code": "510603",
+            "name": "Tembuku"
+        },
+        {
+            "code": "510604",
+            "name": "Kintamani"
+        }
+    ],
+    "5107": [
+        {
+            "code": "510701",
+            "name": "Rendang"
+        },
+        {
+            "code": "510702",
+            "name": "Sidemen"
+        },
+        {
+            "code": "510703",
+            "name": "Manggis"
+        },
+        {
+            "code": "510704",
+            "name": "Karangasem"
+        },
+        {
+            "code": "510705",
+            "name": "Abang"
+        },
+        {
+            "code": "510706",
+            "name": "Bebandem"
+        },
+        {
+            "code": "510707",
+            "name": "Selat"
+        },
+        {
+            "code": "510708",
+            "name": "Kubu"
+        }
+    ],
+    "5108": [
+        {
+            "code": "510801",
+            "name": "Gerokgak"
+        },
+        {
+            "code": "510802",
+            "name": "Seririt"
+        },
+        {
+            "code": "510803",
+            "name": "Busungbiu"
+        },
+        {
+            "code": "510804",
+            "name": "Banjar"
+        },
+        {
+            "code": "510805",
+            "name": "Sukasada"
+        },
+        {
+            "code": "510806",
+            "name": "Buleleng"
+        },
+        {
+            "code": "510807",
+            "name": "Sawan"
+        },
+        {
+            "code": "510808",
+            "name": "Kubutambahan"
+        },
+        {
+            "code": "510809",
+            "name": "Tejakula"
+        }
+    ],
+    "5171": [
+        {
+            "code": "517101",
+            "name": "Denpasar Selatan"
+        },
+        {
+            "code": "517102",
+            "name": "Denpasar Timur"
+        },
+        {
+            "code": "517103",
+            "name": "Denpasar Barat"
+        },
+        {
+            "code": "517104",
+            "name": "Denpasar Utara"
+        }
+    ]
+}

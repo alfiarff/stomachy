@@ -1,0 +1,500 @@
+{
+    "8101": [
+        {
+            "code": "810101",
+            "name": "Amahai"
+        },
+        {
+            "code": "810102",
+            "name": "Teon Nila Serua"
+        },
+        {
+            "code": "810106",
+            "name": "Seram Utara"
+        },
+        {
+            "code": "810109",
+            "name": "Banda"
+        },
+        {
+            "code": "810111",
+            "name": "Tehoru"
+        },
+        {
+            "code": "810112",
+            "name": "Saparua"
+        },
+        {
+            "code": "810113",
+            "name": "Pulau Haruku"
+        },
+        {
+            "code": "810114",
+            "name": "Salahutu"
+        },
+        {
+            "code": "810115",
+            "name": "Leihitu"
+        },
+        {
+            "code": "810116",
+            "name": "Nusa Laut"
+        },
+        {
+            "code": "810117",
+            "name": "Kota Masohi"
+        },
+        {
+            "code": "810120",
+            "name": "Seram Utara Barat"
+        },
+        {
+            "code": "810121",
+            "name": "Teluk Elpaputih"
+        },
+        {
+            "code": "810122",
+            "name": "Leihitu Barat"
+        },
+        {
+            "code": "810123",
+            "name": "Telutih"
+        },
+        {
+            "code": "810124",
+            "name": "Seram Utara Timur Seti"
+        },
+        {
+            "code": "810125",
+            "name": "Seram Utara Timur Kobi"
+        },
+        {
+            "code": "810126",
+            "name": "Saparua Timur"
+        }
+    ],
+    "8102": [
+        {
+            "code": "810201",
+            "name": "Kei Kecil"
+        },
+        {
+            "code": "810203",
+            "name": "Kei Besar"
+        },
+        {
+            "code": "810204",
+            "name": "Kei Besar Selatan"
+        },
+        {
+            "code": "810205",
+            "name": "Kei Besar Utara Timur"
+        },
+        {
+            "code": "810213",
+            "name": "Kei Kecil Timur"
+        },
+        {
+            "code": "810214",
+            "name": "Kei Kecil Barat"
+        },
+        {
+            "code": "810215",
+            "name": "Manyeuw"
+        },
+        {
+            "code": "810216",
+            "name": "Hoat Sorbay"
+        },
+        {
+            "code": "810217",
+            "name": "Kei Besar Utara Barat"
+        },
+        {
+            "code": "810218",
+            "name": "Kei Besar Selatan Barat"
+        },
+        {
+            "code": "810219",
+            "name": "Kei Kecil Timur Selatan"
+        }
+    ],
+    "8103": [
+        {
+            "code": "810301",
+            "name": "Tanimbar Selatan"
+        },
+        {
+            "code": "810302",
+            "name": "Selaru"
+        },
+        {
+            "code": "810303",
+            "name": "Wertamrian"
+        },
+        {
+            "code": "810304",
+            "name": "Wermaktian"
+        },
+        {
+            "code": "810305",
+            "name": "Tanimbar Utara"
+        },
+        {
+            "code": "810306",
+            "name": "Fordata"
+        },
+        {
+            "code": "810307",
+            "name": "Wuar Labobar"
+        },
+        {
+            "code": "810308",
+            "name": "Kormomolin"
+        },
+        {
+            "code": "810309",
+            "name": "Nirunmas"
+        },
+        {
+            "code": "810318",
+            "name": "Molu Maru"
+        }
+    ],
+    "8104": [
+        {
+            "code": "810401",
+            "name": "Namlea"
+        },
+        {
+            "code": "810402",
+            "name": "Air Buaya"
+        },
+        {
+            "code": "810403",
+            "name": "Waeapo"
+        },
+        {
+            "code": "810406",
+            "name": "Waplau"
+        },
+        {
+            "code": "810410",
+            "name": "Batabual"
+        },
+        {
+            "code": "810411",
+            "name": "Lolong Guba"
+        },
+        {
+            "code": "810412",
+            "name": "Waelata"
+        },
+        {
+            "code": "810413",
+            "name": "Fena Leisela"
+        },
+        {
+            "code": "810414",
+            "name": "Teluk Kaiely"
+        },
+        {
+            "code": "810415",
+            "name": "Lilialy"
+        }
+    ],
+    "8105": [
+        {
+            "code": "810501",
+            "name": "Bula"
+        },
+        {
+            "code": "810502",
+            "name": "Seram Timur"
+        },
+        {
+            "code": "810503",
+            "name": "Werinama"
+        },
+        {
+            "code": "810504",
+            "name": "Pulau Gorom"
+        },
+        {
+            "code": "810505",
+            "name": "Wakate"
+        },
+        {
+            "code": "810506",
+            "name": "Tutuk Tolu"
+        },
+        {
+            "code": "810507",
+            "name": "Siwalalat"
+        },
+        {
+            "code": "810508",
+            "name": "Kilmury"
+        },
+        {
+            "code": "810509",
+            "name": "Pulau Panjang"
+        },
+        {
+            "code": "810510",
+            "name": "Teor"
+        },
+        {
+            "code": "810511",
+            "name": "Gorom Timur"
+        },
+        {
+            "code": "810512",
+            "name": "Bula Barat"
+        },
+        {
+            "code": "810513",
+            "name": "Kian Darat"
+        },
+        {
+            "code": "810514",
+            "name": "Siritaun Wida Timur"
+        },
+        {
+            "code": "810515",
+            "name": "Teluk Waru"
+        },
+        {
+            "code": "810516",
+            "name": "Ukar Sengan"
+        }
+    ],
+    "8106": [
+        {
+            "code": "810601",
+            "name": "Kairatu"
+        },
+        {
+            "code": "810602",
+            "name": "Seram Barat"
+        },
+        {
+            "code": "810603",
+            "name": "Taniwel"
+        },
+        {
+            "code": "810604",
+            "name": "Huamual Belakang"
+        },
+        {
+            "code": "810605",
+            "name": "Amalatu"
+        },
+        {
+            "code": "810606",
+            "name": "Inamosol"
+        },
+        {
+            "code": "810607",
+            "name": "Kairatu Barat"
+        },
+        {
+            "code": "810608",
+            "name": "Huamual"
+        },
+        {
+            "code": "810609",
+            "name": "Kepulauan Manipa"
+        },
+        {
+            "code": "810610",
+            "name": "Taniwel Timur"
+        },
+        {
+            "code": "810611",
+            "name": "Elpaputih"
+        }
+    ],
+    "8107": [
+        {
+            "code": "810701",
+            "name": "Pulau-Pulau Aru"
+        },
+        {
+            "code": "810702",
+            "name": "Aru Selatan"
+        },
+        {
+            "code": "810703",
+            "name": "Aru Tengah"
+        },
+        {
+            "code": "810704",
+            "name": "Aru Utara"
+        },
+        {
+            "code": "810705",
+            "name": "Aru Utara Timur Batuley"
+        },
+        {
+            "code": "810706",
+            "name": "Sir-Sir"
+        },
+        {
+            "code": "810707",
+            "name": "Aru Tengah Timur"
+        },
+        {
+            "code": "810708",
+            "name": "Aru Tengah Selatan"
+        },
+        {
+            "code": "810709",
+            "name": "Aru Selatan Timur"
+        },
+        {
+            "code": "810710",
+            "name": "Aru Selatan Utara"
+        }
+    ],
+    "8108": [
+        {
+            "code": "810801",
+            "name": "Moa"
+        },
+        {
+            "code": "810802",
+            "name": "Damer"
+        },
+        {
+            "code": "810803",
+            "name": "Kepulauan Luang Sermata"
+        },
+        {
+            "code": "810804",
+            "name": "Babar Barat"
+        },
+        {
+            "code": "810805",
+            "name": "Pulau-pulau Babar Timur"
+        },
+        {
+            "code": "810806",
+            "name": "Wetar Selatan"
+        },
+        {
+            "code": "810807",
+            "name": "Kisar Selatan"
+        },
+        {
+            "code": "810808",
+            "name": "Pulau Leti"
+        },
+        {
+            "code": "810809",
+            "name": "Pulau Masela"
+        },
+        {
+            "code": "810810",
+            "name": "Dawelor Dawera"
+        },
+        {
+            "code": "810811",
+            "name": "Pulau Wetang"
+        },
+        {
+            "code": "810812",
+            "name": "Pulau Lakor"
+        },
+        {
+            "code": "810813",
+            "name": "Wetar Utara"
+        },
+        {
+            "code": "810814",
+            "name": "Wetar Barat"
+        },
+        {
+            "code": "810815",
+            "name": "Wetar Timur"
+        },
+        {
+            "code": "810816",
+            "name": "Kepulauan Roma"
+        },
+        {
+            "code": "810817",
+            "name": "Kisar Utara"
+        }
+    ],
+    "8109": [
+        {
+            "code": "810901",
+            "name": "Namrole"
+        },
+        {
+            "code": "810902",
+            "name": "Waesama"
+        },
+        {
+            "code": "810903",
+            "name": "Ambalau"
+        },
+        {
+            "code": "810904",
+            "name": "Kepala Madan"
+        },
+        {
+            "code": "810905",
+            "name": "Leksula"
+        },
+        {
+            "code": "810906",
+            "name": "Fena Fafan"
+        }
+    ],
+    "8171": [
+        {
+            "code": "817101",
+            "name": "Nusaniwe"
+        },
+        {
+            "code": "817102",
+            "name": "Sirimau"
+        },
+        {
+            "code": "817103",
+            "name": "Baguala"
+        },
+        {
+            "code": "817104",
+            "name": "Teluk Ambon"
+        },
+        {
+            "code": "817105",
+            "name": "Leitimur Selatan"
+        }
+    ],
+    "8172": [
+        {
+            "code": "817201",
+            "name": "Pulau Dullah Utara"
+        },
+        {
+            "code": "817202",
+            "name": "Pulau Dullah Selatan"
+        },
+        {
+            "code": "817203",
+            "name": "Tayando Tam"
+        },
+        {
+            "code": "817204",
+            "name": "Pulau-Pulau Kur"
+        },
+        {
+            "code": "817205",
+            "name": "Kur Selatan"
+        }
+    ]
+}

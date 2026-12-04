@@ -1,0 +1,1000 @@
+{
+    "1601": [
+        {
+            "code": "160107",
+            "name": "Sosoh Buay Rayap"
+        },
+        {
+            "code": "160108",
+            "name": "Pengandonan"
+        },
+        {
+            "code": "160109",
+            "name": "Peninjauan"
+        },
+        {
+            "code": "160113",
+            "name": "Baturaja Barat"
+        },
+        {
+            "code": "160114",
+            "name": "Baturaja Timur"
+        },
+        {
+            "code": "160120",
+            "name": "Ulu Ogan"
+        },
+        {
+            "code": "160121",
+            "name": "Semidang Aji"
+        },
+        {
+            "code": "160122",
+            "name": "Lubuk Batang"
+        },
+        {
+            "code": "160128",
+            "name": "Lengkiti"
+        },
+        {
+            "code": "160129",
+            "name": "Sinar Peninjauan"
+        },
+        {
+            "code": "160130",
+            "name": "Lubuk Raja"
+        },
+        {
+            "code": "160131",
+            "name": "Muara Jaya"
+        },
+        {
+            "code": "160132",
+            "name": "Kedaton Peninjauan Raya"
+        }
+    ],
+    "1602": [
+        {
+            "code": "160202",
+            "name": "Tanjung Lubuk"
+        },
+        {
+            "code": "160203",
+            "name": "Pedamaran"
+        },
+        {
+            "code": "160204",
+            "name": "Mesuji"
+        },
+        {
+            "code": "160205",
+            "name": "Kayu Agung"
+        },
+        {
+            "code": "160208",
+            "name": "Sirah Pulau Padang"
+        },
+        {
+            "code": "160211",
+            "name": "Tulung Selapan"
+        },
+        {
+            "code": "160212",
+            "name": "Pampangan"
+        },
+        {
+            "code": "160213",
+            "name": "Lempuing"
+        },
+        {
+            "code": "160214",
+            "name": "Air Sugihan"
+        },
+        {
+            "code": "160215",
+            "name": "Sungai Menang"
+        },
+        {
+            "code": "160217",
+            "name": "Jejawi"
+        },
+        {
+            "code": "160218",
+            "name": "Cengal"
+        },
+        {
+            "code": "160219",
+            "name": "Pangkalan Lampam"
+        },
+        {
+            "code": "160220",
+            "name": "Mesuji Makmur"
+        },
+        {
+            "code": "160221",
+            "name": "Mesuji Raya"
+        },
+        {
+            "code": "160222",
+            "name": "Lempuing Jaya"
+        },
+        {
+            "code": "160223",
+            "name": "Teluk Gelam"
+        },
+        {
+            "code": "160224",
+            "name": "Pedamaran Timur"
+        }
+    ],
+    "1603": [
+        {
+            "code": "160301",
+            "name": "Tanjung Agung"
+        },
+        {
+            "code": "160302",
+            "name": "Muara Enim"
+        },
+        {
+            "code": "160303",
+            "name": "Rambang Niru"
+        },
+        {
+            "code": "160304",
+            "name": "Gunung Megang"
+        },
+        {
+            "code": "160306",
+            "name": "Gelumbang"
+        },
+        {
+            "code": "160307",
+            "name": "Lawang Kidul"
+        },
+        {
+            "code": "160308",
+            "name": "Semende Darat Laut"
+        },
+        {
+            "code": "160309",
+            "name": "Semende Darat Tengah"
+        },
+        {
+            "code": "160310",
+            "name": "Semende Darat Ulu"
+        },
+        {
+            "code": "160311",
+            "name": "Ujan Mas"
+        },
+        {
+            "code": "160314",
+            "name": "Lubai"
+        },
+        {
+            "code": "160315",
+            "name": "Rambang"
+        },
+        {
+            "code": "160316",
+            "name": "Sungai Rotan"
+        },
+        {
+            "code": "160317",
+            "name": "Lembak"
+        },
+        {
+            "code": "160319",
+            "name": "Benakat"
+        },
+        {
+            "code": "160321",
+            "name": "Kelekar"
+        },
+        {
+            "code": "160322",
+            "name": "Muara Belida"
+        },
+        {
+            "code": "160323",
+            "name": "Belimbing"
+        },
+        {
+            "code": "160324",
+            "name": "Belida Darat"
+        },
+        {
+            "code": "160325",
+            "name": "Lubai Ulu"
+        },
+        {
+            "code": "160326",
+            "name": "Empat Petulai Dangku"
+        },
+        {
+            "code": "160327",
+            "name": "Panang Enim"
+        }
+    ],
+    "1604": [
+        {
+            "code": "160401",
+            "name": "Tanjungsakti Pumu"
+        },
+        {
+            "code": "160406",
+            "name": "Jarai"
+        },
+        {
+            "code": "160407",
+            "name": "Kota Agung"
+        },
+        {
+            "code": "160408",
+            "name": "Pulau Pinang"
+        },
+        {
+            "code": "160409",
+            "name": "Merapi Barat"
+        },
+        {
+            "code": "160410",
+            "name": "Lahat"
+        },
+        {
+            "code": "160412",
+            "name": "Pajar Bulan"
+        },
+        {
+            "code": "160415",
+            "name": "Mulak Ulu"
+        },
+        {
+            "code": "160416",
+            "name": "Kikim Selatan"
+        },
+        {
+            "code": "160417",
+            "name": "Kikim Timur"
+        },
+        {
+            "code": "160418",
+            "name": "Kikim Tengah"
+        },
+        {
+            "code": "160419",
+            "name": "Kikim Barat"
+        },
+        {
+            "code": "160420",
+            "name": "Pseksu"
+        },
+        {
+            "code": "160421",
+            "name": "Gumay Talang"
+        },
+        {
+            "code": "160422",
+            "name": "Pagar Gunung"
+        },
+        {
+            "code": "160423",
+            "name": "Merapi Timur"
+        },
+        {
+            "code": "160424",
+            "name": "Tanjung Sakti Pumi"
+        },
+        {
+            "code": "160425",
+            "name": "Gumay Ulu"
+        },
+        {
+            "code": "160426",
+            "name": "Merapi Selatan"
+        },
+        {
+            "code": "160427",
+            "name": "Tanjungtebat"
+        },
+        {
+            "code": "160428",
+            "name": "Muarapayang"
+        },
+        {
+            "code": "160429",
+            "name": "Sukamerindu"
+        },
+        {
+            "code": "160430",
+            "name": "Mulak Sebingkai"
+        },
+        {
+            "code": "160431",
+            "name": "Lahat Selatan"
+        }
+    ],
+    "1605": [
+        {
+            "code": "160501",
+            "name": "Tugumulyo"
+        },
+        {
+            "code": "160502",
+            "name": "Muara Lakitan"
+        },
+        {
+            "code": "160503",
+            "name": "Muara Kelingi"
+        },
+        {
+            "code": "160508",
+            "name": "Jayaloka"
+        },
+        {
+            "code": "160509",
+            "name": "Muara Beliti"
+        },
+        {
+            "code": "160510",
+            "name": "STL Ulu Terawas"
+        },
+        {
+            "code": "160511",
+            "name": "Selangit"
+        },
+        {
+            "code": "160512",
+            "name": "Megang Sakti"
+        },
+        {
+            "code": "160513",
+            "name": "Purwodadi"
+        },
+        {
+            "code": "160514",
+            "name": "BTS. Ulu"
+        },
+        {
+            "code": "160518",
+            "name": "Tiang Pumpung Kepungut"
+        },
+        {
+            "code": "160519",
+            "name": "Sumber Harta"
+        },
+        {
+            "code": "160520",
+            "name": "Tuah Negeri"
+        },
+        {
+            "code": "160521",
+            "name": "Suka Karya"
+        }
+    ],
+    "1606": [
+        {
+            "code": "160601",
+            "name": "Sekayu"
+        },
+        {
+            "code": "160602",
+            "name": "Lais"
+        },
+        {
+            "code": "160603",
+            "name": "Sungai Keruh"
+        },
+        {
+            "code": "160604",
+            "name": "Batang Hari Leko"
+        },
+        {
+            "code": "160605",
+            "name": "Sanga Desa"
+        },
+        {
+            "code": "160606",
+            "name": "Babat Toman"
+        },
+        {
+            "code": "160607",
+            "name": "Sungai Lilin"
+        },
+        {
+            "code": "160608",
+            "name": "Keluang"
+        },
+        {
+            "code": "160609",
+            "name": "Bayung Lencir"
+        },
+        {
+            "code": "160610",
+            "name": "Plakat Tinggi"
+        },
+        {
+            "code": "160611",
+            "name": "Lalan"
+        },
+        {
+            "code": "160612",
+            "name": "Tungkal Jaya"
+        },
+        {
+            "code": "160613",
+            "name": "Lawan Wetan"
+        },
+        {
+            "code": "160614",
+            "name": "Babat Supat"
+        },
+        {
+            "code": "160615",
+            "name": "Jirak Jaya"
+        }
+    ],
+    "1607": [
+        {
+            "code": "160701",
+            "name": "Banyuasin I"
+        },
+        {
+            "code": "160702",
+            "name": "Banyuasin II"
+        },
+        {
+            "code": "160703",
+            "name": "Banyuasin III"
+        },
+        {
+            "code": "160704",
+            "name": "Pulau Rimau"
+        },
+        {
+            "code": "160705",
+            "name": "Betung"
+        },
+        {
+            "code": "160706",
+            "name": "Rambutan"
+        },
+        {
+            "code": "160707",
+            "name": "Muara Padang"
+        },
+        {
+            "code": "160708",
+            "name": "Muara Telang"
+        },
+        {
+            "code": "160709",
+            "name": "Makarti Jaya"
+        },
+        {
+            "code": "160710",
+            "name": "Talang Kelapa"
+        },
+        {
+            "code": "160711",
+            "name": "Rantau Bayur"
+        },
+        {
+            "code": "160712",
+            "name": "Tanjung Lago"
+        },
+        {
+            "code": "160713",
+            "name": "Muara Sugihan"
+        },
+        {
+            "code": "160714",
+            "name": "Air Salek"
+        },
+        {
+            "code": "160715",
+            "name": "Tungkal Ilir"
+        },
+        {
+            "code": "160716",
+            "name": "Suak Tapeh"
+        },
+        {
+            "code": "160717",
+            "name": "Sembawa"
+        },
+        {
+            "code": "160718",
+            "name": "Sumber Marga Telang"
+        },
+        {
+            "code": "160719",
+            "name": "Air Kumbang"
+        },
+        {
+            "code": "160720",
+            "name": "Karang Agung Ilir"
+        },
+        {
+            "code": "160721",
+            "name": "Selat Penuguan"
+        }
+    ],
+    "1608": [
+        {
+            "code": "160801",
+            "name": "Martapura"
+        },
+        {
+            "code": "160802",
+            "name": "Buay Madang"
+        },
+        {
+            "code": "160803",
+            "name": "Belitang"
+        },
+        {
+            "code": "160804",
+            "name": "Cempaka"
+        },
+        {
+            "code": "160805",
+            "name": "Buay Pemuka Peliung"
+        },
+        {
+            "code": "160806",
+            "name": "Madang Suku II"
+        },
+        {
+            "code": "160807",
+            "name": "Madang Suku I"
+        },
+        {
+            "code": "160808",
+            "name": "Semendawai Suku III"
+        },
+        {
+            "code": "160809",
+            "name": "Belitang II"
+        },
+        {
+            "code": "160810",
+            "name": "Belitang III"
+        },
+        {
+            "code": "160811",
+            "name": "Bunga Mayang"
+        },
+        {
+            "code": "160812",
+            "name": "Buay Madang Timur"
+        },
+        {
+            "code": "160813",
+            "name": "Madang Suku III"
+        },
+        {
+            "code": "160814",
+            "name": "Semendawai Barat"
+        },
+        {
+            "code": "160815",
+            "name": "Semendawai Timur"
+        },
+        {
+            "code": "160816",
+            "name": "Jayapura"
+        },
+        {
+            "code": "160817",
+            "name": "Belitang Jaya"
+        },
+        {
+            "code": "160818",
+            "name": "Belitang Madang Raya"
+        },
+        {
+            "code": "160819",
+            "name": "Belitang Mulya"
+        },
+        {
+            "code": "160820",
+            "name": "Buay Pemuka Bangsa Raja"
+        }
+    ],
+    "1609": [
+        {
+            "code": "160901",
+            "name": "Muara Dua"
+        },
+        {
+            "code": "160902",
+            "name": "Pulau Beringin"
+        },
+        {
+            "code": "160903",
+            "name": "Banding Agung"
+        },
+        {
+            "code": "160904",
+            "name": "Muara Dua Kisam"
+        },
+        {
+            "code": "160905",
+            "name": "Simpang"
+        },
+        {
+            "code": "160906",
+            "name": "Buay Sandang Aji"
+        },
+        {
+            "code": "160907",
+            "name": "Buay Runjung"
+        },
+        {
+            "code": "160908",
+            "name": "Mekakau Ilir"
+        },
+        {
+            "code": "160909",
+            "name": "Buay Pemaca"
+        },
+        {
+            "code": "160910",
+            "name": "Kisam Tinggi"
+        },
+        {
+            "code": "160911",
+            "name": "Kisam Ilir"
+        },
+        {
+            "code": "160912",
+            "name": "Buay Pematang Ribu Ranau Tengah"
+        },
+        {
+            "code": "160913",
+            "name": "Warkuk Ranau Selatan"
+        },
+        {
+            "code": "160914",
+            "name": "Runjung Agung"
+        },
+        {
+            "code": "160915",
+            "name": "Sungai Are"
+        },
+        {
+            "code": "160916",
+            "name": "Sindang Danau"
+        },
+        {
+            "code": "160917",
+            "name": "Buana Pemaca"
+        },
+        {
+            "code": "160918",
+            "name": "Tiga Dihaji"
+        },
+        {
+            "code": "160919",
+            "name": "Buay Rawan"
+        }
+    ],
+    "1610": [
+        {
+            "code": "161001",
+            "name": "Muara Kuang"
+        },
+        {
+            "code": "161002",
+            "name": "Tanjung Batu"
+        },
+        {
+            "code": "161003",
+            "name": "Tanjung Raja"
+        },
+        {
+            "code": "161004",
+            "name": "Indralaya"
+        },
+        {
+            "code": "161005",
+            "name": "Pemulutan"
+        },
+        {
+            "code": "161006",
+            "name": "Rantau Alai"
+        },
+        {
+            "code": "161007",
+            "name": "Indralaya Utara"
+        },
+        {
+            "code": "161008",
+            "name": "Indralaya Selatan"
+        },
+        {
+            "code": "161009",
+            "name": "Pemulutan Selatan"
+        },
+        {
+            "code": "161010",
+            "name": "Pemulutan Barat"
+        },
+        {
+            "code": "161011",
+            "name": "Rantau Panjang"
+        },
+        {
+            "code": "161012",
+            "name": "Sungai Pinang"
+        },
+        {
+            "code": "161013",
+            "name": "Kandis"
+        },
+        {
+            "code": "161014",
+            "name": "Rambang Kuang"
+        },
+        {
+            "code": "161015",
+            "name": "Lubuk Keliat"
+        },
+        {
+            "code": "161016",
+            "name": "Payaraman"
+        }
+    ],
+    "1611": [
+        {
+            "code": "161101",
+            "name": "Muara Pinang"
+        },
+        {
+            "code": "161102",
+            "name": "Pendopo"
+        },
+        {
+            "code": "161103",
+            "name": "Ulu Musi"
+        },
+        {
+            "code": "161104",
+            "name": "Tebing Tinggi"
+        },
+        {
+            "code": "161105",
+            "name": "Lintang Kanan"
+        },
+        {
+            "code": "161106",
+            "name": "Talang Padang"
+        },
+        {
+            "code": "161107",
+            "name": "Pasemah Air Keruh"
+        },
+        {
+            "code": "161108",
+            "name": "Sikap Dalam"
+        },
+        {
+            "code": "161109",
+            "name": "Saling"
+        },
+        {
+            "code": "161110",
+            "name": "Pendopo Barat"
+        }
+    ],
+    "1612": [
+        {
+            "code": "161201",
+            "name": "Talang Ubi"
+        },
+        {
+            "code": "161202",
+            "name": "Penukal Utara"
+        },
+        {
+            "code": "161203",
+            "name": "Penukal"
+        },
+        {
+            "code": "161204",
+            "name": "Abab"
+        },
+        {
+            "code": "161205",
+            "name": "Tanah Abang"
+        }
+    ],
+    "1613": [
+        {
+            "code": "161301",
+            "name": "Rupit"
+        },
+        {
+            "code": "161302",
+            "name": "Rawas Ulu"
+        },
+        {
+            "code": "161303",
+            "name": "Nibung"
+        },
+        {
+            "code": "161304",
+            "name": "Rawas Ilir"
+        },
+        {
+            "code": "161305",
+            "name": "Karang Dapo"
+        },
+        {
+            "code": "161306",
+            "name": "Karang Jaya"
+        },
+        {
+            "code": "161307",
+            "name": "Ulu Rawas"
+        }
+    ],
+    "1671": [
+        {
+            "code": "167101",
+            "name": "Ilir Barat Dua"
+        },
+        {
+            "code": "167102",
+            "name": "Seberang Ulu Satu"
+        },
+        {
+            "code": "167103",
+            "name": "Seberang Ulu Dua"
+        },
+        {
+            "code": "167104",
+            "name": "Ilir Barat Satu"
+        },
+        {
+            "code": "167105",
+            "name": "Ilir Timur Satu"
+        },
+        {
+            "code": "167106",
+            "name": "Ilir Timur Dua"
+        },
+        {
+            "code": "167107",
+            "name": "Sukarami"
+        },
+        {
+            "code": "167108",
+            "name": "Sako"
+        },
+        {
+            "code": "167109",
+            "name": "Kemuning"
+        },
+        {
+            "code": "167110",
+            "name": "Kalidoni"
+        },
+        {
+            "code": "167111",
+            "name": "Bukitkecil"
+        },
+        {
+            "code": "167112",
+            "name": "Gandus"
+        },
+        {
+            "code": "167113",
+            "name": "Kertapati"
+        },
+        {
+            "code": "167114",
+            "name": "Plaju"
+        },
+        {
+            "code": "167115",
+            "name": "Alang-alang Lebar"
+        },
+        {
+            "code": "167116",
+            "name": "Sematangborang"
+        },
+        {
+            "code": "167117",
+            "name": "Jakabaring"
+        },
+        {
+            "code": "167118",
+            "name": "Ilir Timur Tiga"
+        }
+    ],
+    "1672": [
+        {
+            "code": "167201",
+            "name": "Pagar Alam Utara"
+        },
+        {
+            "code": "167202",
+            "name": "Pagar Alam Selatan"
+        },
+        {
+            "code": "167203",
+            "name": "Dempo Utara"
+        },
+        {
+            "code": "167204",
+            "name": "Dempo Selatan"
+        },
+        {
+            "code": "167205",
+            "name": "Dempo Tengah"
+        }
+    ],
+    "1673": [
+        {
+            "code": "167301",
+            "name": "Lubuk Linggau Timur I"
+        },
+        {
+            "code": "167302",
+            "name": "Lubuk Linggau Barat I"
+        },
+        {
+            "code": "167303",
+            "name": "Lubuk Linggau Selatan I"
+        },
+        {
+            "code": "167304",
+            "name": "Lubuk Linggau Utara I"
+        },
+        {
+            "code": "167305",
+            "name": "Lubuk Linggau Timur II"
+        },
+        {
+            "code": "167306",
+            "name": "Lubuk Linggau Barat II"
+        },
+        {
+            "code": "167307",
+            "name": "Lubuk Linggau Selatan II"
+        },
+        {
+            "code": "167308",
+            "name": "Lubuk Linggau Utara II"
+        }
+    ],
+    "1674": [
+        {
+            "code": "167401",
+            "name": "Prabumulih Barat"
+        },
+        {
+            "code": "167402",
+            "name": "Prabumulih Timur"
+        },
+        {
+            "code": "167403",
+            "name": "Cambai"
+        },
+        {
+            "code": "167404",
+            "name": "Rambang Kapak Tengah"
+        },
+        {
+            "code": "167405",
+            "name": "Prabumulih Utara"
+        },
+        {
+            "code": "167406",
+            "name": "Prabumulih Selatan"
+        }
+    ]
+}

@@ -1,0 +1,322 @@
+{
+    "7501": [
+        {
+            "code": "750101",
+            "name": "Limboto"
+        },
+        {
+            "code": "750102",
+            "name": "Telaga"
+        },
+        {
+            "code": "750103",
+            "name": "Batudaa"
+        },
+        {
+            "code": "750104",
+            "name": "Tibawa"
+        },
+        {
+            "code": "750105",
+            "name": "Batudaa Pantai"
+        },
+        {
+            "code": "750109",
+            "name": "Boliyohuto"
+        },
+        {
+            "code": "750110",
+            "name": "Telaga Biru"
+        },
+        {
+            "code": "750111",
+            "name": "Bongomeme"
+        },
+        {
+            "code": "750113",
+            "name": "Tolangohula"
+        },
+        {
+            "code": "750114",
+            "name": "Mootilango"
+        },
+        {
+            "code": "750116",
+            "name": "Pulubala"
+        },
+        {
+            "code": "750117",
+            "name": "Limboto Barat"
+        },
+        {
+            "code": "750118",
+            "name": "Tilango"
+        },
+        {
+            "code": "750119",
+            "name": "Tabongo"
+        },
+        {
+            "code": "750120",
+            "name": "Biluhu"
+        },
+        {
+            "code": "750121",
+            "name": "Asparaga"
+        },
+        {
+            "code": "750122",
+            "name": "Talaga Jaya"
+        },
+        {
+            "code": "750123",
+            "name": "Bilato"
+        },
+        {
+            "code": "750124",
+            "name": "Dungaliyo"
+        }
+    ],
+    "7502": [
+        {
+            "code": "750201",
+            "name": "Paguyaman"
+        },
+        {
+            "code": "750202",
+            "name": "Wonosari"
+        },
+        {
+            "code": "750203",
+            "name": "Dulupi"
+        },
+        {
+            "code": "750204",
+            "name": "Tilamuta"
+        },
+        {
+            "code": "750205",
+            "name": "Mananggu"
+        },
+        {
+            "code": "750206",
+            "name": "Botumoito"
+        },
+        {
+            "code": "750207",
+            "name": "Paguyaman Pantai"
+        }
+    ],
+    "7503": [
+        {
+            "code": "750301",
+            "name": "Tapa"
+        },
+        {
+            "code": "750302",
+            "name": "Kabila"
+        },
+        {
+            "code": "750303",
+            "name": "Suwawa"
+        },
+        {
+            "code": "750304",
+            "name": "Bonepantai"
+        },
+        {
+            "code": "750305",
+            "name": "Bulango Utara"
+        },
+        {
+            "code": "750306",
+            "name": "Tilongkabila"
+        },
+        {
+            "code": "750307",
+            "name": "Botupingge"
+        },
+        {
+            "code": "750308",
+            "name": "Kabila Bone"
+        },
+        {
+            "code": "750309",
+            "name": "Bone"
+        },
+        {
+            "code": "750310",
+            "name": "Bone Raya"
+        },
+        {
+            "code": "750311",
+            "name": "Suwawa Timur"
+        },
+        {
+            "code": "750312",
+            "name": "Suwawa Selatan"
+        },
+        {
+            "code": "750313",
+            "name": "Suwawa Tengah"
+        },
+        {
+            "code": "750314",
+            "name": "Bulango Ulu"
+        },
+        {
+            "code": "750315",
+            "name": "Bulango Selatan"
+        },
+        {
+            "code": "750316",
+            "name": "Bulango Timur"
+        },
+        {
+            "code": "750317",
+            "name": "Bulawa"
+        },
+        {
+            "code": "750318",
+            "name": "Pinogu"
+        }
+    ],
+    "7504": [
+        {
+            "code": "750401",
+            "name": "Popayato"
+        },
+        {
+            "code": "750402",
+            "name": "Lemito"
+        },
+        {
+            "code": "750403",
+            "name": "Randangan"
+        },
+        {
+            "code": "750404",
+            "name": "Marisa"
+        },
+        {
+            "code": "750405",
+            "name": "Paguat"
+        },
+        {
+            "code": "750406",
+            "name": "Patilanggio"
+        },
+        {
+            "code": "750407",
+            "name": "Taluditi"
+        },
+        {
+            "code": "750408",
+            "name": "Dengilo"
+        },
+        {
+            "code": "750409",
+            "name": "Buntulia"
+        },
+        {
+            "code": "750410",
+            "name": "Duhiadaa"
+        },
+        {
+            "code": "750411",
+            "name": "Wanggarasi"
+        },
+        {
+            "code": "750412",
+            "name": "Popayato Timur"
+        },
+        {
+            "code": "750413",
+            "name": "Popayato Barat"
+        }
+    ],
+    "7505": [
+        {
+            "code": "750501",
+            "name": "Atinggola"
+        },
+        {
+            "code": "750502",
+            "name": "Kwandang"
+        },
+        {
+            "code": "750503",
+            "name": "Anggrek"
+        },
+        {
+            "code": "750504",
+            "name": "Sumalata"
+        },
+        {
+            "code": "750505",
+            "name": "Tolinggula"
+        },
+        {
+            "code": "750506",
+            "name": "Gentuma Raya"
+        },
+        {
+            "code": "750507",
+            "name": "Tomilito"
+        },
+        {
+            "code": "750508",
+            "name": "Ponelo Kepulauan"
+        },
+        {
+            "code": "750509",
+            "name": "Monano"
+        },
+        {
+            "code": "750510",
+            "name": "Biau"
+        },
+        {
+            "code": "750511",
+            "name": "Sumalata Timur"
+        }
+    ],
+    "7571": [
+        {
+            "code": "757101",
+            "name": "Kota Barat"
+        },
+        {
+            "code": "757102",
+            "name": "Kota Selatan"
+        },
+        {
+            "code": "757103",
+            "name": "Kota Utara"
+        },
+        {
+            "code": "757104",
+            "name": "Dungingi"
+        },
+        {
+            "code": "757105",
+            "name": "Kota Timur"
+        },
+        {
+            "code": "757106",
+            "name": "Kota Tengah"
+        },
+        {
+            "code": "757107",
+            "name": "Sipatana"
+        },
+        {
+            "code": "757108",
+            "name": "Dumbo Raya"
+        },
+        {
+            "code": "757109",
+            "name": "Hulonthalangi"
+        }
+    ]
+}

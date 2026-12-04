@@ -1,0 +1,190 @@
+{
+    "3101": [
+        {
+            "code": "310101",
+            "name": "Kepulauan Seribu Utara"
+        },
+        {
+            "code": "310102",
+            "name": "Kepulauan Seribu Selatan"
+        }
+    ],
+    "3171": [
+        {
+            "code": "317101",
+            "name": "Gambir"
+        },
+        {
+            "code": "317102",
+            "name": "Sawah Besar"
+        },
+        {
+            "code": "317103",
+            "name": "Kemayoran"
+        },
+        {
+            "code": "317104",
+            "name": "Senen"
+        },
+        {
+            "code": "317105",
+            "name": "Cempaka Putih"
+        },
+        {
+            "code": "317106",
+            "name": "Menteng"
+        },
+        {
+            "code": "317107",
+            "name": "Tanah Abang"
+        },
+        {
+            "code": "317108",
+            "name": "Johar Baru"
+        }
+    ],
+    "3172": [
+        {
+            "code": "317201",
+            "name": "Penjaringan"
+        },
+        {
+            "code": "317202",
+            "name": "Tanjung Priok"
+        },
+        {
+            "code": "317203",
+            "name": "Koja"
+        },
+        {
+            "code": "317204",
+            "name": "Cilincing"
+        },
+        {
+            "code": "317205",
+            "name": "Pademangan"
+        },
+        {
+            "code": "317206",
+            "name": "Kelapa Gading"
+        }
+    ],
+    "3173": [
+        {
+            "code": "317301",
+            "name": "Cengkareng"
+        },
+        {
+            "code": "317302",
+            "name": "Grogol Petamburan"
+        },
+        {
+            "code": "317303",
+            "name": "Taman Sari"
+        },
+        {
+            "code": "317304",
+            "name": "Tambora"
+        },
+        {
+            "code": "317305",
+            "name": "Kebon Jeruk"
+        },
+        {
+            "code": "317306",
+            "name": "Kalideres"
+        },
+        {
+            "code": "317307",
+            "name": "Pal Merah"
+        },
+        {
+            "code": "317308",
+            "name": "Kembangan"
+        }
+    ],
+    "3174": [
+        {
+            "code": "317401",
+            "name": "Tebet"
+        },
+        {
+            "code": "317402",
+            "name": "Setiabudi"
+        },
+        {
+            "code": "317403",
+            "name": "Mampang Prapatan"
+        },
+        {
+            "code": "317404",
+            "name": "Pasar Minggu"
+        },
+        {
+            "code": "317405",
+            "name": "Kebayoran Lama"
+        },
+        {
+            "code": "317406",
+            "name": "Cilandak"
+        },
+        {
+            "code": "317407",
+            "name": "Kebayoran Baru"
+        },
+        {
+            "code": "317408",
+            "name": "Pancoran"
+        },
+        {
+            "code": "317409",
+            "name": "Jagakarsa"
+        },
+        {
+            "code": "317410",
+            "name": "Pesanggrahan"
+        }
+    ],
+    "3175": [
+        {
+            "code": "317501",
+            "name": "Matraman"
+        },
+        {
+            "code": "317502",
+            "name": "Pulogadung"
+        },
+        {
+            "code": "317503",
+            "name": "Jatinegara"
+        },
+        {
+            "code": "317504",
+            "name": "Kramatjati"
+        },
+        {
+            "code": "317505",
+            "name": "Pasar Rebo"
+        },
+        {
+            "code": "317506",
+            "name": "Cakung"
+        },
+        {
+            "code": "317507",
+            "name": "Duren Sawit"
+        },
+        {
+            "code": "317508",
+            "name": "Makasar"
+        },
+        {
+            "code": "317509",
+            "name": "Ciracas"
+        },
+        {
+            "code": "317510",
+            "name": "Cipayung"
+        }
+    ]
+}

@@ -1,0 +1,24 @@
+{
+  "name": "stomachy-satusehat-backend",
+  "version": "1.0.0",
+  "description": "Local & hosting-ready Node.js/Express backend proxy for STOMACHY SATUSEHAT FHIR R4 integration (Firebase Spark Plan compatible)",
+  "main": "server.js",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test:unit": "node --test test/*.test.js",
+    "test:satusehat": "node scripts/test-satusehat.js",
+    "test:firebase": "node scripts/test-firebase-admin.js",
+    "test:create-patient": "node scripts/test-create-patient.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "firebase-admin": "^13.2.0"
+  }
+}

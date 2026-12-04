@@ -1,0 +1,716 @@
+{
+    "7101": [
+        {
+            "code": "710105",
+            "name": "Sang Tombolang"
+        },
+        {
+            "code": "710109",
+            "name": "Dumoga Barat"
+        },
+        {
+            "code": "710110",
+            "name": "Dumoga Timur"
+        },
+        {
+            "code": "710111",
+            "name": "Dumoga Utara"
+        },
+        {
+            "code": "710112",
+            "name": "Lolak"
+        },
+        {
+            "code": "710113",
+            "name": "Bolaang"
+        },
+        {
+            "code": "710114",
+            "name": "Lolayan"
+        },
+        {
+            "code": "710119",
+            "name": "Passi Barat"
+        },
+        {
+            "code": "710120",
+            "name": "Poigar"
+        },
+        {
+            "code": "710122",
+            "name": "Passi Timur"
+        },
+        {
+            "code": "710131",
+            "name": "Bolaang Timur"
+        },
+        {
+            "code": "710132",
+            "name": "Bilalang"
+        },
+        {
+            "code": "710133",
+            "name": "Dumoga"
+        },
+        {
+            "code": "710134",
+            "name": "Dumoga Tenggara"
+        },
+        {
+            "code": "710135",
+            "name": "Dumoga Tengah"
+        }
+    ],
+    "7102": [
+        {
+            "code": "710201",
+            "name": "Tondano Barat"
+        },
+        {
+            "code": "710202",
+            "name": "Tondano Timur"
+        },
+        {
+            "code": "710203",
+            "name": "Eris"
+        },
+        {
+            "code": "710204",
+            "name": "Kombi"
+        },
+        {
+            "code": "710205",
+            "name": "Lembean Timur"
+        },
+        {
+            "code": "710206",
+            "name": "Kakas"
+        },
+        {
+            "code": "710207",
+            "name": "Tompaso"
+        },
+        {
+            "code": "710208",
+            "name": "Remboken"
+        },
+        {
+            "code": "710209",
+            "name": "Langowan Timur"
+        },
+        {
+            "code": "710210",
+            "name": "Langowan Barat"
+        },
+        {
+            "code": "710211",
+            "name": "Sonder"
+        },
+        {
+            "code": "710212",
+            "name": "Kawangkoan"
+        },
+        {
+            "code": "710213",
+            "name": "Pineleng"
+        },
+        {
+            "code": "710214",
+            "name": "Tombulu"
+        },
+        {
+            "code": "710215",
+            "name": "Tombariri"
+        },
+        {
+            "code": "710216",
+            "name": "Tondano Utara"
+        },
+        {
+            "code": "710217",
+            "name": "Langowan Selatan"
+        },
+        {
+            "code": "710218",
+            "name": "Tondano Selatan"
+        },
+        {
+            "code": "710219",
+            "name": "Langowan Utara"
+        },
+        {
+            "code": "710220",
+            "name": "Kakas Barat"
+        },
+        {
+            "code": "710221",
+            "name": "Kawangkoan Utara"
+        },
+        {
+            "code": "710222",
+            "name": "Kawangkoan Barat"
+        },
+        {
+            "code": "710223",
+            "name": "Mandolang"
+        },
+        {
+            "code": "710224",
+            "name": "Tombariri Timur"
+        },
+        {
+            "code": "710225",
+            "name": "Tompaso Barat"
+        }
+    ],
+    "7103": [
+        {
+            "code": "710308",
+            "name": "Tabukan Utara"
+        },
+        {
+            "code": "710309",
+            "name": "Nusa Tabukan"
+        },
+        {
+            "code": "710310",
+            "name": "Manganitu Selatan"
+        },
+        {
+            "code": "710311",
+            "name": "Tatoareng"
+        },
+        {
+            "code": "710312",
+            "name": "Tamako"
+        },
+        {
+            "code": "710313",
+            "name": "Manganitu"
+        },
+        {
+            "code": "710314",
+            "name": "Tabukan Tengah"
+        },
+        {
+            "code": "710315",
+            "name": "Tabukan Selatan"
+        },
+        {
+            "code": "710316",
+            "name": "Kendahe"
+        },
+        {
+            "code": "710317",
+            "name": "Tahuna"
+        },
+        {
+            "code": "710319",
+            "name": "Tabukan Selatan Tengah"
+        },
+        {
+            "code": "710320",
+            "name": "Tabukan Selatan Tenggara"
+        },
+        {
+            "code": "710323",
+            "name": "Tahuna Barat"
+        },
+        {
+            "code": "710324",
+            "name": "Tahuna Timur"
+        },
+        {
+            "code": "710325",
+            "name": "Kepulauan Marore"
+        }
+    ],
+    "7104": [
+        {
+            "code": "710401",
+            "name": "Lirung"
+        },
+        {
+            "code": "710402",
+            "name": "Beo"
+        },
+        {
+            "code": "710403",
+            "name": "Rainis"
+        },
+        {
+            "code": "710404",
+            "name": "Essang"
+        },
+        {
+            "code": "710405",
+            "name": "Nanusa"
+        },
+        {
+            "code": "710406",
+            "name": "Kabaruan"
+        },
+        {
+            "code": "710407",
+            "name": "Melonguane"
+        },
+        {
+            "code": "710408",
+            "name": "Gemeh"
+        },
+        {
+            "code": "710409",
+            "name": "Damau"
+        },
+        {
+            "code": "710410",
+            "name": "Tampan' Amma"
+        },
+        {
+            "code": "710411",
+            "name": "Salibabu"
+        },
+        {
+            "code": "710412",
+            "name": "Kalongan"
+        },
+        {
+            "code": "710413",
+            "name": "Miangas"
+        },
+        {
+            "code": "710414",
+            "name": "Beo Utara"
+        },
+        {
+            "code": "710415",
+            "name": "Pulutan"
+        },
+        {
+            "code": "710416",
+            "name": "Melonguane Timur"
+        },
+        {
+            "code": "710417",
+            "name": "Moronge"
+        },
+        {
+            "code": "710418",
+            "name": "Beo Selatan"
+        },
+        {
+            "code": "710419",
+            "name": "Essang Selatan"
+        }
+    ],
+    "7105": [
+        {
+            "code": "710501",
+            "name": "Modoinding"
+        },
+        {
+            "code": "710502",
+            "name": "Tompaso Baru"
+        },
+        {
+            "code": "710503",
+            "name": "Ranoyapo"
+        },
+        {
+            "code": "710507",
+            "name": "Motoling"
+        },
+        {
+            "code": "710508",
+            "name": "Sinonsayang"
+        },
+        {
+            "code": "710509",
+            "name": "Tenga"
+        },
+        {
+            "code": "710510",
+            "name": "Amurang"
+        },
+        {
+            "code": "710512",
+            "name": "Tumpaan"
+        },
+        {
+            "code": "710513",
+            "name": "Tareran"
+        },
+        {
+            "code": "710515",
+            "name": "Kumelembuai"
+        },
+        {
+            "code": "710516",
+            "name": "Maesaan"
+        },
+        {
+            "code": "710517",
+            "name": "Amurang Barat"
+        },
+        {
+            "code": "710518",
+            "name": "Amurang Timur"
+        },
+        {
+            "code": "710519",
+            "name": "Tatapaan"
+        },
+        {
+            "code": "710521",
+            "name": "Motoling Barat"
+        },
+        {
+            "code": "710522",
+            "name": "Motoling Timur"
+        },
+        {
+            "code": "710523",
+            "name": "Suluun Tareran"
+        }
+    ],
+    "7106": [
+        {
+            "code": "710601",
+            "name": "Kema"
+        },
+        {
+            "code": "710602",
+            "name": "Kauditan"
+        },
+        {
+            "code": "710603",
+            "name": "Airmadidi"
+        },
+        {
+            "code": "710604",
+            "name": "Wori"
+        },
+        {
+            "code": "710605",
+            "name": "Dimembe"
+        },
+        {
+            "code": "710606",
+            "name": "Likupang Barat"
+        },
+        {
+            "code": "710607",
+            "name": "Likupang Timur"
+        },
+        {
+            "code": "710608",
+            "name": "Kalawat"
+        },
+        {
+            "code": "710609",
+            "name": "Talawaan"
+        },
+        {
+            "code": "710610",
+            "name": "Likupang Selatan"
+        }
+    ],
+    "7107": [
+        {
+            "code": "710701",
+            "name": "Ratahan"
+        },
+        {
+            "code": "710702",
+            "name": "Pusomaen"
+        },
+        {
+            "code": "710703",
+            "name": "Belang"
+        },
+        {
+            "code": "710704",
+            "name": "Ratatotok"
+        },
+        {
+            "code": "710705",
+            "name": "Tombatu"
+        },
+        {
+            "code": "710706",
+            "name": "Touluaan"
+        },
+        {
+            "code": "710707",
+            "name": "Touluaan Selatan"
+        },
+        {
+            "code": "710708",
+            "name": "Silian Raya"
+        },
+        {
+            "code": "710709",
+            "name": "Tombatu Timur"
+        },
+        {
+            "code": "710710",
+            "name": "Tombatu Utara"
+        },
+        {
+            "code": "710711",
+            "name": "Pasan"
+        },
+        {
+            "code": "710712",
+            "name": "Ratahan Timur"
+        }
+    ],
+    "7108": [
+        {
+            "code": "710801",
+            "name": "Sangkub"
+        },
+        {
+            "code": "710802",
+            "name": "Bintauna"
+        },
+        {
+            "code": "710803",
+            "name": "Bolangitang Timur"
+        },
+        {
+            "code": "710804",
+            "name": "Bolangitang Barat"
+        },
+        {
+            "code": "710805",
+            "name": "Kaidipang"
+        },
+        {
+            "code": "710806",
+            "name": "Pinogaluman"
+        }
+    ],
+    "7109": [
+        {
+            "code": "710901",
+            "name": "Siau Timur"
+        },
+        {
+            "code": "710902",
+            "name": "Siau Barat"
+        },
+        {
+            "code": "710903",
+            "name": "Tagulandang"
+        },
+        {
+            "code": "710904",
+            "name": "Siau Timur Selatan"
+        },
+        {
+            "code": "710905",
+            "name": "Siau Barat Selatan"
+        },
+        {
+            "code": "710906",
+            "name": "Tagulandang Utara"
+        },
+        {
+            "code": "710907",
+            "name": "Biaro"
+        },
+        {
+            "code": "710908",
+            "name": "Siau Barat Utara"
+        },
+        {
+            "code": "710909",
+            "name": "Siau Tengah"
+        },
+        {
+            "code": "710910",
+            "name": "Tagulandang Selatan"
+        }
+    ],
+    "7110": [
+        {
+            "code": "711001",
+            "name": "Tutuyan"
+        },
+        {
+            "code": "711002",
+            "name": "Kotabunan"
+        },
+        {
+            "code": "711003",
+            "name": "Nuangan"
+        },
+        {
+            "code": "711004",
+            "name": "Modayag"
+        },
+        {
+            "code": "711005",
+            "name": "Modayag Barat"
+        },
+        {
+            "code": "711006",
+            "name": "Motongkad"
+        },
+        {
+            "code": "711007",
+            "name": "Mooat"
+        }
+    ],
+    "7111": [
+        {
+            "code": "711101",
+            "name": "Bolaang Uki"
+        },
+        {
+            "code": "711102",
+            "name": "Posigadan"
+        },
+        {
+            "code": "711103",
+            "name": "Pinolosian"
+        },
+        {
+            "code": "711104",
+            "name": "Pinolosian Tengah"
+        },
+        {
+            "code": "711105",
+            "name": "Pinolosian Timur"
+        },
+        {
+            "code": "711106",
+            "name": "Helumo"
+        },
+        {
+            "code": "711107",
+            "name": "Tomini"
+        }
+    ],
+    "7171": [
+        {
+            "code": "717101",
+            "name": "Bunaken"
+        },
+        {
+            "code": "717102",
+            "name": "Tuminting"
+        },
+        {
+            "code": "717103",
+            "name": "Singkil"
+        },
+        {
+            "code": "717104",
+            "name": "Wenang"
+        },
+        {
+            "code": "717105",
+            "name": "Tikala"
+        },
+        {
+            "code": "717106",
+            "name": "Sario"
+        },
+        {
+            "code": "717107",
+            "name": "Wanea"
+        },
+        {
+            "code": "717108",
+            "name": "Mapanget"
+        },
+        {
+            "code": "717109",
+            "name": "Malalayang"
+        },
+        {
+            "code": "717110",
+            "name": "Bunaken Kepulauan"
+        },
+        {
+            "code": "717111",
+            "name": "Paal Dua"
+        }
+    ],
+    "7172": [
+        {
+            "code": "717201",
+            "name": "Lembeh Selatan"
+        },
+        {
+            "code": "717202",
+            "name": "Madidir"
+        },
+        {
+            "code": "717203",
+            "name": "Ranowulu"
+        },
+        {
+            "code": "717204",
+            "name": "Aertembaga"
+        },
+        {
+            "code": "717205",
+            "name": "Matuari"
+        },
+        {
+            "code": "717206",
+            "name": "Girian"
+        },
+        {
+            "code": "717207",
+            "name": "Maesa"
+        },
+        {
+            "code": "717208",
+            "name": "Lembeh Utara"
+        }
+    ],
+    "7173": [
+        {
+            "code": "717301",
+            "name": "Tomohon Selatan"
+        },
+        {
+            "code": "717302",
+            "name": "Tomohon Tengah"
+        },
+        {
+            "code": "717303",
+            "name": "Tomohon Utara"
+        },
+        {
+            "code": "717304",
+            "name": "Tomohon Barat"
+        },
+        {
+            "code": "717305",
+            "name": "Tomohon Timur"
+        }
+    ],
+    "7174": [
+        {
+            "code": "717401",
+            "name": "Kotamobagu Utara"
+        },
+        {
+            "code": "717402",
+            "name": "Kotamobagu Timur"
+        },
+        {
+            "code": "717403",
+            "name": "Kotamobagu Selatan"
+        },
+        {
+            "code": "717404",
+            "name": "Kotamobagu Barat"
+        }
+    ]
+}

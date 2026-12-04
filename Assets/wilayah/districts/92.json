@@ -1,0 +1,380 @@
+{
+    "9202": [
+        {
+            "code": "920203",
+            "name": "Warmare"
+        },
+        {
+            "code": "920204",
+            "name": "Prafi"
+        },
+        {
+            "code": "920205",
+            "name": "Masni"
+        },
+        {
+            "code": "920212",
+            "name": "Manokwari Barat"
+        },
+        {
+            "code": "920213",
+            "name": "Manokwari Timur"
+        },
+        {
+            "code": "920214",
+            "name": "Manokwari Utara"
+        },
+        {
+            "code": "920215",
+            "name": "Manokwari Selatan"
+        },
+        {
+            "code": "920217",
+            "name": "Tanah Rubuh"
+        },
+        {
+            "code": "920221",
+            "name": "Sidey"
+        },
+        {
+            "code": "920231",
+            "name": "Aimasi"
+        },
+        {
+            "code": "920232",
+            "name": "Mokwam"
+        },
+        {
+            "code": "920233",
+            "name": "Masni Utara"
+        },
+        {
+            "code": "920234",
+            "name": "Wasirawi"
+        },
+        {
+            "code": "920235",
+            "name": "Moruj Mega"
+        }
+    ],
+    "9203": [
+        {
+            "code": "920301",
+            "name": "Fak-Fak"
+        },
+        {
+            "code": "920302",
+            "name": "Fak-Fak Barat"
+        },
+        {
+            "code": "920303",
+            "name": "Fak-Fak Timur"
+        },
+        {
+            "code": "920304",
+            "name": "Kokas"
+        },
+        {
+            "code": "920305",
+            "name": "Fak-Fak Tengah"
+        },
+        {
+            "code": "920306",
+            "name": "Karas"
+        },
+        {
+            "code": "920307",
+            "name": "Bomberay"
+        },
+        {
+            "code": "920308",
+            "name": "Kramongmongga"
+        },
+        {
+            "code": "920309",
+            "name": "Teluk Patipi"
+        },
+        {
+            "code": "920310",
+            "name": "Pariwari"
+        },
+        {
+            "code": "920311",
+            "name": "Wartutin"
+        },
+        {
+            "code": "920312",
+            "name": "Fakfak Timur Tengah"
+        },
+        {
+            "code": "920313",
+            "name": "Arguni"
+        },
+        {
+            "code": "920314",
+            "name": "Mbahamdandara"
+        },
+        {
+            "code": "920315",
+            "name": "Kayauni"
+        },
+        {
+            "code": "920316",
+            "name": "Furwagi"
+        },
+        {
+            "code": "920317",
+            "name": "Tomage"
+        }
+    ],
+    "9206": [
+        {
+            "code": "920601",
+            "name": "Bintuni"
+        },
+        {
+            "code": "920602",
+            "name": "Merdey"
+        },
+        {
+            "code": "920603",
+            "name": "Babo"
+        },
+        {
+            "code": "920604",
+            "name": "Aranday"
+        },
+        {
+            "code": "920605",
+            "name": "Moskona Selatan"
+        },
+        {
+            "code": "920606",
+            "name": "Moskona Utara"
+        },
+        {
+            "code": "920607",
+            "name": "Wamesa"
+        },
+        {
+            "code": "920608",
+            "name": "Fafurwar"
+        },
+        {
+            "code": "920609",
+            "name": "Tembuni"
+        },
+        {
+            "code": "920610",
+            "name": "Kuri"
+        },
+        {
+            "code": "920611",
+            "name": "Manimeri"
+        },
+        {
+            "code": "920612",
+            "name": "Tuhiba"
+        },
+        {
+            "code": "920613",
+            "name": "Dataran Beimes"
+        },
+        {
+            "code": "920614",
+            "name": "Sumuri"
+        },
+        {
+            "code": "920615",
+            "name": "Kaitaro"
+        },
+        {
+            "code": "920616",
+            "name": "Aroba"
+        },
+        {
+            "code": "920617",
+            "name": "Masyeta"
+        },
+        {
+            "code": "920618",
+            "name": "Biscoop"
+        },
+        {
+            "code": "920619",
+            "name": "Tomu"
+        },
+        {
+            "code": "920620",
+            "name": "Kamundan"
+        },
+        {
+            "code": "920621",
+            "name": "Weriagar"
+        },
+        {
+            "code": "920622",
+            "name": "Moskona Barat"
+        },
+        {
+            "code": "920623",
+            "name": "Meyado"
+        },
+        {
+            "code": "920624",
+            "name": "Moskona Timur"
+        }
+    ],
+    "9207": [
+        {
+            "code": "920701",
+            "name": "Wasior"
+        },
+        {
+            "code": "920702",
+            "name": "Windesi"
+        },
+        {
+            "code": "920703",
+            "name": "Teluk Duairi"
+        },
+        {
+            "code": "920704",
+            "name": "Wondiboy"
+        },
+        {
+            "code": "920705",
+            "name": "Wamesa"
+        },
+        {
+            "code": "920706",
+            "name": "Rumberpon"
+        },
+        {
+            "code": "920707",
+            "name": "Naikere"
+        },
+        {
+            "code": "920708",
+            "name": "Rasiei"
+        },
+        {
+            "code": "920709",
+            "name": "Kuri Wamesa"
+        },
+        {
+            "code": "920710",
+            "name": "Roon"
+        },
+        {
+            "code": "920711",
+            "name": "Roswar"
+        },
+        {
+            "code": "920712",
+            "name": "Nikiwar"
+        },
+        {
+            "code": "920713",
+            "name": "Soug Jaya"
+        }
+    ],
+    "9208": [
+        {
+            "code": "920801",
+            "name": "Kaimana"
+        },
+        {
+            "code": "920802",
+            "name": "Buruway"
+        },
+        {
+            "code": "920803",
+            "name": "Teluk Arguni Atas"
+        },
+        {
+            "code": "920804",
+            "name": "Teluk Etna"
+        },
+        {
+            "code": "920805",
+            "name": "Kambrau"
+        },
+        {
+            "code": "920806",
+            "name": "Teluk Arguni Bawah"
+        },
+        {
+            "code": "920807",
+            "name": "Yamor"
+        }
+    ],
+    "9211": [
+        {
+            "code": "921101",
+            "name": "Ransiki"
+        },
+        {
+            "code": "921102",
+            "name": "Oransbari"
+        },
+        {
+            "code": "921103",
+            "name": "Neney"
+        },
+        {
+            "code": "921104",
+            "name": "Dataran Isim"
+        },
+        {
+            "code": "921105",
+            "name": "Momi Waren"
+        },
+        {
+            "code": "921106",
+            "name": "Tahota"
+        }
+    ],
+    "9212": [
+        {
+            "code": "921201",
+            "name": "Anggi"
+        },
+        {
+            "code": "921202",
+            "name": "Anggi Gida"
+        },
+        {
+            "code": "921203",
+            "name": "Membey"
+        },
+        {
+            "code": "921204",
+            "name": "Sururey"
+        },
+        {
+            "code": "921205",
+            "name": "Didohu"
+        },
+        {
+            "code": "921206",
+            "name": "Taige"
+        },
+        {
+            "code": "921207",
+            "name": "Catubouw"
+        },
+        {
+            "code": "921208",
+            "name": "Testega"
+        },
+        {
+            "code": "921209",
+            "name": "Minyambaouw"
+        },
+        {
+            "code": "921210",
+            "name": "Hingk"
+        }
+    ]
+}

@@ -46,3 +46,11 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# SATUSEHAT local backend secrets & Firebase Admin keys
+satusehat-backend/.env
+satusehat-backend/.env.local
+satusehat-backend/.env.*.local
+satusehat-backend/serviceAccountKey.json
+**/*firebase-adminsdk*.json
+

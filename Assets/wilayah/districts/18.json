@@ -1,0 +1,948 @@
+{
+    "1801": [
+        {
+            "code": "180104",
+            "name": "Natar"
+        },
+        {
+            "code": "180105",
+            "name": "Tanjung Bintang"
+        },
+        {
+            "code": "180106",
+            "name": "Kalianda"
+        },
+        {
+            "code": "180107",
+            "name": "Sidomulyo"
+        },
+        {
+            "code": "180108",
+            "name": "Katibung"
+        },
+        {
+            "code": "180109",
+            "name": "Penengahan"
+        },
+        {
+            "code": "180110",
+            "name": "Palas"
+        },
+        {
+            "code": "180113",
+            "name": "Jati Agung"
+        },
+        {
+            "code": "180114",
+            "name": "Ketapang"
+        },
+        {
+            "code": "180115",
+            "name": "Sragi"
+        },
+        {
+            "code": "180116",
+            "name": "Raja Basa"
+        },
+        {
+            "code": "180117",
+            "name": "Candipuro"
+        },
+        {
+            "code": "180118",
+            "name": "Merbau Mataram"
+        },
+        {
+            "code": "180121",
+            "name": "Bakauheni"
+        },
+        {
+            "code": "180122",
+            "name": "Tanjung Sari"
+        },
+        {
+            "code": "180123",
+            "name": "Way Sulan"
+        },
+        {
+            "code": "180124",
+            "name": "Way Panji"
+        }
+    ],
+    "1802": [
+        {
+            "code": "180201",
+            "name": "Kalirejo"
+        },
+        {
+            "code": "180202",
+            "name": "Bangun Rejo"
+        },
+        {
+            "code": "180203",
+            "name": "Padang Ratu"
+        },
+        {
+            "code": "180204",
+            "name": "Gunung Sugih"
+        },
+        {
+            "code": "180205",
+            "name": "Trimurjo"
+        },
+        {
+            "code": "180206",
+            "name": "Punggur"
+        },
+        {
+            "code": "180207",
+            "name": "Terbanggi Besar"
+        },
+        {
+            "code": "180208",
+            "name": "Seputih Raman"
+        },
+        {
+            "code": "180209",
+            "name": "Rumbia"
+        },
+        {
+            "code": "180210",
+            "name": "Seputih Banyak"
+        },
+        {
+            "code": "180211",
+            "name": "Seputih Mataram"
+        },
+        {
+            "code": "180212",
+            "name": "Seputih Surabaya"
+        },
+        {
+            "code": "180213",
+            "name": "Terusan Nunyai"
+        },
+        {
+            "code": "180214",
+            "name": "Bumi Ratu Nuban"
+        },
+        {
+            "code": "180215",
+            "name": "Bekri"
+        },
+        {
+            "code": "180216",
+            "name": "Seputih Agung"
+        },
+        {
+            "code": "180217",
+            "name": "Way Pengubuan"
+        },
+        {
+            "code": "180218",
+            "name": "Bandar Mataram"
+        },
+        {
+            "code": "180219",
+            "name": "Pubian"
+        },
+        {
+            "code": "180220",
+            "name": "Selagai Lingga"
+        },
+        {
+            "code": "180221",
+            "name": "Anak Tuha"
+        },
+        {
+            "code": "180222",
+            "name": "Sendang Agung"
+        },
+        {
+            "code": "180223",
+            "name": "Kota Gajah"
+        },
+        {
+            "code": "180224",
+            "name": "Bumi Nabung"
+        },
+        {
+            "code": "180225",
+            "name": "Way Seputih"
+        },
+        {
+            "code": "180226",
+            "name": "Bandar Surabaya"
+        },
+        {
+            "code": "180227",
+            "name": "Anak Ratu Aji"
+        },
+        {
+            "code": "180228",
+            "name": "Putra Rumbia"
+        }
+    ],
+    "1803": [
+        {
+            "code": "180301",
+            "name": "Bukit Kemuning"
+        },
+        {
+            "code": "180302",
+            "name": "Kotabumi"
+        },
+        {
+            "code": "180303",
+            "name": "Sungkai Selatan"
+        },
+        {
+            "code": "180304",
+            "name": "Tanjung Raja"
+        },
+        {
+            "code": "180305",
+            "name": "Abung Timur"
+        },
+        {
+            "code": "180306",
+            "name": "Abung Barat"
+        },
+        {
+            "code": "180307",
+            "name": "Abung Selatan"
+        },
+        {
+            "code": "180308",
+            "name": "Sungkai Utara"
+        },
+        {
+            "code": "180309",
+            "name": "Kotabumi Utara"
+        },
+        {
+            "code": "180310",
+            "name": "Kotabumi Selatan"
+        },
+        {
+            "code": "180311",
+            "name": "Abung Tengah"
+        },
+        {
+            "code": "180312",
+            "name": "Abung Tinggi"
+        },
+        {
+            "code": "180313",
+            "name": "Abung Semuli"
+        },
+        {
+            "code": "180314",
+            "name": "Abung Surakarta"
+        },
+        {
+            "code": "180315",
+            "name": "Muara Sungkai"
+        },
+        {
+            "code": "180316",
+            "name": "Bunga Mayang"
+        },
+        {
+            "code": "180317",
+            "name": "Hulu Sungkai"
+        },
+        {
+            "code": "180318",
+            "name": "Sungkai Tengah"
+        },
+        {
+            "code": "180319",
+            "name": "Abung Pekurun"
+        },
+        {
+            "code": "180320",
+            "name": "Sungkai Jaya"
+        },
+        {
+            "code": "180321",
+            "name": "Sungkai Barat"
+        },
+        {
+            "code": "180322",
+            "name": "Abung Kunang"
+        },
+        {
+            "code": "180323",
+            "name": "Blambangan Pagar"
+        }
+    ],
+    "1804": [
+        {
+            "code": "180404",
+            "name": "Balik Bukit"
+        },
+        {
+            "code": "180405",
+            "name": "Sumber Jaya"
+        },
+        {
+            "code": "180406",
+            "name": "Belalau"
+        },
+        {
+            "code": "180407",
+            "name": "Way Tenong"
+        },
+        {
+            "code": "180408",
+            "name": "Sekincau"
+        },
+        {
+            "code": "180409",
+            "name": "Suoh"
+        },
+        {
+            "code": "180410",
+            "name": "Batu Brak"
+        },
+        {
+            "code": "180411",
+            "name": "Sukau"
+        },
+        {
+            "code": "180415",
+            "name": "Gedung Surian"
+        },
+        {
+            "code": "180418",
+            "name": "Kebun Tebu"
+        },
+        {
+            "code": "180419",
+            "name": "Air Hitam"
+        },
+        {
+            "code": "180420",
+            "name": "Pagar Dewa"
+        },
+        {
+            "code": "180421",
+            "name": "Batu Ketulis"
+        },
+        {
+            "code": "180422",
+            "name": "Lumbok Seminung"
+        },
+        {
+            "code": "180423",
+            "name": "Bandar Negeri Suoh"
+        }
+    ],
+    "1805": [
+        {
+            "code": "180502",
+            "name": "Menggala"
+        },
+        {
+            "code": "180506",
+            "name": "Gedung Aji"
+        },
+        {
+            "code": "180508",
+            "name": "Banjar Agung"
+        },
+        {
+            "code": "180511",
+            "name": "Gedung Meneng"
+        },
+        {
+            "code": "180512",
+            "name": "Rawa Jitu Selatan"
+        },
+        {
+            "code": "180513",
+            "name": "Penawar Tama"
+        },
+        {
+            "code": "180518",
+            "name": "Rawa Jitu Timur"
+        },
+        {
+            "code": "180520",
+            "name": "Banjar Margo"
+        },
+        {
+            "code": "180522",
+            "name": "Rawa Pitu"
+        },
+        {
+            "code": "180523",
+            "name": "Penawar Aji"
+        },
+        {
+            "code": "180525",
+            "name": "Dente Teladas"
+        },
+        {
+            "code": "180526",
+            "name": "Meraksa Aji"
+        },
+        {
+            "code": "180527",
+            "name": "Gedung Aji Baru"
+        },
+        {
+            "code": "180529",
+            "name": "Banjar Baru"
+        },
+        {
+            "code": "180530",
+            "name": "Menggala Timur"
+        }
+    ],
+    "1806": [
+        {
+            "code": "180601",
+            "name": "Kota Agung"
+        },
+        {
+            "code": "180602",
+            "name": "Talang Padang"
+        },
+        {
+            "code": "180603",
+            "name": "Wonosobo"
+        },
+        {
+            "code": "180604",
+            "name": "Pulau Panggung"
+        },
+        {
+            "code": "180609",
+            "name": "Cukuh Balak"
+        },
+        {
+            "code": "180611",
+            "name": "Pugung"
+        },
+        {
+            "code": "180612",
+            "name": "Semaka"
+        },
+        {
+            "code": "180613",
+            "name": "Sumberejo"
+        },
+        {
+            "code": "180615",
+            "name": "Ulu Belu"
+        },
+        {
+            "code": "180616",
+            "name": "Pematang Sawa"
+        },
+        {
+            "code": "180617",
+            "name": "Kelumbayan"
+        },
+        {
+            "code": "180618",
+            "name": "Kota Agung Barat"
+        },
+        {
+            "code": "180619",
+            "name": "Kota Agung Timur"
+        },
+        {
+            "code": "180620",
+            "name": "Gisting"
+        },
+        {
+            "code": "180621",
+            "name": "Gunung Alip"
+        },
+        {
+            "code": "180624",
+            "name": "Limau"
+        },
+        {
+            "code": "180625",
+            "name": "Bandar Negeri Semuong"
+        },
+        {
+            "code": "180626",
+            "name": "Air Naningan"
+        },
+        {
+            "code": "180627",
+            "name": "Bulok"
+        },
+        {
+            "code": "180628",
+            "name": "Kelumbayan Barat"
+        }
+    ],
+    "1807": [
+        {
+            "code": "180701",
+            "name": "Sukadana"
+        },
+        {
+            "code": "180702",
+            "name": "Labuhan Maringgai"
+        },
+        {
+            "code": "180703",
+            "name": "Jabung"
+        },
+        {
+            "code": "180704",
+            "name": "Pekalongan"
+        },
+        {
+            "code": "180705",
+            "name": "Sekampung"
+        },
+        {
+            "code": "180706",
+            "name": "Batanghari"
+        },
+        {
+            "code": "180707",
+            "name": "Way Jepara"
+        },
+        {
+            "code": "180708",
+            "name": "Purbolinggo"
+        },
+        {
+            "code": "180709",
+            "name": "Raman Utara"
+        },
+        {
+            "code": "180710",
+            "name": "Metro Kibang"
+        },
+        {
+            "code": "180711",
+            "name": "Marga Tiga"
+        },
+        {
+            "code": "180712",
+            "name": "Sekampung Udik"
+        },
+        {
+            "code": "180713",
+            "name": "Batanghari Nuban"
+        },
+        {
+            "code": "180714",
+            "name": "Bumi Agung"
+        },
+        {
+            "code": "180715",
+            "name": "Bandar Sribhawono"
+        },
+        {
+            "code": "180716",
+            "name": "Mataram Baru"
+        },
+        {
+            "code": "180717",
+            "name": "Melinting"
+        },
+        {
+            "code": "180718",
+            "name": "Gunung Pelindung"
+        },
+        {
+            "code": "180719",
+            "name": "Pasir Sakti"
+        },
+        {
+            "code": "180720",
+            "name": "Waway Karya"
+        },
+        {
+            "code": "180721",
+            "name": "Labuhan Ratu"
+        },
+        {
+            "code": "180722",
+            "name": "Braja Selebah"
+        },
+        {
+            "code": "180723",
+            "name": "Way Bungur"
+        },
+        {
+            "code": "180724",
+            "name": "Marga Sekampung"
+        }
+    ],
+    "1808": [
+        {
+            "code": "180801",
+            "name": "Blambangan Umpu"
+        },
+        {
+            "code": "180802",
+            "name": "Kasui"
+        },
+        {
+            "code": "180803",
+            "name": "Banjit"
+        },
+        {
+            "code": "180804",
+            "name": "Baradatu"
+        },
+        {
+            "code": "180805",
+            "name": "Bahuga"
+        },
+        {
+            "code": "180806",
+            "name": "Pakuan Ratu"
+        },
+        {
+            "code": "180807",
+            "name": "Negeri Agung"
+        },
+        {
+            "code": "180808",
+            "name": "Way Tuba"
+        },
+        {
+            "code": "180809",
+            "name": "Rebang Tangkas"
+        },
+        {
+            "code": "180810",
+            "name": "Gunung Labuhan"
+        },
+        {
+            "code": "180811",
+            "name": "Negara Batin"
+        },
+        {
+            "code": "180812",
+            "name": "Negeri Besar"
+        },
+        {
+            "code": "180813",
+            "name": "Buay Bahuga"
+        },
+        {
+            "code": "180814",
+            "name": "Bumi Agung"
+        },
+        {
+            "code": "180815",
+            "name": "Umpu Semenguk"
+        }
+    ],
+    "1809": [
+        {
+            "code": "180901",
+            "name": "Gedong Tataan"
+        },
+        {
+            "code": "180902",
+            "name": "Negeri Katon"
+        },
+        {
+            "code": "180903",
+            "name": "Tegineneng"
+        },
+        {
+            "code": "180904",
+            "name": "Way Lima"
+        },
+        {
+            "code": "180905",
+            "name": "Padang Cermin"
+        },
+        {
+            "code": "180906",
+            "name": "Punduh Pidada"
+        },
+        {
+            "code": "180907",
+            "name": "Kedondong"
+        },
+        {
+            "code": "180908",
+            "name": "Marga Punduh"
+        },
+        {
+            "code": "180909",
+            "name": "Way Khilau"
+        },
+        {
+            "code": "180910",
+            "name": "Teluk Pandan"
+        },
+        {
+            "code": "180911",
+            "name": "Way Ratai"
+        }
+    ],
+    "1810": [
+        {
+            "code": "181001",
+            "name": "Pringsewu"
+        },
+        {
+            "code": "181002",
+            "name": "Gading Rejo"
+        },
+        {
+            "code": "181003",
+            "name": "Ambarawa"
+        },
+        {
+            "code": "181004",
+            "name": "Pardasuka"
+        },
+        {
+            "code": "181005",
+            "name": "Pagelaran"
+        },
+        {
+            "code": "181006",
+            "name": "Banyumas"
+        },
+        {
+            "code": "181007",
+            "name": "Adiluwih"
+        },
+        {
+            "code": "181008",
+            "name": "Sukoharjo"
+        },
+        {
+            "code": "181009",
+            "name": "Pagelaran Utara"
+        }
+    ],
+    "1811": [
+        {
+            "code": "181101",
+            "name": "Mesuji"
+        },
+        {
+            "code": "181102",
+            "name": "Mesuji Timur"
+        },
+        {
+            "code": "181103",
+            "name": "Rawa Jitu Utara"
+        },
+        {
+            "code": "181104",
+            "name": "Way Serdang"
+        },
+        {
+            "code": "181105",
+            "name": "Simpang Pematang"
+        },
+        {
+            "code": "181106",
+            "name": "Panca Jaya"
+        },
+        {
+            "code": "181107",
+            "name": "Tanjung Raya"
+        }
+    ],
+    "1812": [
+        {
+            "code": "181201",
+            "name": "Tulang Bawang Tengah"
+        },
+        {
+            "code": "181202",
+            "name": "Tumijajar"
+        },
+        {
+            "code": "181203",
+            "name": "Tulang Bawang Udik"
+        },
+        {
+            "code": "181204",
+            "name": "Gunung Terang"
+        },
+        {
+            "code": "181205",
+            "name": "Gunung Agung"
+        },
+        {
+            "code": "181206",
+            "name": "Way Kenanga"
+        },
+        {
+            "code": "181207",
+            "name": "Lambu Kibang"
+        },
+        {
+            "code": "181208",
+            "name": "Pagar Dewa"
+        },
+        {
+            "code": "181209",
+            "name": "Batu Putih"
+        }
+    ],
+    "1813": [
+        {
+            "code": "181301",
+            "name": "Pesisir Tengah"
+        },
+        {
+            "code": "181302",
+            "name": "Pesisir Selatan"
+        },
+        {
+            "code": "181303",
+            "name": "Lemong"
+        },
+        {
+            "code": "181304",
+            "name": "Pesisir Utara"
+        },
+        {
+            "code": "181305",
+            "name": "Karya Penggawa"
+        },
+        {
+            "code": "181306",
+            "name": "Pulau Pisang"
+        },
+        {
+            "code": "181307",
+            "name": "Way Krui"
+        },
+        {
+            "code": "181308",
+            "name": "Krui Selatan"
+        },
+        {
+            "code": "181309",
+            "name": "Ngambur"
+        },
+        {
+            "code": "181310",
+            "name": "Ngaras"
+        },
+        {
+            "code": "181311",
+            "name": "Bangkunat"
+        }
+    ],
+    "1871": [
+        {
+            "code": "187101",
+            "name": "Kedaton"
+        },
+        {
+            "code": "187102",
+            "name": "Sukarame"
+        },
+        {
+            "code": "187103",
+            "name": "Tanjungkarang Barat"
+        },
+        {
+            "code": "187104",
+            "name": "Panjang"
+        },
+        {
+            "code": "187105",
+            "name": "Tanjungkarang Timur"
+        },
+        {
+            "code": "187106",
+            "name": "Tanjungkarang Pusat"
+        },
+        {
+            "code": "187107",
+            "name": "Telukbetung Selatan"
+        },
+        {
+            "code": "187108",
+            "name": "Telukbetung Barat"
+        },
+        {
+            "code": "187109",
+            "name": "Telukbetung Utara"
+        },
+        {
+            "code": "187110",
+            "name": "Rajabasa"
+        },
+        {
+            "code": "187111",
+            "name": "Tanjung Senang"
+        },
+        {
+            "code": "187112",
+            "name": "Sukabumi"
+        },
+        {
+            "code": "187113",
+            "name": "Kemiling"
+        },
+        {
+            "code": "187114",
+            "name": "Labuhan Ratu"
+        },
+        {
+            "code": "187115",
+            "name": "Way Halim"
+        },
+        {
+            "code": "187116",
+            "name": "Langkapura"
+        },
+        {
+            "code": "187117",
+            "name": "Enggal"
+        },
+        {
+            "code": "187118",
+            "name": "Kedamaian"
+        },
+        {
+            "code": "187119",
+            "name": "Telukbetung Timur"
+        },
+        {
+            "code": "187120",
+            "name": "Bumi Waras"
+        }
+    ],
+    "1872": [
+        {
+            "code": "187201",
+            "name": "Metro Pusat"
+        },
+        {
+            "code": "187202",
+            "name": "Metro Utara"
+        },
+        {
+            "code": "187203",
+            "name": "Metro Barat"
+        },
+        {
+            "code": "187204",
+            "name": "Metro Timur"
+        },
+        {
+            "code": "187205",
+            "name": "Metro Selatan"
+        }
+    ]
+}

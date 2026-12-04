@@ -1,0 +1,1208 @@
+{
+    "1101": [
+        {
+            "code": "110101",
+            "name": "Bakongan"
+        },
+        {
+            "code": "110102",
+            "name": "Kluet Utara"
+        },
+        {
+            "code": "110103",
+            "name": "Kluet Selatan"
+        },
+        {
+            "code": "110104",
+            "name": "Labuhanhaji"
+        },
+        {
+            "code": "110105",
+            "name": "Meukek"
+        },
+        {
+            "code": "110106",
+            "name": "Samadua"
+        },
+        {
+            "code": "110107",
+            "name": "Sawang"
+        },
+        {
+            "code": "110108",
+            "name": "Tapaktuan"
+        },
+        {
+            "code": "110109",
+            "name": "Trumon"
+        },
+        {
+            "code": "110110",
+            "name": "Pasie Raja"
+        },
+        {
+            "code": "110111",
+            "name": "Labuhanhaji Timur"
+        },
+        {
+            "code": "110112",
+            "name": "Labuhanhaji Barat"
+        },
+        {
+            "code": "110113",
+            "name": "Kluet Tengah"
+        },
+        {
+            "code": "110114",
+            "name": "Kluet Timur"
+        },
+        {
+            "code": "110115",
+            "name": "Bakongan Timur"
+        },
+        {
+            "code": "110116",
+            "name": "Trumon Timur"
+        },
+        {
+            "code": "110117",
+            "name": "Kota Bahagia"
+        },
+        {
+            "code": "110118",
+            "name": "Trumon Tengah"
+        }
+    ],
+    "1102": [
+        {
+            "code": "110201",
+            "name": "Lawe Alas"
+        },
+        {
+            "code": "110202",
+            "name": "Lawe Sigala-Gala"
+        },
+        {
+            "code": "110203",
+            "name": "Bambel"
+        },
+        {
+            "code": "110204",
+            "name": "Babussalam"
+        },
+        {
+            "code": "110205",
+            "name": "Badar"
+        },
+        {
+            "code": "110206",
+            "name": "Babul Makmur"
+        },
+        {
+            "code": "110207",
+            "name": "Darul Hasanah"
+        },
+        {
+            "code": "110208",
+            "name": "Lawe Bulan"
+        },
+        {
+            "code": "110209",
+            "name": "Bukit Tusam"
+        },
+        {
+            "code": "110210",
+            "name": "Semadam"
+        },
+        {
+            "code": "110211",
+            "name": "Babul Rahmah"
+        },
+        {
+            "code": "110212",
+            "name": "Ketambe"
+        },
+        {
+            "code": "110213",
+            "name": "Deleng Pokhkisen"
+        },
+        {
+            "code": "110214",
+            "name": "Lawe Sumur"
+        },
+        {
+            "code": "110215",
+            "name": "Tanoh Alas"
+        },
+        {
+            "code": "110216",
+            "name": "Leuser"
+        }
+    ],
+    "1103": [
+        {
+            "code": "110301",
+            "name": "Darul Aman"
+        },
+        {
+            "code": "110302",
+            "name": "Julok"
+        },
+        {
+            "code": "110303",
+            "name": "Idi Rayeuk"
+        },
+        {
+            "code": "110304",
+            "name": "Birem Bayeun"
+        },
+        {
+            "code": "110305",
+            "name": "Serbajadi"
+        },
+        {
+            "code": "110306",
+            "name": "Nurussalam"
+        },
+        {
+            "code": "110307",
+            "name": "Peureulak"
+        },
+        {
+            "code": "110308",
+            "name": "Rantau Selamat"
+        },
+        {
+            "code": "110309",
+            "name": "Simpang Ulim"
+        },
+        {
+            "code": "110310",
+            "name": "Ranto Peureulak"
+        },
+        {
+            "code": "110311",
+            "name": "Pante Bidari"
+        },
+        {
+            "code": "110312",
+            "name": "Madat"
+        },
+        {
+            "code": "110313",
+            "name": "Indra Makmu"
+        },
+        {
+            "code": "110314",
+            "name": "Idi Tunong"
+        },
+        {
+            "code": "110315",
+            "name": "Banda Alam"
+        },
+        {
+            "code": "110316",
+            "name": "Peudawa"
+        },
+        {
+            "code": "110317",
+            "name": "Peureulak Timur"
+        },
+        {
+            "code": "110318",
+            "name": "Peureulak Barat"
+        },
+        {
+            "code": "110319",
+            "name": "Sungai Raya"
+        },
+        {
+            "code": "110320",
+            "name": "Simpang Jernih"
+        },
+        {
+            "code": "110321",
+            "name": "Darul Ihsan"
+        },
+        {
+            "code": "110322",
+            "name": "Darul Falah"
+        },
+        {
+            "code": "110323",
+            "name": "Idi Timur"
+        },
+        {
+            "code": "110324",
+            "name": "Peunaron"
+        }
+    ],
+    "1104": [
+        {
+            "code": "110401",
+            "name": "Linge"
+        },
+        {
+            "code": "110402",
+            "name": "Silih Nara"
+        },
+        {
+            "code": "110403",
+            "name": "Bebesen"
+        },
+        {
+            "code": "110407",
+            "name": "Pegasing"
+        },
+        {
+            "code": "110408",
+            "name": "Bintang"
+        },
+        {
+            "code": "110410",
+            "name": "Ketol"
+        },
+        {
+            "code": "110411",
+            "name": "Kebayakan"
+        },
+        {
+            "code": "110412",
+            "name": "Kute Panang"
+        },
+        {
+            "code": "110413",
+            "name": "Celala"
+        },
+        {
+            "code": "110417",
+            "name": "Laut Tawar"
+        },
+        {
+            "code": "110418",
+            "name": "Atu Lintang"
+        },
+        {
+            "code": "110419",
+            "name": "Jagong Jeget"
+        },
+        {
+            "code": "110420",
+            "name": "Bies"
+        },
+        {
+            "code": "110421",
+            "name": "Rusip Antara"
+        }
+    ],
+    "1105": [
+        {
+            "code": "110501",
+            "name": "Johan Pahlawan"
+        },
+        {
+            "code": "110502",
+            "name": "Kaway XVI"
+        },
+        {
+            "code": "110503",
+            "name": "Sungai Mas"
+        },
+        {
+            "code": "110504",
+            "name": "Woyla"
+        },
+        {
+            "code": "110505",
+            "name": "Samatiga"
+        },
+        {
+            "code": "110506",
+            "name": "Bubon"
+        },
+        {
+            "code": "110507",
+            "name": "Arongan Lambalek"
+        },
+        {
+            "code": "110508",
+            "name": "Pante Ceureumen"
+        },
+        {
+            "code": "110509",
+            "name": "Meureubo"
+        },
+        {
+            "code": "110510",
+            "name": "Woyla Barat"
+        },
+        {
+            "code": "110511",
+            "name": "Woyla Timur"
+        },
+        {
+            "code": "110512",
+            "name": "Panton Reu"
+        }
+    ],
+    "1106": [
+        {
+            "code": "110601",
+            "name": "Lhoong"
+        },
+        {
+            "code": "110602",
+            "name": "Lhoknga"
+        },
+        {
+            "code": "110603",
+            "name": "Indrapuri"
+        },
+        {
+            "code": "110604",
+            "name": "Seulimeum"
+        },
+        {
+            "code": "110605",
+            "name": "Montasik"
+        },
+        {
+            "code": "110606",
+            "name": "Sukamakmur"
+        },
+        {
+            "code": "110607",
+            "name": "Darul Imarah"
+        },
+        {
+            "code": "110608",
+            "name": "Peukan Bada"
+        },
+        {
+            "code": "110609",
+            "name": "Mesjid Raya"
+        },
+        {
+            "code": "110610",
+            "name": "Ingin Jaya"
+        },
+        {
+            "code": "110611",
+            "name": "Kuta Baro"
+        },
+        {
+            "code": "110612",
+            "name": "Darussalam"
+        },
+        {
+            "code": "110613",
+            "name": "Pulo Aceh"
+        },
+        {
+            "code": "110614",
+            "name": "Lembah Seulawah"
+        },
+        {
+            "code": "110615",
+            "name": "Kota Jantho"
+        },
+        {
+            "code": "110616",
+            "name": "Kuta Cot Glie"
+        },
+        {
+            "code": "110617",
+            "name": "Kuta Malaka"
+        },
+        {
+            "code": "110618",
+            "name": "Simpang Tiga"
+        },
+        {
+            "code": "110619",
+            "name": "Darul Kamal"
+        },
+        {
+            "code": "110620",
+            "name": "Baitussalam"
+        },
+        {
+            "code": "110621",
+            "name": "Krueng Barona Jaya"
+        },
+        {
+            "code": "110622",
+            "name": "Leupung"
+        },
+        {
+            "code": "110623",
+            "name": "Blang Bintang"
+        }
+    ],
+    "1107": [
+        {
+            "code": "110703",
+            "name": "Batee"
+        },
+        {
+            "code": "110704",
+            "name": "Delima"
+        },
+        {
+            "code": "110705",
+            "name": "Geumpang"
+        },
+        {
+            "code": "110706",
+            "name": "Glumpang Tiga"
+        },
+        {
+            "code": "110707",
+            "name": "Indrajaya"
+        },
+        {
+            "code": "110708",
+            "name": "Kembang Tanjong"
+        },
+        {
+            "code": "110709",
+            "name": "Kota Sigli"
+        },
+        {
+            "code": "110711",
+            "name": "Mila"
+        },
+        {
+            "code": "110712",
+            "name": "Muara Tiga"
+        },
+        {
+            "code": "110713",
+            "name": "Mutiara"
+        },
+        {
+            "code": "110714",
+            "name": "Padang Tiji"
+        },
+        {
+            "code": "110715",
+            "name": "Peukan Baro"
+        },
+        {
+            "code": "110716",
+            "name": "Pidie"
+        },
+        {
+            "code": "110717",
+            "name": "Sakti"
+        },
+        {
+            "code": "110718",
+            "name": "Simpang Tiga"
+        },
+        {
+            "code": "110719",
+            "name": "Tangse"
+        },
+        {
+            "code": "110721",
+            "name": "Tiro/Truseb"
+        },
+        {
+            "code": "110722",
+            "name": "Keumala"
+        },
+        {
+            "code": "110724",
+            "name": "Mutiara Timur"
+        },
+        {
+            "code": "110725",
+            "name": "Grong-grong"
+        },
+        {
+            "code": "110727",
+            "name": "Mane"
+        },
+        {
+            "code": "110729",
+            "name": "Glumpang Baro"
+        },
+        {
+            "code": "110731",
+            "name": "Titeue"
+        }
+    ],
+    "1108": [
+        {
+            "code": "110801",
+            "name": "Baktiya"
+        },
+        {
+            "code": "110802",
+            "name": "Dewantara"
+        },
+        {
+            "code": "110803",
+            "name": "Kuta Makmur"
+        },
+        {
+            "code": "110804",
+            "name": "Lhoksukon"
+        },
+        {
+            "code": "110805",
+            "name": "Matangkuli"
+        },
+        {
+            "code": "110806",
+            "name": "Muara Batu"
+        },
+        {
+            "code": "110807",
+            "name": "Meurah Mulia"
+        },
+        {
+            "code": "110808",
+            "name": "Samudera"
+        },
+        {
+            "code": "110809",
+            "name": "Seunuddon"
+        },
+        {
+            "code": "110810",
+            "name": "Syamtalira Aron"
+        },
+        {
+            "code": "110811",
+            "name": "Syamtalira Bayu"
+        },
+        {
+            "code": "110812",
+            "name": "Tanah Luas"
+        },
+        {
+            "code": "110813",
+            "name": "Tanah Pasir"
+        },
+        {
+            "code": "110814",
+            "name": "Tanah Jambo Aye"
+        },
+        {
+            "code": "110815",
+            "name": "Sawang"
+        },
+        {
+            "code": "110816",
+            "name": "Nisam"
+        },
+        {
+            "code": "110817",
+            "name": "Cot Girek"
+        },
+        {
+            "code": "110818",
+            "name": "Langkahan"
+        },
+        {
+            "code": "110819",
+            "name": "Baktiya Barat"
+        },
+        {
+            "code": "110820",
+            "name": "Paya Bakong"
+        },
+        {
+            "code": "110821",
+            "name": "Nibong"
+        },
+        {
+            "code": "110822",
+            "name": "Simpang Keuramat"
+        },
+        {
+            "code": "110823",
+            "name": "Lapang"
+        },
+        {
+            "code": "110824",
+            "name": "Pirak Timu"
+        },
+        {
+            "code": "110825",
+            "name": "Geureudong Pase"
+        },
+        {
+            "code": "110826",
+            "name": "Banda Baro"
+        },
+        {
+            "code": "110827",
+            "name": "Nisam Antara"
+        }
+    ],
+    "1109": [
+        {
+            "code": "110901",
+            "name": "Simeulue Tengah"
+        },
+        {
+            "code": "110902",
+            "name": "Salang"
+        },
+        {
+            "code": "110903",
+            "name": "Teupah Barat"
+        },
+        {
+            "code": "110904",
+            "name": "Simeulue Timur"
+        },
+        {
+            "code": "110905",
+            "name": "Teluk Dalam"
+        },
+        {
+            "code": "110906",
+            "name": "Simeulue Barat"
+        },
+        {
+            "code": "110907",
+            "name": "Teupah Selatan"
+        },
+        {
+            "code": "110908",
+            "name": "Alafan"
+        },
+        {
+            "code": "110909",
+            "name": "Teupah Tengah"
+        },
+        {
+            "code": "110910",
+            "name": "Simeulue Cut"
+        }
+    ],
+    "1110": [
+        {
+            "code": "111001",
+            "name": "Pulau Banyak"
+        },
+        {
+            "code": "111002",
+            "name": "Simpang Kanan"
+        },
+        {
+            "code": "111004",
+            "name": "Singkil"
+        },
+        {
+            "code": "111006",
+            "name": "Gunung Meriah"
+        },
+        {
+            "code": "111009",
+            "name": "Kota Baharu"
+        },
+        {
+            "code": "111010",
+            "name": "Singkil Utara"
+        },
+        {
+            "code": "111011",
+            "name": "Danau Paris"
+        },
+        {
+            "code": "111012",
+            "name": "Suro Makmur"
+        },
+        {
+            "code": "111013",
+            "name": "Singkohor"
+        },
+        {
+            "code": "111014",
+            "name": "Kuala Baru"
+        },
+        {
+            "code": "111016",
+            "name": "Pulau Banyak Barat"
+        }
+    ],
+    "1111": [
+        {
+            "code": "111101",
+            "name": "Samalanga"
+        },
+        {
+            "code": "111102",
+            "name": "Jeunieb"
+        },
+        {
+            "code": "111103",
+            "name": "Peudada"
+        },
+        {
+            "code": "111104",
+            "name": "Jeumpa"
+        },
+        {
+            "code": "111105",
+            "name": "Peusangan"
+        },
+        {
+            "code": "111106",
+            "name": "Makmur"
+        },
+        {
+            "code": "111107",
+            "name": "Gandapura"
+        },
+        {
+            "code": "111108",
+            "name": "Pandrah"
+        },
+        {
+            "code": "111109",
+            "name": "Juli"
+        },
+        {
+            "code": "111110",
+            "name": "Jangka"
+        },
+        {
+            "code": "111111",
+            "name": "Simpang Mamplam"
+        },
+        {
+            "code": "111112",
+            "name": "Peulimbang"
+        },
+        {
+            "code": "111113",
+            "name": "Kota Juang"
+        },
+        {
+            "code": "111114",
+            "name": "Kuala"
+        },
+        {
+            "code": "111115",
+            "name": "Peusangan Siblah Krueng"
+        },
+        {
+            "code": "111116",
+            "name": "Peusangan Selatan"
+        },
+        {
+            "code": "111117",
+            "name": "Kuta Blang"
+        }
+    ],
+    "1112": [
+        {
+            "code": "111201",
+            "name": "Blangpidie"
+        },
+        {
+            "code": "111202",
+            "name": "Tangan-Tangan"
+        },
+        {
+            "code": "111203",
+            "name": "Manggeng"
+        },
+        {
+            "code": "111204",
+            "name": "Susoh"
+        },
+        {
+            "code": "111205",
+            "name": "Kuala Batee"
+        },
+        {
+            "code": "111206",
+            "name": "Babah Rot"
+        },
+        {
+            "code": "111207",
+            "name": "Setia"
+        },
+        {
+            "code": "111208",
+            "name": "Jeumpa"
+        },
+        {
+            "code": "111209",
+            "name": "Lembah Sabil"
+        }
+    ],
+    "1113": [
+        {
+            "code": "111301",
+            "name": "Blangkejeren"
+        },
+        {
+            "code": "111302",
+            "name": "Kutapanjang"
+        },
+        {
+            "code": "111303",
+            "name": "Rikit Gaib"
+        },
+        {
+            "code": "111304",
+            "name": "Terangun"
+        },
+        {
+            "code": "111305",
+            "name": "Pining"
+        },
+        {
+            "code": "111306",
+            "name": "Blangpegayon"
+        },
+        {
+            "code": "111307",
+            "name": "Puteri Betung"
+        },
+        {
+            "code": "111308",
+            "name": "Dabun Gelang"
+        },
+        {
+            "code": "111309",
+            "name": "Blangjerango"
+        },
+        {
+            "code": "111310",
+            "name": "Teripe Jaya"
+        },
+        {
+            "code": "111311",
+            "name": "Pantan Cuaca"
+        }
+    ],
+    "1114": [
+        {
+            "code": "111401",
+            "name": "Teunom"
+        },
+        {
+            "code": "111402",
+            "name": "Krueng Sabee"
+        },
+        {
+            "code": "111403",
+            "name": "Setia Bakti"
+        },
+        {
+            "code": "111404",
+            "name": "Sampoi Niet"
+        },
+        {
+            "code": "111405",
+            "name": "Jaya"
+        },
+        {
+            "code": "111406",
+            "name": "Panga"
+        },
+        {
+            "code": "111407",
+            "name": "Indra Jaya"
+        },
+        {
+            "code": "111408",
+            "name": "Darul Hikmah"
+        },
+        {
+            "code": "111409",
+            "name": "Pasie Raya"
+        }
+    ],
+    "1115": [
+        {
+            "code": "111501",
+            "name": "Kuala"
+        },
+        {
+            "code": "111502",
+            "name": "Seunagan"
+        },
+        {
+            "code": "111503",
+            "name": "Seunagan Timur"
+        },
+        {
+            "code": "111504",
+            "name": "Beutong"
+        },
+        {
+            "code": "111505",
+            "name": "Darul Makmur"
+        },
+        {
+            "code": "111506",
+            "name": "Suka Makmue"
+        },
+        {
+            "code": "111507",
+            "name": "Kuala Pesisir"
+        },
+        {
+            "code": "111508",
+            "name": "Tadu Raya"
+        },
+        {
+            "code": "111509",
+            "name": "Tripa Makmur"
+        },
+        {
+            "code": "111510",
+            "name": "Beutong Ateuh Banggalang"
+        }
+    ],
+    "1116": [
+        {
+            "code": "111601",
+            "name": "Manyak Payed"
+        },
+        {
+            "code": "111602",
+            "name": "Bendahara"
+        },
+        {
+            "code": "111603",
+            "name": "Karang Baru"
+        },
+        {
+            "code": "111604",
+            "name": "Seruway"
+        },
+        {
+            "code": "111605",
+            "name": "Kota Kualasinpang"
+        },
+        {
+            "code": "111606",
+            "name": "Kejuruan Muda"
+        },
+        {
+            "code": "111607",
+            "name": "Tamiang Hulu"
+        },
+        {
+            "code": "111608",
+            "name": "Rantau"
+        },
+        {
+            "code": "111609",
+            "name": "Banda Mulia"
+        },
+        {
+            "code": "111610",
+            "name": "Bandar Pusaka"
+        },
+        {
+            "code": "111611",
+            "name": "Tenggulun"
+        },
+        {
+            "code": "111612",
+            "name": "Sekerak"
+        }
+    ],
+    "1117": [
+        {
+            "code": "111701",
+            "name": "Pintu Rime Gayo"
+        },
+        {
+            "code": "111702",
+            "name": "Permata"
+        },
+        {
+            "code": "111703",
+            "name": "Syiah Utama"
+        },
+        {
+            "code": "111704",
+            "name": "Bandar"
+        },
+        {
+            "code": "111705",
+            "name": "Bukit"
+        },
+        {
+            "code": "111706",
+            "name": "Wih Pesam"
+        },
+        {
+            "code": "111707",
+            "name": "Timang gajah"
+        },
+        {
+            "code": "111708",
+            "name": "Bener Kelipah"
+        },
+        {
+            "code": "111709",
+            "name": "Mesidah"
+        },
+        {
+            "code": "111710",
+            "name": "Gajah Putih"
+        }
+    ],
+    "1118": [
+        {
+            "code": "111801",
+            "name": "Meureudu"
+        },
+        {
+            "code": "111802",
+            "name": "Ulim"
+        },
+        {
+            "code": "111803",
+            "name": "Jangka Buya"
+        },
+        {
+            "code": "111804",
+            "name": "Bandar Dua"
+        },
+        {
+            "code": "111805",
+            "name": "Meurah Dua"
+        },
+        {
+            "code": "111806",
+            "name": "Bandar Baru"
+        },
+        {
+            "code": "111807",
+            "name": "Panteraja"
+        },
+        {
+            "code": "111808",
+            "name": "Trienggadeng"
+        }
+    ],
+    "1171": [
+        {
+            "code": "117101",
+            "name": "Baiturrahman"
+        },
+        {
+            "code": "117102",
+            "name": "Kuta Alam"
+        },
+        {
+            "code": "117103",
+            "name": "Meuraxa"
+        },
+        {
+            "code": "117104",
+            "name": "Syiah Kuala"
+        },
+        {
+            "code": "117105",
+            "name": "Lueng Bata"
+        },
+        {
+            "code": "117106",
+            "name": "Kuta Raja"
+        },
+        {
+            "code": "117107",
+            "name": "Banda Raya"
+        },
+        {
+            "code": "117108",
+            "name": "Jaya Baru"
+        },
+        {
+            "code": "117109",
+            "name": "Ulee Kareng"
+        }
+    ],
+    "1172": [
+        {
+            "code": "117201",
+            "name": "Sukakarya"
+        },
+        {
+            "code": "117202",
+            "name": "Sukajaya"
+        },
+        {
+            "code": "117203",
+            "name": "Sukamakmue"
+        }
+    ],
+    "1173": [
+        {
+            "code": "117301",
+            "name": "Muara Dua"
+        },
+        {
+            "code": "117302",
+            "name": "Banda Sakti"
+        },
+        {
+            "code": "117303",
+            "name": "Blang Mangat"
+        },
+        {
+            "code": "117304",
+            "name": "Muara Satu"
+        }
+    ],
+    "1174": [
+        {
+            "code": "117401",
+            "name": "Langsa Timur"
+        },
+        {
+            "code": "117402",
+            "name": "Langsa Barat"
+        },
+        {
+            "code": "117403",
+            "name": "Langsa Kota"
+        },
+        {
+            "code": "117404",
+            "name": "Langsa Lama"
+        },
+        {
+            "code": "117405",
+            "name": "Langsa Baro"
+        }
+    ],
+    "1175": [
+        {
+            "code": "117501",
+            "name": "Simpang Kiri"
+        },
+        {
+            "code": "117502",
+            "name": "Penanggalan"
+        },
+        {
+            "code": "117503",
+            "name": "Rundeng"
+        },
+        {
+            "code": "117504",
+            "name": "Sultan Daulat"
+        },
+        {
+            "code": "117505",
+            "name": "Longkib"
+        }
+    ]
+}

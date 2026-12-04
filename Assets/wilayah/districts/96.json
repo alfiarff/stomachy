@@ -1,0 +1,542 @@
+{
+    "9601": [
+        {
+            "code": "960101",
+            "name": "Makbon"
+        },
+        {
+            "code": "960102",
+            "name": "Beraur"
+        },
+        {
+            "code": "960103",
+            "name": "Salawati"
+        },
+        {
+            "code": "960104",
+            "name": "Seget"
+        },
+        {
+            "code": "960105",
+            "name": "Aimas"
+        },
+        {
+            "code": "960106",
+            "name": "Klamono"
+        },
+        {
+            "code": "960107",
+            "name": "Sayosa"
+        },
+        {
+            "code": "960108",
+            "name": "Segun"
+        },
+        {
+            "code": "960109",
+            "name": "Mayamuk"
+        },
+        {
+            "code": "960110",
+            "name": "Salawati Selatan"
+        },
+        {
+            "code": "960111",
+            "name": "Klabot"
+        },
+        {
+            "code": "960112",
+            "name": "Klawak"
+        },
+        {
+            "code": "960113",
+            "name": "Maudus"
+        },
+        {
+            "code": "960114",
+            "name": "Mariat"
+        },
+        {
+            "code": "960115",
+            "name": "Klayili"
+        },
+        {
+            "code": "960116",
+            "name": "Klaso"
+        },
+        {
+            "code": "960117",
+            "name": "Moisegen"
+        },
+        {
+            "code": "960118",
+            "name": "Sorong"
+        },
+        {
+            "code": "960119",
+            "name": "Bagun"
+        },
+        {
+            "code": "960120",
+            "name": "Wemak"
+        },
+        {
+            "code": "960121",
+            "name": "Sunook"
+        },
+        {
+            "code": "960122",
+            "name": "Buk"
+        },
+        {
+            "code": "960123",
+            "name": "Saengkeduk"
+        },
+        {
+            "code": "960124",
+            "name": "Malabotom"
+        },
+        {
+            "code": "960125",
+            "name": "Konhir"
+        },
+        {
+            "code": "960126",
+            "name": "Klasafet"
+        },
+        {
+            "code": "960127",
+            "name": "Hobard"
+        },
+        {
+            "code": "960128",
+            "name": "Salawati Tengah"
+        },
+        {
+            "code": "960129",
+            "name": "Botain"
+        },
+        {
+            "code": "960130",
+            "name": "Sayosa Timur"
+        }
+    ],
+    "9602": [
+        {
+            "code": "960201",
+            "name": "Teminabuan"
+        },
+        {
+            "code": "960202",
+            "name": "Inanwatan"
+        },
+        {
+            "code": "960203",
+            "name": "Sawiat"
+        },
+        {
+            "code": "960204",
+            "name": "Kokoda"
+        },
+        {
+            "code": "960205",
+            "name": "Moswaren"
+        },
+        {
+            "code": "960206",
+            "name": "Seremuk"
+        },
+        {
+            "code": "960207",
+            "name": "Wayer"
+        },
+        {
+            "code": "960208",
+            "name": "Kais"
+        },
+        {
+            "code": "960209",
+            "name": "Konda"
+        },
+        {
+            "code": "960210",
+            "name": "Matemani"
+        },
+        {
+            "code": "960211",
+            "name": "Kokoda Utara"
+        },
+        {
+            "code": "960212",
+            "name": "Saifi"
+        },
+        {
+            "code": "960213",
+            "name": "Fokour"
+        },
+        {
+            "code": "960214",
+            "name": "Salkma"
+        },
+        {
+            "code": "960215",
+            "name": "Kais Darat"
+        }
+    ],
+    "9603": [
+        {
+            "code": "960301",
+            "name": "Misool (Misool Utara)"
+        },
+        {
+            "code": "960302",
+            "name": "Waigeo Utara"
+        },
+        {
+            "code": "960303",
+            "name": "Waigeo Selatan"
+        },
+        {
+            "code": "960304",
+            "name": "Salawati Utara"
+        },
+        {
+            "code": "960305",
+            "name": "Ayau"
+        },
+        {
+            "code": "960306",
+            "name": "Misool Timur"
+        },
+        {
+            "code": "960307",
+            "name": "Waigeo Barat"
+        },
+        {
+            "code": "960308",
+            "name": "Waigeo Timur"
+        },
+        {
+            "code": "960309",
+            "name": "Teluk Mayalibit"
+        },
+        {
+            "code": "960310",
+            "name": "Kofiau"
+        },
+        {
+            "code": "960311",
+            "name": "Meos Mansar"
+        },
+        {
+            "code": "960312",
+            "name": "Misool Selatan"
+        },
+        {
+            "code": "960313",
+            "name": "Warwarbomi"
+        },
+        {
+            "code": "960314",
+            "name": "Waigeo Barat Kepulauan"
+        },
+        {
+            "code": "960315",
+            "name": "Misool Barat"
+        },
+        {
+            "code": "960316",
+            "name": "Kepulauan Sembilan"
+        },
+        {
+            "code": "960317",
+            "name": "Kota Waisai"
+        },
+        {
+            "code": "960318",
+            "name": "Tiplol Mayalibit"
+        },
+        {
+            "code": "960319",
+            "name": "Batanta Utara"
+        },
+        {
+            "code": "960320",
+            "name": "Salawati Barat"
+        },
+        {
+            "code": "960321",
+            "name": "Salawati Tengah"
+        },
+        {
+            "code": "960322",
+            "name": "Supnin"
+        },
+        {
+            "code": "960323",
+            "name": "Kepulauan Ayau"
+        },
+        {
+            "code": "960324",
+            "name": "Batanta Selatan"
+        }
+    ],
+    "9604": [
+        {
+            "code": "960401",
+            "name": "Fef"
+        },
+        {
+            "code": "960402",
+            "name": "Miyah"
+        },
+        {
+            "code": "960403",
+            "name": "Yembun"
+        },
+        {
+            "code": "960404",
+            "name": "Kwoor"
+        },
+        {
+            "code": "960405",
+            "name": "Sausapor"
+        },
+        {
+            "code": "960406",
+            "name": "Abun"
+        },
+        {
+            "code": "960407",
+            "name": "Syujak"
+        },
+        {
+            "code": "960408",
+            "name": "Moraid"
+        },
+        {
+            "code": "960409",
+            "name": "Kebar"
+        },
+        {
+            "code": "960410",
+            "name": "Amberbaken"
+        },
+        {
+            "code": "960411",
+            "name": "Senopi"
+        },
+        {
+            "code": "960412",
+            "name": "Mubrani"
+        },
+        {
+            "code": "960413",
+            "name": "Bikar"
+        },
+        {
+            "code": "960414",
+            "name": "Bamusbama"
+        },
+        {
+            "code": "960415",
+            "name": "Ases"
+        },
+        {
+            "code": "960416",
+            "name": "Miyah Selatan"
+        },
+        {
+            "code": "960417",
+            "name": "Ireres"
+        },
+        {
+            "code": "960418",
+            "name": "Tobouw"
+        },
+        {
+            "code": "960419",
+            "name": "Wilhem Roumbouts"
+        },
+        {
+            "code": "960420",
+            "name": "Tinggouw"
+        },
+        {
+            "code": "960421",
+            "name": "Kwesefo"
+        },
+        {
+            "code": "960422",
+            "name": "Mawabuan"
+        },
+        {
+            "code": "960423",
+            "name": "Kebar Timur"
+        },
+        {
+            "code": "960424",
+            "name": "Kebar Selatan"
+        },
+        {
+            "code": "960425",
+            "name": "Manekar"
+        },
+        {
+            "code": "960426",
+            "name": "Mpur"
+        },
+        {
+            "code": "960427",
+            "name": "Amberbaken Barat"
+        },
+        {
+            "code": "960428",
+            "name": "Kasi"
+        },
+        {
+            "code": "960429",
+            "name": "Selemkai"
+        }
+    ],
+    "9605": [
+        {
+            "code": "960501",
+            "name": "Aifat"
+        },
+        {
+            "code": "960502",
+            "name": "Aifat Utara"
+        },
+        {
+            "code": "960503",
+            "name": "Aifat Timur"
+        },
+        {
+            "code": "960504",
+            "name": "Aifat Selatan"
+        },
+        {
+            "code": "960505",
+            "name": "Aitinyo Barat"
+        },
+        {
+            "code": "960506",
+            "name": "Aitinyo"
+        },
+        {
+            "code": "960507",
+            "name": "Aitinyo Utara"
+        },
+        {
+            "code": "960508",
+            "name": "Ayamaru"
+        },
+        {
+            "code": "960509",
+            "name": "Ayamaru Utara"
+        },
+        {
+            "code": "960510",
+            "name": "Ayamaru Timur"
+        },
+        {
+            "code": "960511",
+            "name": "Mare"
+        },
+        {
+            "code": "960512",
+            "name": "Aifat Timur Tengah"
+        },
+        {
+            "code": "960513",
+            "name": "Aifat Timur Jauh"
+        },
+        {
+            "code": "960514",
+            "name": "Aifat Timur Selatan"
+        },
+        {
+            "code": "960515",
+            "name": "Ayamaru Selatan"
+        },
+        {
+            "code": "960516",
+            "name": "Ayamaru Jaya"
+        },
+        {
+            "code": "960517",
+            "name": "Ayamaru Selatan Jaya"
+        },
+        {
+            "code": "960518",
+            "name": "Ayamaru Timur Selatan"
+        },
+        {
+            "code": "960519",
+            "name": "Ayamaru Utara Timur"
+        },
+        {
+            "code": "960520",
+            "name": "Ayamaru Tengah"
+        },
+        {
+            "code": "960521",
+            "name": "Ayamaru Barat"
+        },
+        {
+            "code": "960522",
+            "name": "Aitinyo Tengah"
+        },
+        {
+            "code": "960523",
+            "name": "Aitinyo Raya"
+        },
+        {
+            "code": "960524",
+            "name": "Mare Selatan"
+        }
+    ],
+    "9671": [
+        {
+            "code": "967101",
+            "name": "Sorong"
+        },
+        {
+            "code": "967102",
+            "name": "Sorong Timur"
+        },
+        {
+            "code": "967103",
+            "name": "Sorong Barat"
+        },
+        {
+            "code": "967104",
+            "name": "Sorong Kepulauan"
+        },
+        {
+            "code": "967105",
+            "name": "Sorong Utara"
+        },
+        {
+            "code": "967106",
+            "name": "Sorong Manoi"
+        },
+        {
+            "code": "967107",
+            "name": "Sorong Kota"
+        },
+        {
+            "code": "967108",
+            "name": "Klaurung"
+        },
+        {
+            "code": "967109",
+            "name": "Malaimsimsa"
+        },
+        {
+            "code": "967110",
+            "name": "Maladum Mes"
+        }
+    ]
+}

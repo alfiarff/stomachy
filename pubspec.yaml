@@ -27,6 +27,7 @@ dependencies:
   firebase_storage: ^13.6.0
   file_image_cropper: ^0.3.6
   intl: ^0.20.3
+  http: ^1.2.2
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -40,6 +41,9 @@ flutter:
     - assets/images/
     - assets/models/stomachy_ann.tflite
     - assets/models/metadata.json
+    - assets/wilayah/
+    - assets/wilayah/districts/
+    - assets/wilayah/villages/
 
   fonts:
     - family: Nunito

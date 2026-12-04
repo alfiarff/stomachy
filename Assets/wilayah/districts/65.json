@@ -1,0 +1,232 @@
+{
+    "6501": [
+        {
+            "code": "650101",
+            "name": "Tanjung Palas"
+        },
+        {
+            "code": "650102",
+            "name": "Tanjung Palas Barat"
+        },
+        {
+            "code": "650103",
+            "name": "Tanjung Palas Utara"
+        },
+        {
+            "code": "650104",
+            "name": "Tanjung Palas Timur"
+        },
+        {
+            "code": "650105",
+            "name": "Tanjung Selor"
+        },
+        {
+            "code": "650106",
+            "name": "Tanjung Palas Tengah"
+        },
+        {
+            "code": "650107",
+            "name": "Peso"
+        },
+        {
+            "code": "650108",
+            "name": "Peso Hilir"
+        },
+        {
+            "code": "650109",
+            "name": "Sekatak"
+        },
+        {
+            "code": "650110",
+            "name": "Bunyu"
+        }
+    ],
+    "6502": [
+        {
+            "code": "650201",
+            "name": "Mentarang"
+        },
+        {
+            "code": "650202",
+            "name": "Malinau Kota"
+        },
+        {
+            "code": "650203",
+            "name": "Pujungan"
+        },
+        {
+            "code": "650204",
+            "name": "Kayan Hilir"
+        },
+        {
+            "code": "650205",
+            "name": "Kayan Hulu"
+        },
+        {
+            "code": "650206",
+            "name": "Malinau Selatan"
+        },
+        {
+            "code": "650207",
+            "name": "Malinau Utara"
+        },
+        {
+            "code": "650208",
+            "name": "Malinau Barat"
+        },
+        {
+            "code": "650209",
+            "name": "Sungai Boh"
+        },
+        {
+            "code": "650210",
+            "name": "Kayan Selatan"
+        },
+        {
+            "code": "650211",
+            "name": "Bahau Hulu"
+        },
+        {
+            "code": "650212",
+            "name": "Mentarang Hulu"
+        },
+        {
+            "code": "650213",
+            "name": "Malinau Selatan Hilir"
+        },
+        {
+            "code": "650214",
+            "name": "Malinau Selatan Hulu"
+        },
+        {
+            "code": "650215",
+            "name": "Sungai Tubu"
+        }
+    ],
+    "6503": [
+        {
+            "code": "650301",
+            "name": "Sebatik"
+        },
+        {
+            "code": "650302",
+            "name": "Nunukan"
+        },
+        {
+            "code": "650303",
+            "name": "Sembakung"
+        },
+        {
+            "code": "650304",
+            "name": "Lumbis"
+        },
+        {
+            "code": "650305",
+            "name": "Krayan"
+        },
+        {
+            "code": "650306",
+            "name": "Sebuku"
+        },
+        {
+            "code": "650307",
+            "name": "Krayan Selatan"
+        },
+        {
+            "code": "650308",
+            "name": "Sebatik Barat"
+        },
+        {
+            "code": "650309",
+            "name": "Nunukan Selatan"
+        },
+        {
+            "code": "650310",
+            "name": "Sebatik Timur"
+        },
+        {
+            "code": "650311",
+            "name": "Sebatik Utara"
+        },
+        {
+            "code": "650312",
+            "name": "Sebatik Tengah"
+        },
+        {
+            "code": "650313",
+            "name": "Sei Menggaris"
+        },
+        {
+            "code": "650314",
+            "name": "Tulin Onsoi"
+        },
+        {
+            "code": "650315",
+            "name": "Lumbis Ogong"
+        },
+        {
+            "code": "650316",
+            "name": "Sembakung Atulai"
+        },
+        {
+            "code": "650317",
+            "name": "Krayan Tengah"
+        },
+        {
+            "code": "650318",
+            "name": "Krayan Timur"
+        },
+        {
+            "code": "650319",
+            "name": "Krayan Barat"
+        },
+        {
+            "code": "650320",
+            "name": "Lumbis Pansiangan"
+        },
+        {
+            "code": "650321",
+            "name": "Lumbis Hulu"
+        }
+    ],
+    "6504": [
+        {
+            "code": "650401",
+            "name": "Sesayap"
+        },
+        {
+            "code": "650402",
+            "name": "Sesayap Hilir"
+        },
+        {
+            "code": "650403",
+            "name": "Tana Lia"
+        },
+        {
+            "code": "650404",
+            "name": "Betayau"
+        },
+        {
+            "code": "650405",
+            "name": "Muruk Rian"
+        }
+    ],
+    "6571": [
+        {
+            "code": "657101",
+            "name": "Tarakan Barat"
+        },
+        {
+            "code": "657102",
+            "name": "Tarakan Tengah"
+        },
+        {
+            "code": "657103",
+            "name": "Tarakan Timur"
+        },
+        {
+            "code": "657104",
+            "name": "Tarakan Utara"
+        }
+    ]
+}

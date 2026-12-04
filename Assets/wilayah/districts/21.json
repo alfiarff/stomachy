@@ -1,0 +1,336 @@
+{
+    "2101": [
+        {
+            "code": "210104",
+            "name": "Gunung Kijang"
+        },
+        {
+            "code": "210106",
+            "name": "Bintan Timur"
+        },
+        {
+            "code": "210107",
+            "name": "Bintan Utara"
+        },
+        {
+            "code": "210108",
+            "name": "Teluk Bintan"
+        },
+        {
+            "code": "210109",
+            "name": "Tambelan"
+        },
+        {
+            "code": "210110",
+            "name": "Teluk Sebong"
+        },
+        {
+            "code": "210112",
+            "name": "Toapaya"
+        },
+        {
+            "code": "210113",
+            "name": "Mantang"
+        },
+        {
+            "code": "210114",
+            "name": "Bintan Pesisir"
+        },
+        {
+            "code": "210115",
+            "name": "Seri Kuala Lobam"
+        }
+    ],
+    "2102": [
+        {
+            "code": "210201",
+            "name": "Moro"
+        },
+        {
+            "code": "210202",
+            "name": "Kundur"
+        },
+        {
+            "code": "210203",
+            "name": "Karimun"
+        },
+        {
+            "code": "210204",
+            "name": "Meral"
+        },
+        {
+            "code": "210205",
+            "name": "Tebing"
+        },
+        {
+            "code": "210206",
+            "name": "Buru"
+        },
+        {
+            "code": "210207",
+            "name": "Kundur Utara"
+        },
+        {
+            "code": "210208",
+            "name": "Kundur Barat"
+        },
+        {
+            "code": "210209",
+            "name": "Durai"
+        },
+        {
+            "code": "210210",
+            "name": "Meral Barat"
+        },
+        {
+            "code": "210211",
+            "name": "Ungar"
+        },
+        {
+            "code": "210212",
+            "name": "Belat"
+        },
+        {
+            "code": "210213",
+            "name": "Selat Gelam"
+        },
+        {
+            "code": "210214",
+            "name": "Sugie Besar"
+        }
+    ],
+    "2103": [
+        {
+            "code": "210304",
+            "name": "Midai"
+        },
+        {
+            "code": "210305",
+            "name": "Bunguran Barat"
+        },
+        {
+            "code": "210306",
+            "name": "Serasan"
+        },
+        {
+            "code": "210307",
+            "name": "Bunguran Timur"
+        },
+        {
+            "code": "210308",
+            "name": "Bunguran Utara"
+        },
+        {
+            "code": "210309",
+            "name": "Subi"
+        },
+        {
+            "code": "210310",
+            "name": "Pulau Laut"
+        },
+        {
+            "code": "210311",
+            "name": "Pulau Tiga"
+        },
+        {
+            "code": "210315",
+            "name": "Bunguran Timur Laut"
+        },
+        {
+            "code": "210316",
+            "name": "Bunguran Tengah"
+        },
+        {
+            "code": "210318",
+            "name": "Bunguran Selatan"
+        },
+        {
+            "code": "210319",
+            "name": "Serasan Timur"
+        },
+        {
+            "code": "210320",
+            "name": "Bunguran Batubi"
+        },
+        {
+            "code": "210321",
+            "name": "Pulau Tiga Barat"
+        },
+        {
+            "code": "210322",
+            "name": "Suak Midai"
+        },
+        {
+            "code": "210323",
+            "name": "Pulau Panjang"
+        },
+        {
+            "code": "210324",
+            "name": "Pulau Seluan"
+        }
+    ],
+    "2104": [
+        {
+            "code": "210401",
+            "name": "Singkep"
+        },
+        {
+            "code": "210402",
+            "name": "Lingga"
+        },
+        {
+            "code": "210403",
+            "name": "Senayang"
+        },
+        {
+            "code": "210404",
+            "name": "Singkep Barat"
+        },
+        {
+            "code": "210405",
+            "name": "Lingga Utara"
+        },
+        {
+            "code": "210406",
+            "name": "Singkep Pesisir"
+        },
+        {
+            "code": "210407",
+            "name": "Lingga Timur"
+        },
+        {
+            "code": "210408",
+            "name": "Selayar"
+        },
+        {
+            "code": "210409",
+            "name": "Singkep Selatan"
+        },
+        {
+            "code": "210410",
+            "name": "Kepulauan Posek"
+        },
+        {
+            "code": "210411",
+            "name": "Katang Bidare"
+        },
+        {
+            "code": "210412",
+            "name": "Temiang Pesisir"
+        },
+        {
+            "code": "210413",
+            "name": "Bakung Serumpun"
+        }
+    ],
+    "2105": [
+        {
+            "code": "210501",
+            "name": "Siantan"
+        },
+        {
+            "code": "210502",
+            "name": "Palmatak"
+        },
+        {
+            "code": "210503",
+            "name": "Siantan Timur"
+        },
+        {
+            "code": "210504",
+            "name": "Siantan Selatan"
+        },
+        {
+            "code": "210505",
+            "name": "Jemaja Timur"
+        },
+        {
+            "code": "210506",
+            "name": "Jemaja"
+        },
+        {
+            "code": "210507",
+            "name": "Siantan Tengah"
+        },
+        {
+            "code": "210508",
+            "name": "Siantan Utara"
+        },
+        {
+            "code": "210509",
+            "name": "Jemaja Barat"
+        },
+        {
+            "code": "210510",
+            "name": "Kute Siantan"
+        }
+    ],
+    "2171": [
+        {
+            "code": "217101",
+            "name": "Belakang Padang"
+        },
+        {
+            "code": "217102",
+            "name": "Batu Ampar"
+        },
+        {
+            "code": "217103",
+            "name": "Sekupang"
+        },
+        {
+            "code": "217104",
+            "name": "Nongsa"
+        },
+        {
+            "code": "217105",
+            "name": "Bulang"
+        },
+        {
+            "code": "217106",
+            "name": "Lubuk Baja"
+        },
+        {
+            "code": "217107",
+            "name": "Sei Beduk"
+        },
+        {
+            "code": "217108",
+            "name": "Galang"
+        },
+        {
+            "code": "217109",
+            "name": "Bengkong"
+        },
+        {
+            "code": "217110",
+            "name": "Batam Kota"
+        },
+        {
+            "code": "217111",
+            "name": "Sagulung"
+        },
+        {
+            "code": "217112",
+            "name": "Batu Aji"
+        }
+    ],
+    "2172": [
+        {
+            "code": "217201",
+            "name": "Tanjung Pinang Barat"
+        },
+        {
+            "code": "217202",
+            "name": "Tanjung Pinang Timur"
+        },
+        {
+            "code": "217203",
+            "name": "Tanjung Pinang Kota"
+        },
+        {
+            "code": "217204",
+            "name": "Bukit Bestari"
+        }
+    ]
+}

@@ -1,0 +1,442 @@
+{
+    "6401": [
+        {
+            "code": "640101",
+            "name": "Batu Sopang"
+        },
+        {
+            "code": "640102",
+            "name": "Tanjung Harapan"
+        },
+        {
+            "code": "640103",
+            "name": "Paser Belengkong"
+        },
+        {
+            "code": "640104",
+            "name": "Tanah Grogot"
+        },
+        {
+            "code": "640105",
+            "name": "Kuaro"
+        },
+        {
+            "code": "640106",
+            "name": "Long Ikis"
+        },
+        {
+            "code": "640107",
+            "name": "Muara Komam"
+        },
+        {
+            "code": "640108",
+            "name": "Long Kali"
+        },
+        {
+            "code": "640109",
+            "name": "Batu Engau"
+        },
+        {
+            "code": "640110",
+            "name": "Muara Samu"
+        }
+    ],
+    "6402": [
+        {
+            "code": "640201",
+            "name": "Muara Muntai"
+        },
+        {
+            "code": "640202",
+            "name": "Loa Kulu"
+        },
+        {
+            "code": "640203",
+            "name": "Loa Janan"
+        },
+        {
+            "code": "640204",
+            "name": "Anggana"
+        },
+        {
+            "code": "640205",
+            "name": "Muara Badak"
+        },
+        {
+            "code": "640206",
+            "name": "Tenggarong"
+        },
+        {
+            "code": "640207",
+            "name": "Sebulu"
+        },
+        {
+            "code": "640208",
+            "name": "Kota Bangun"
+        },
+        {
+            "code": "640209",
+            "name": "Kenohan"
+        },
+        {
+            "code": "640210",
+            "name": "Kembang Janggut"
+        },
+        {
+            "code": "640211",
+            "name": "Muara Kaman"
+        },
+        {
+            "code": "640212",
+            "name": "Tabang"
+        },
+        {
+            "code": "640213",
+            "name": "Samboja"
+        },
+        {
+            "code": "640214",
+            "name": "Muara Jawa"
+        },
+        {
+            "code": "640215",
+            "name": "Sanga Sanga"
+        },
+        {
+            "code": "640216",
+            "name": "Tenggarong Seberang"
+        },
+        {
+            "code": "640217",
+            "name": "Marang Kayu"
+        },
+        {
+            "code": "640218",
+            "name": "Muara Wis"
+        },
+        {
+            "code": "640219",
+            "name": "Kota Bangun Darat"
+        },
+        {
+            "code": "640220",
+            "name": "Samboja Barat"
+        }
+    ],
+    "6403": [
+        {
+            "code": "640301",
+            "name": "Kelay"
+        },
+        {
+            "code": "640302",
+            "name": "Talisayan"
+        },
+        {
+            "code": "640303",
+            "name": "Sambaliung"
+        },
+        {
+            "code": "640304",
+            "name": "Segah"
+        },
+        {
+            "code": "640305",
+            "name": "Tanjung Redeb"
+        },
+        {
+            "code": "640306",
+            "name": "Gunung Tabur"
+        },
+        {
+            "code": "640307",
+            "name": "Pulau Derawan"
+        },
+        {
+            "code": "640308",
+            "name": "Biduk-Biduk"
+        },
+        {
+            "code": "640309",
+            "name": "Teluk Bayur"
+        },
+        {
+            "code": "640310",
+            "name": "Tabalar"
+        },
+        {
+            "code": "640311",
+            "name": "Maratua"
+        },
+        {
+            "code": "640312",
+            "name": "Batu Putih"
+        },
+        {
+            "code": "640313",
+            "name": "Biatan"
+        }
+    ],
+    "6407": [
+        {
+            "code": "640705",
+            "name": "Long Iram"
+        },
+        {
+            "code": "640706",
+            "name": "Melak"
+        },
+        {
+            "code": "640707",
+            "name": "Barong Tongkok"
+        },
+        {
+            "code": "640708",
+            "name": "Damai"
+        },
+        {
+            "code": "640709",
+            "name": "Muara Lawa"
+        },
+        {
+            "code": "640710",
+            "name": "Muara Pahu"
+        },
+        {
+            "code": "640711",
+            "name": "Jempang"
+        },
+        {
+            "code": "640712",
+            "name": "Bongan"
+        },
+        {
+            "code": "640713",
+            "name": "Penyinggahan"
+        },
+        {
+            "code": "640714",
+            "name": "Bentian Besar"
+        },
+        {
+            "code": "640715",
+            "name": "Linggang Bigung"
+        },
+        {
+            "code": "640716",
+            "name": "Nyuatan"
+        },
+        {
+            "code": "640717",
+            "name": "Siluq Ngurai"
+        },
+        {
+            "code": "640718",
+            "name": "Mook Manaar Bulatn"
+        },
+        {
+            "code": "640719",
+            "name": "Tering"
+        },
+        {
+            "code": "640720",
+            "name": "Sekolaq Darat"
+        }
+    ],
+    "6408": [
+        {
+            "code": "640801",
+            "name": "Muara Ancalong"
+        },
+        {
+            "code": "640802",
+            "name": "Muara Wahau"
+        },
+        {
+            "code": "640803",
+            "name": "Muara Bengkal"
+        },
+        {
+            "code": "640804",
+            "name": "Sangatta Utara"
+        },
+        {
+            "code": "640805",
+            "name": "Sangkulirang"
+        },
+        {
+            "code": "640806",
+            "name": "Busang"
+        },
+        {
+            "code": "640807",
+            "name": "Telen"
+        },
+        {
+            "code": "640808",
+            "name": "Kombeng"
+        },
+        {
+            "code": "640809",
+            "name": "Bengalon"
+        },
+        {
+            "code": "640810",
+            "name": "Kaliorang"
+        },
+        {
+            "code": "640811",
+            "name": "Sandaran"
+        },
+        {
+            "code": "640812",
+            "name": "Sangatta Selatan"
+        },
+        {
+            "code": "640813",
+            "name": "Teluk Pandan"
+        },
+        {
+            "code": "640814",
+            "name": "Rantau Pulung"
+        },
+        {
+            "code": "640815",
+            "name": "Kaubun"
+        },
+        {
+            "code": "640816",
+            "name": "Karangan"
+        },
+        {
+            "code": "640817",
+            "name": "Batu Ampar"
+        },
+        {
+            "code": "640818",
+            "name": "Long Mesangat"
+        }
+    ],
+    "6409": [
+        {
+            "code": "640901",
+            "name": "Penajam"
+        },
+        {
+            "code": "640902",
+            "name": "Waru"
+        },
+        {
+            "code": "640903",
+            "name": "Babulu"
+        },
+        {
+            "code": "640904",
+            "name": "Sepaku"
+        }
+    ],
+    "6411": [
+        {
+            "code": "641101",
+            "name": "Long Bagun"
+        },
+        {
+            "code": "641102",
+            "name": "Long Hubung"
+        },
+        {
+            "code": "641103",
+            "name": "Laham"
+        },
+        {
+            "code": "641104",
+            "name": "Long Apari"
+        },
+        {
+            "code": "641105",
+            "name": "Long Pahangai"
+        }
+    ],
+    "6471": [
+        {
+            "code": "647101",
+            "name": "Balikpapan Timur"
+        },
+        {
+            "code": "647102",
+            "name": "Balikpapan Barat"
+        },
+        {
+            "code": "647103",
+            "name": "Balikpapan Utara"
+        },
+        {
+            "code": "647104",
+            "name": "Balikpapan Tengah"
+        },
+        {
+            "code": "647105",
+            "name": "Balikpapan Selatan"
+        },
+        {
+            "code": "647106",
+            "name": "Balikpapan Kota"
+        }
+    ],
+    "6472": [
+        {
+            "code": "647201",
+            "name": "Palaran"
+        },
+        {
+            "code": "647202",
+            "name": "Samarinda Seberang"
+        },
+        {
+            "code": "647203",
+            "name": "Samarinda Ulu"
+        },
+        {
+            "code": "647204",
+            "name": "Samarinda Ilir"
+        },
+        {
+            "code": "647205",
+            "name": "Samarinda Utara"
+        },
+        {
+            "code": "647206",
+            "name": "Sungai Kunjang"
+        },
+        {
+            "code": "647207",
+            "name": "Sambutan"
+        },
+        {
+            "code": "647208",
+            "name": "Sungai Pinang"
+        },
+        {
+            "code": "647209",
+            "name": "Samarinda Kota"
+        },
+        {
+            "code": "647210",
+            "name": "Loa Janan Ilir"
+        }
+    ],
+    "6474": [
+        {
+            "code": "647401",
+            "name": "Bontang Utara"
+        },
+        {
+            "code": "647402",
+            "name": "Bontang Selatan"
+        },
+        {
+            "code": "647403",
+            "name": "Bontang Barat"
+        }
+    ]
+}

@@ -1,0 +1,574 @@
+{
+    "6201": [
+        {
+            "code": "620101",
+            "name": "Kumai"
+        },
+        {
+            "code": "620102",
+            "name": "Arut Selatan"
+        },
+        {
+            "code": "620103",
+            "name": "Kotawaringin Lama"
+        },
+        {
+            "code": "620104",
+            "name": "Arut Utara"
+        },
+        {
+            "code": "620105",
+            "name": "Pangkalan Lada"
+        },
+        {
+            "code": "620106",
+            "name": "Pangkalan Banteng"
+        }
+    ],
+    "6202": [
+        {
+            "code": "620201",
+            "name": "Kota Besi"
+        },
+        {
+            "code": "620202",
+            "name": "Cempaga"
+        },
+        {
+            "code": "620203",
+            "name": "Mentaya Hulu"
+        },
+        {
+            "code": "620204",
+            "name": "Parenggean"
+        },
+        {
+            "code": "620205",
+            "name": "Baamang"
+        },
+        {
+            "code": "620206",
+            "name": "Mentawa Baru Ketapang"
+        },
+        {
+            "code": "620207",
+            "name": "Mentaya Hilir Utara"
+        },
+        {
+            "code": "620208",
+            "name": "Mentaya Hilir Selatan"
+        },
+        {
+            "code": "620209",
+            "name": "Pulau Hanaut"
+        },
+        {
+            "code": "620210",
+            "name": "Antang Kalang"
+        },
+        {
+            "code": "620211",
+            "name": "Teluk Sampit"
+        },
+        {
+            "code": "620212",
+            "name": "Seranau"
+        },
+        {
+            "code": "620213",
+            "name": "Cempaga Hulu"
+        },
+        {
+            "code": "620214",
+            "name": "Telawang"
+        },
+        {
+            "code": "620215",
+            "name": "Bukit Santuai"
+        },
+        {
+            "code": "620216",
+            "name": "Tualan Hulu"
+        },
+        {
+            "code": "620217",
+            "name": "Telaga Antang"
+        }
+    ],
+    "6203": [
+        {
+            "code": "620301",
+            "name": "Selat"
+        },
+        {
+            "code": "620302",
+            "name": "Kapuas Hilir"
+        },
+        {
+            "code": "620303",
+            "name": "Kapuas Timur"
+        },
+        {
+            "code": "620304",
+            "name": "Kapuas Kuala"
+        },
+        {
+            "code": "620305",
+            "name": "Kapuas Barat"
+        },
+        {
+            "code": "620306",
+            "name": "Pulau Petak"
+        },
+        {
+            "code": "620307",
+            "name": "Kapuas Murung"
+        },
+        {
+            "code": "620308",
+            "name": "Basarang"
+        },
+        {
+            "code": "620309",
+            "name": "Mantangai"
+        },
+        {
+            "code": "620310",
+            "name": "Timpah"
+        },
+        {
+            "code": "620311",
+            "name": "Kapuas Tengah"
+        },
+        {
+            "code": "620312",
+            "name": "Kapuas Hulu"
+        },
+        {
+            "code": "620313",
+            "name": "Tamban Catur"
+        },
+        {
+            "code": "620314",
+            "name": "Pasak Talawang"
+        },
+        {
+            "code": "620315",
+            "name": "Mandau Talawang"
+        },
+        {
+            "code": "620316",
+            "name": "Dadahup"
+        },
+        {
+            "code": "620317",
+            "name": "Bataguh"
+        }
+    ],
+    "6204": [
+        {
+            "code": "620401",
+            "name": "Jenamas"
+        },
+        {
+            "code": "620402",
+            "name": "Dusun Hilir"
+        },
+        {
+            "code": "620403",
+            "name": "Karau Kuala"
+        },
+        {
+            "code": "620404",
+            "name": "Dusun Utara"
+        },
+        {
+            "code": "620405",
+            "name": "Gn. Bintang Awai"
+        },
+        {
+            "code": "620406",
+            "name": "Dusun Selatan"
+        }
+    ],
+    "6205": [
+        {
+            "code": "620501",
+            "name": "Montallat"
+        },
+        {
+            "code": "620502",
+            "name": "Gunung Timang"
+        },
+        {
+            "code": "620503",
+            "name": "Gunung Purei"
+        },
+        {
+            "code": "620504",
+            "name": "Teweh Timur"
+        },
+        {
+            "code": "620505",
+            "name": "Teweh Tengah"
+        },
+        {
+            "code": "620506",
+            "name": "Lahei"
+        },
+        {
+            "code": "620507",
+            "name": "Teweh Baru"
+        },
+        {
+            "code": "620508",
+            "name": "Teweh Selatan"
+        },
+        {
+            "code": "620509",
+            "name": "Lahei Barat"
+        }
+    ],
+    "6206": [
+        {
+            "code": "620601",
+            "name": "Kamipang"
+        },
+        {
+            "code": "620602",
+            "name": "Katingan Hilir"
+        },
+        {
+            "code": "620603",
+            "name": "Tewang Sangalang Garing"
+        },
+        {
+            "code": "620604",
+            "name": "Pulau Malan"
+        },
+        {
+            "code": "620605",
+            "name": "Katingan Tengah"
+        },
+        {
+            "code": "620606",
+            "name": "Sanaman Mantikei"
+        },
+        {
+            "code": "620607",
+            "name": "Marikit"
+        },
+        {
+            "code": "620608",
+            "name": "Katingan Hulu"
+        },
+        {
+            "code": "620609",
+            "name": "Mendawai"
+        },
+        {
+            "code": "620610",
+            "name": "Katingan Kuala"
+        },
+        {
+            "code": "620611",
+            "name": "Tasik Payawan"
+        },
+        {
+            "code": "620612",
+            "name": "Petak Malai"
+        },
+        {
+            "code": "620613",
+            "name": "Bukit Raya"
+        }
+    ],
+    "6207": [
+        {
+            "code": "620701",
+            "name": "Seruyan Hilir"
+        },
+        {
+            "code": "620702",
+            "name": "Seruyan Tengah"
+        },
+        {
+            "code": "620703",
+            "name": "Danau Sembuluh"
+        },
+        {
+            "code": "620704",
+            "name": "Hanau"
+        },
+        {
+            "code": "620705",
+            "name": "Seruyan Hulu"
+        },
+        {
+            "code": "620706",
+            "name": "Seruyan Hilir Timur"
+        },
+        {
+            "code": "620707",
+            "name": "Seruyan Raya"
+        },
+        {
+            "code": "620708",
+            "name": "Danau Seluluk"
+        },
+        {
+            "code": "620709",
+            "name": "Batu Ampar"
+        },
+        {
+            "code": "620710",
+            "name": "Suling Tambun"
+        }
+    ],
+    "6208": [
+        {
+            "code": "620801",
+            "name": "Sukamara"
+        },
+        {
+            "code": "620802",
+            "name": "Jelai"
+        },
+        {
+            "code": "620803",
+            "name": "Balai Riam"
+        },
+        {
+            "code": "620804",
+            "name": "Pantai Lunci"
+        },
+        {
+            "code": "620805",
+            "name": "Permata Kecubung"
+        }
+    ],
+    "6209": [
+        {
+            "code": "620901",
+            "name": "Lamandau"
+        },
+        {
+            "code": "620902",
+            "name": "Delang"
+        },
+        {
+            "code": "620903",
+            "name": "Bulik"
+        },
+        {
+            "code": "620904",
+            "name": "Bulik Timur"
+        },
+        {
+            "code": "620905",
+            "name": "Menthobi Raya"
+        },
+        {
+            "code": "620906",
+            "name": "Sematu Jaya"
+        },
+        {
+            "code": "620907",
+            "name": "Belantikan Raya"
+        },
+        {
+            "code": "620908",
+            "name": "Batang Kawa"
+        }
+    ],
+    "6210": [
+        {
+            "code": "621001",
+            "name": "Sepang"
+        },
+        {
+            "code": "621002",
+            "name": "Kurun"
+        },
+        {
+            "code": "621003",
+            "name": "Tewah"
+        },
+        {
+            "code": "621004",
+            "name": "Kahayan Hulu Utara"
+        },
+        {
+            "code": "621005",
+            "name": "Rungan"
+        },
+        {
+            "code": "621006",
+            "name": "Manuhing"
+        },
+        {
+            "code": "621007",
+            "name": "Mihing Raya"
+        },
+        {
+            "code": "621008",
+            "name": "Damang Batu"
+        },
+        {
+            "code": "621009",
+            "name": "Miri Manasa"
+        },
+        {
+            "code": "621010",
+            "name": "Rungan Hulu"
+        },
+        {
+            "code": "621011",
+            "name": "Manuhing Raya"
+        },
+        {
+            "code": "621012",
+            "name": "Rungan Barat"
+        }
+    ],
+    "6211": [
+        {
+            "code": "621101",
+            "name": "Pandih Batu"
+        },
+        {
+            "code": "621102",
+            "name": "Kahayan Kuala"
+        },
+        {
+            "code": "621103",
+            "name": "Kahayan Tengah"
+        },
+        {
+            "code": "621104",
+            "name": "Banama Tingang"
+        },
+        {
+            "code": "621105",
+            "name": "Kahayan Hilir"
+        },
+        {
+            "code": "621106",
+            "name": "Maliku"
+        },
+        {
+            "code": "621107",
+            "name": "Jabiren Raya"
+        },
+        {
+            "code": "621108",
+            "name": "Sebangau Kuala"
+        }
+    ],
+    "6212": [
+        {
+            "code": "621201",
+            "name": "Murung"
+        },
+        {
+            "code": "621202",
+            "name": "Tanah Siang"
+        },
+        {
+            "code": "621203",
+            "name": "Laung Tuhup"
+        },
+        {
+            "code": "621204",
+            "name": "Permata Intan"
+        },
+        {
+            "code": "621205",
+            "name": "Sumber Barito"
+        },
+        {
+            "code": "621206",
+            "name": "Barito Tuhup Raya"
+        },
+        {
+            "code": "621207",
+            "name": "Tanah Siang Selatan"
+        },
+        {
+            "code": "621208",
+            "name": "Sungai Babuat"
+        },
+        {
+            "code": "621209",
+            "name": "Seribu Riam"
+        },
+        {
+            "code": "621210",
+            "name": "Uut Murung"
+        }
+    ],
+    "6213": [
+        {
+            "code": "621301",
+            "name": "Dusun Timur"
+        },
+        {
+            "code": "621302",
+            "name": "Banua Lima"
+        },
+        {
+            "code": "621303",
+            "name": "Patangkep Tutui"
+        },
+        {
+            "code": "621304",
+            "name": "Awang"
+        },
+        {
+            "code": "621305",
+            "name": "Dusun Tengah"
+        },
+        {
+            "code": "621306",
+            "name": "Pematang Karau"
+        },
+        {
+            "code": "621307",
+            "name": "Paju Epat"
+        },
+        {
+            "code": "621308",
+            "name": "Raren Batuah"
+        },
+        {
+            "code": "621309",
+            "name": "Paku"
+        },
+        {
+            "code": "621310",
+            "name": "Karusen Janang"
+        }
+    ],
+    "6271": [
+        {
+            "code": "627101",
+            "name": "Pahandut"
+        },
+        {
+            "code": "627102",
+            "name": "Bukit Batu"
+        },
+        {
+            "code": "627103",
+            "name": "Jekan Raya"
+        },
+        {
+            "code": "627104",
+            "name": "Sabangau"
+        },
+        {
+            "code": "627105",
+            "name": "Rakumpit"
+        }
+    ]
+}

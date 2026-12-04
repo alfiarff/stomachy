@@ -1,0 +1,756 @@
+{
+    "1301": [
+        {
+            "code": "130101",
+            "name": "Pancung Soal"
+        },
+        {
+            "code": "130102",
+            "name": "Ranah Pesisir"
+        },
+        {
+            "code": "130103",
+            "name": "Lengayang"
+        },
+        {
+            "code": "130104",
+            "name": "Batang Kapas"
+        },
+        {
+            "code": "130105",
+            "name": "IV Jurai"
+        },
+        {
+            "code": "130106",
+            "name": "Bayang"
+        },
+        {
+            "code": "130107",
+            "name": "Koto XI Tarusan"
+        },
+        {
+            "code": "130108",
+            "name": "Sutera"
+        },
+        {
+            "code": "130109",
+            "name": "Linggo Sari Baganti"
+        },
+        {
+            "code": "130110",
+            "name": "Lunang"
+        },
+        {
+            "code": "130111",
+            "name": "Basa Ampek Balai Tapan"
+        },
+        {
+            "code": "130112",
+            "name": "IV Nagari Bayang Utara"
+        },
+        {
+            "code": "130113",
+            "name": "Airpura"
+        },
+        {
+            "code": "130114",
+            "name": "Ranah Ampek Hulu Tapan"
+        },
+        {
+            "code": "130115",
+            "name": "Silaut"
+        }
+    ],
+    "1302": [
+        {
+            "code": "130203",
+            "name": "Pantai Cermin"
+        },
+        {
+            "code": "130204",
+            "name": "Lembah Gumanti"
+        },
+        {
+            "code": "130205",
+            "name": "Payung Sekaki"
+        },
+        {
+            "code": "130206",
+            "name": "Lembang Jaya"
+        },
+        {
+            "code": "130207",
+            "name": "Gunung Talang"
+        },
+        {
+            "code": "130208",
+            "name": "Bukit Sundi"
+        },
+        {
+            "code": "130209",
+            "name": "IX Koto Sungai Lasi"
+        },
+        {
+            "code": "130210",
+            "name": "Kubung"
+        },
+        {
+            "code": "130211",
+            "name": "X Koto Singkarak"
+        },
+        {
+            "code": "130212",
+            "name": "X Koto Diatas"
+        },
+        {
+            "code": "130213",
+            "name": "Junjung Sirih"
+        },
+        {
+            "code": "130217",
+            "name": "Hiliran Gumanti"
+        },
+        {
+            "code": "130218",
+            "name": "Tigo Lurah"
+        },
+        {
+            "code": "130219",
+            "name": "Danau Kembar"
+        }
+    ],
+    "1303": [
+        {
+            "code": "130303",
+            "name": "Tanjung Gadang"
+        },
+        {
+            "code": "130304",
+            "name": "Sijunjung"
+        },
+        {
+            "code": "130305",
+            "name": "IV Nagari"
+        },
+        {
+            "code": "130306",
+            "name": "Kamang Baru"
+        },
+        {
+            "code": "130307",
+            "name": "Lubuk Tarok"
+        },
+        {
+            "code": "130308",
+            "name": "Koto VII"
+        },
+        {
+            "code": "130309",
+            "name": "Sumpur Kudus"
+        },
+        {
+            "code": "130310",
+            "name": "Kupitan"
+        }
+    ],
+    "1304": [
+        {
+            "code": "130401",
+            "name": "X Koto"
+        },
+        {
+            "code": "130402",
+            "name": "Batipuh"
+        },
+        {
+            "code": "130403",
+            "name": "Rambatan"
+        },
+        {
+            "code": "130404",
+            "name": "Lima Kaum"
+        },
+        {
+            "code": "130405",
+            "name": "Tanjung Emas"
+        },
+        {
+            "code": "130406",
+            "name": "Lintau Buo"
+        },
+        {
+            "code": "130407",
+            "name": "Sungayang"
+        },
+        {
+            "code": "130408",
+            "name": "Sungai Tarab"
+        },
+        {
+            "code": "130409",
+            "name": "Pariangan"
+        },
+        {
+            "code": "130410",
+            "name": "Salimpaung"
+        },
+        {
+            "code": "130411",
+            "name": "Padang Ganting"
+        },
+        {
+            "code": "130412",
+            "name": "Tanjuang Baru"
+        },
+        {
+            "code": "130413",
+            "name": "Lintau Buo Utara"
+        },
+        {
+            "code": "130414",
+            "name": "Batipuah Selatan"
+        }
+    ],
+    "1305": [
+        {
+            "code": "130501",
+            "name": "Lubuak Aluang"
+        },
+        {
+            "code": "130502",
+            "name": "Batang Anai"
+        },
+        {
+            "code": "130503",
+            "name": "Nan Sabaris"
+        },
+        {
+            "code": "130504",
+            "name": "2 x 11 Anam Lingkuang"
+        },
+        {
+            "code": "130505",
+            "name": "VII Koto"
+        },
+        {
+            "code": "130506",
+            "name": "V Koto"
+        },
+        {
+            "code": "130507",
+            "name": "Sungai Garinggiang"
+        },
+        {
+            "code": "130508",
+            "name": "Sungai Limau"
+        },
+        {
+            "code": "130509",
+            "name": "IV Koto Aua Malintang"
+        },
+        {
+            "code": "130510",
+            "name": "Ulakan Tapakih"
+        },
+        {
+            "code": "130511",
+            "name": "Sintuak Toboh Gadang"
+        },
+        {
+            "code": "130512",
+            "name": "VII Koto Padang Sago"
+        },
+        {
+            "code": "130513",
+            "name": "Batang Gasan"
+        },
+        {
+            "code": "130514",
+            "name": "V Koto Timur"
+        },
+        {
+            "code": "130515",
+            "name": "2 x 11 Kayu Tanam"
+        },
+        {
+            "code": "130516",
+            "name": "Koto Patamuan"
+        },
+        {
+            "code": "130517",
+            "name": "Anam Lingkuang"
+        }
+    ],
+    "1306": [
+        {
+            "code": "130601",
+            "name": "Tanjung Mutiara"
+        },
+        {
+            "code": "130602",
+            "name": "Lubuk Basung"
+        },
+        {
+            "code": "130603",
+            "name": "Tanjung Raya"
+        },
+        {
+            "code": "130604",
+            "name": "Matur"
+        },
+        {
+            "code": "130605",
+            "name": "IV Koto"
+        },
+        {
+            "code": "130606",
+            "name": "Banuhampu"
+        },
+        {
+            "code": "130607",
+            "name": "Ampek Angkek"
+        },
+        {
+            "code": "130608",
+            "name": "Baso"
+        },
+        {
+            "code": "130609",
+            "name": "Tilatang Kamang"
+        },
+        {
+            "code": "130610",
+            "name": "Palupuh"
+        },
+        {
+            "code": "130611",
+            "name": "Palembayan"
+        },
+        {
+            "code": "130612",
+            "name": "Sungai Pua"
+        },
+        {
+            "code": "130613",
+            "name": "Ampek Nagari"
+        },
+        {
+            "code": "130614",
+            "name": "Candung"
+        },
+        {
+            "code": "130615",
+            "name": "Kamang Magek"
+        },
+        {
+            "code": "130616",
+            "name": "Malalak"
+        }
+    ],
+    "1307": [
+        {
+            "code": "130701",
+            "name": "Suliki"
+        },
+        {
+            "code": "130702",
+            "name": "Guguak"
+        },
+        {
+            "code": "130703",
+            "name": "Payakumbuh"
+        },
+        {
+            "code": "130704",
+            "name": "Luak"
+        },
+        {
+            "code": "130705",
+            "name": "Harau"
+        },
+        {
+            "code": "130706",
+            "name": "Pangkalan Koto Baru"
+        },
+        {
+            "code": "130707",
+            "name": "Kapur IX"
+        },
+        {
+            "code": "130708",
+            "name": "Gunuang Omeh"
+        },
+        {
+            "code": "130709",
+            "name": "Lareh Sago Halaban"
+        },
+        {
+            "code": "130710",
+            "name": "Situjuah Limo Nagari"
+        },
+        {
+            "code": "130711",
+            "name": "Mungka"
+        },
+        {
+            "code": "130712",
+            "name": "Bukik Barisan"
+        },
+        {
+            "code": "130713",
+            "name": "Akabiluru"
+        }
+    ],
+    "1308": [
+        {
+            "code": "130804",
+            "name": "Bonjol"
+        },
+        {
+            "code": "130805",
+            "name": "Lubuk Sikaping"
+        },
+        {
+            "code": "130807",
+            "name": "Panti"
+        },
+        {
+            "code": "130808",
+            "name": "Mapat Tunggul"
+        },
+        {
+            "code": "130812",
+            "name": "Duo Koto"
+        },
+        {
+            "code": "130813",
+            "name": "Tigo Nagari"
+        },
+        {
+            "code": "130814",
+            "name": "Rao"
+        },
+        {
+            "code": "130815",
+            "name": "Mapat Tunggul Selatan"
+        },
+        {
+            "code": "130816",
+            "name": "Simpang Alahan Mati"
+        },
+        {
+            "code": "130817",
+            "name": "Padang Gelugur"
+        },
+        {
+            "code": "130818",
+            "name": "Rao Utara"
+        },
+        {
+            "code": "130819",
+            "name": "Rao Selatan"
+        }
+    ],
+    "1309": [
+        {
+            "code": "130901",
+            "name": "Pagai Utara"
+        },
+        {
+            "code": "130902",
+            "name": "Sipora Selatan"
+        },
+        {
+            "code": "130903",
+            "name": "Siberut Selatan"
+        },
+        {
+            "code": "130904",
+            "name": "Siberut Utara"
+        },
+        {
+            "code": "130905",
+            "name": "Siberut Barat"
+        },
+        {
+            "code": "130906",
+            "name": "Siberut Barat Daya"
+        },
+        {
+            "code": "130907",
+            "name": "Siberut Tengah"
+        },
+        {
+            "code": "130908",
+            "name": "Sipora Utara"
+        },
+        {
+            "code": "130909",
+            "name": "Sikakap"
+        },
+        {
+            "code": "130910",
+            "name": "Pagai Selatan"
+        }
+    ],
+    "1310": [
+        {
+            "code": "131001",
+            "name": "Koto Baru"
+        },
+        {
+            "code": "131002",
+            "name": "Pulau Punjung"
+        },
+        {
+            "code": "131003",
+            "name": "Sungai Rumbai"
+        },
+        {
+            "code": "131004",
+            "name": "Sitiung"
+        },
+        {
+            "code": "131005",
+            "name": "Sembilan Koto"
+        },
+        {
+            "code": "131006",
+            "name": "Timpeh"
+        },
+        {
+            "code": "131007",
+            "name": "Koto Salak"
+        },
+        {
+            "code": "131008",
+            "name": "Tiumang"
+        },
+        {
+            "code": "131009",
+            "name": "Padang Laweh"
+        },
+        {
+            "code": "131010",
+            "name": "Asam Jujuhan"
+        },
+        {
+            "code": "131011",
+            "name": "Koto Besar"
+        }
+    ],
+    "1311": [
+        {
+            "code": "131101",
+            "name": "Sangir"
+        },
+        {
+            "code": "131102",
+            "name": "Sungai Pagu"
+        },
+        {
+            "code": "131103",
+            "name": "Koto Parik Gadang Diateh"
+        },
+        {
+            "code": "131104",
+            "name": "Sangir Jujuan"
+        },
+        {
+            "code": "131105",
+            "name": "Sangir Batang Hari"
+        },
+        {
+            "code": "131106",
+            "name": "Pauh Duo"
+        },
+        {
+            "code": "131107",
+            "name": "Sangir Balai Janggo"
+        }
+    ],
+    "1312": [
+        {
+            "code": "131201",
+            "name": "Sungai Beremas"
+        },
+        {
+            "code": "131202",
+            "name": "Lembah Melintang"
+        },
+        {
+            "code": "131203",
+            "name": "Pasaman"
+        },
+        {
+            "code": "131204",
+            "name": "Talamau"
+        },
+        {
+            "code": "131205",
+            "name": "Kinali"
+        },
+        {
+            "code": "131206",
+            "name": "Gunung Tuleh"
+        },
+        {
+            "code": "131207",
+            "name": "Ranah Batahan"
+        },
+        {
+            "code": "131208",
+            "name": "Koto Balingka"
+        },
+        {
+            "code": "131209",
+            "name": "Sungai Aur"
+        },
+        {
+            "code": "131210",
+            "name": "Luhak Nan Duo"
+        },
+        {
+            "code": "131211",
+            "name": "Sasak Ranah Pasisie"
+        }
+    ],
+    "1371": [
+        {
+            "code": "137101",
+            "name": "Padang Selatan"
+        },
+        {
+            "code": "137102",
+            "name": "Padang Timur"
+        },
+        {
+            "code": "137103",
+            "name": "Padang Barat"
+        },
+        {
+            "code": "137104",
+            "name": "Padang Utara"
+        },
+        {
+            "code": "137105",
+            "name": "Bungus Teluk Kabung"
+        },
+        {
+            "code": "137106",
+            "name": "Lubuk Begalung"
+        },
+        {
+            "code": "137107",
+            "name": "Lubuk Kilangan"
+        },
+        {
+            "code": "137108",
+            "name": "Pauh"
+        },
+        {
+            "code": "137109",
+            "name": "Kuranji"
+        },
+        {
+            "code": "137110",
+            "name": "Nanggalo"
+        },
+        {
+            "code": "137111",
+            "name": "Koto Tangah"
+        }
+    ],
+    "1372": [
+        {
+            "code": "137201",
+            "name": "Lubuk Sikarah"
+        },
+        {
+            "code": "137202",
+            "name": "Tanjung Harapan"
+        }
+    ],
+    "1373": [
+        {
+            "code": "137301",
+            "name": "Lembah Segar"
+        },
+        {
+            "code": "137302",
+            "name": "Barangin"
+        },
+        {
+            "code": "137303",
+            "name": "Silungkang"
+        },
+        {
+            "code": "137304",
+            "name": "Talawi"
+        }
+    ],
+    "1374": [
+        {
+            "code": "137401",
+            "name": "Padang Panjang Timur"
+        },
+        {
+            "code": "137402",
+            "name": "Padang Panjang Barat"
+        }
+    ],
+    "1375": [
+        {
+            "code": "137501",
+            "name": "Guguak Panjang"
+        },
+        {
+            "code": "137502",
+            "name": "Mandiangin Koto Selayan"
+        },
+        {
+            "code": "137503",
+            "name": "Aur Birugo Tigo Baleh"
+        }
+    ],
+    "1376": [
+        {
+            "code": "137601",
+            "name": "Payakumbuh Barat"
+        },
+        {
+            "code": "137602",
+            "name": "Payakumbuh Utara"
+        },
+        {
+            "code": "137603",
+            "name": "Payakumbuh Timur"
+        },
+        {
+            "code": "137604",
+            "name": "Lamposi Tigo Nagori"
+        },
+        {
+            "code": "137605",
+            "name": "Payakumbuh Selatan"
+        }
+    ],
+    "1377": [
+        {
+            "code": "137701",
+            "name": "Pariaman Tengah"
+        },
+        {
+            "code": "137702",
+            "name": "Pariaman Utara"
+        },
+        {
+            "code": "137703",
+            "name": "Pariaman Selatan"
+        },
+        {
+            "code": "137704",
+            "name": "Pariaman Timur"
+        }
+    ]
+}

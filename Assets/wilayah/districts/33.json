@@ -1,0 +1,2376 @@
+{
+    "3301": [
+        {
+            "code": "330101",
+            "name": "Kedungreja"
+        },
+        {
+            "code": "330102",
+            "name": "Kesugihan"
+        },
+        {
+            "code": "330103",
+            "name": "Adipala"
+        },
+        {
+            "code": "330104",
+            "name": "Binangun"
+        },
+        {
+            "code": "330105",
+            "name": "Nusawungu"
+        },
+        {
+            "code": "330106",
+            "name": "Kroya"
+        },
+        {
+            "code": "330107",
+            "name": "Maos"
+        },
+        {
+            "code": "330108",
+            "name": "Jeruklegi"
+        },
+        {
+            "code": "330109",
+            "name": "Kawunganten"
+        },
+        {
+            "code": "330110",
+            "name": "Gandrungmangu"
+        },
+        {
+            "code": "330111",
+            "name": "Sidareja"
+        },
+        {
+            "code": "330112",
+            "name": "Karangpucung"
+        },
+        {
+            "code": "330113",
+            "name": "Cimanggu"
+        },
+        {
+            "code": "330114",
+            "name": "Majenang"
+        },
+        {
+            "code": "330115",
+            "name": "Wanareja"
+        },
+        {
+            "code": "330116",
+            "name": "Dayeuhluhur"
+        },
+        {
+            "code": "330117",
+            "name": "Sampang"
+        },
+        {
+            "code": "330118",
+            "name": "Cipari"
+        },
+        {
+            "code": "330119",
+            "name": "Patimuan"
+        },
+        {
+            "code": "330120",
+            "name": "Bantarsari"
+        },
+        {
+            "code": "330121",
+            "name": "Cilacap Selatan"
+        },
+        {
+            "code": "330122",
+            "name": "Cilacap Tengah"
+        },
+        {
+            "code": "330123",
+            "name": "Cilacap Utara"
+        },
+        {
+            "code": "330124",
+            "name": "Kampung Laut"
+        }
+    ],
+    "3302": [
+        {
+            "code": "330201",
+            "name": "Lumbir"
+        },
+        {
+            "code": "330202",
+            "name": "Wangon"
+        },
+        {
+            "code": "330203",
+            "name": "Jatilawang"
+        },
+        {
+            "code": "330204",
+            "name": "Rawalo"
+        },
+        {
+            "code": "330205",
+            "name": "Kebasen"
+        },
+        {
+            "code": "330206",
+            "name": "Kemranjen"
+        },
+        {
+            "code": "330207",
+            "name": "Sumpiuh"
+        },
+        {
+            "code": "330208",
+            "name": "Tambak"
+        },
+        {
+            "code": "330209",
+            "name": "Somagede"
+        },
+        {
+            "code": "330210",
+            "name": "Kalibagor"
+        },
+        {
+            "code": "330211",
+            "name": "Banyumas"
+        },
+        {
+            "code": "330212",
+            "name": "Patikraja"
+        },
+        {
+            "code": "330213",
+            "name": "Purwojati"
+        },
+        {
+            "code": "330214",
+            "name": "Ajibarang"
+        },
+        {
+            "code": "330215",
+            "name": "Gumelar"
+        },
+        {
+            "code": "330216",
+            "name": "Pekuncen"
+        },
+        {
+            "code": "330217",
+            "name": "Cilongok"
+        },
+        {
+            "code": "330218",
+            "name": "Karanglewas"
+        },
+        {
+            "code": "330219",
+            "name": "Sokaraja"
+        },
+        {
+            "code": "330220",
+            "name": "Kembaran"
+        },
+        {
+            "code": "330221",
+            "name": "Sumbang"
+        },
+        {
+            "code": "330222",
+            "name": "Baturraden"
+        },
+        {
+            "code": "330223",
+            "name": "Kedungbanteng"
+        },
+        {
+            "code": "330224",
+            "name": "Purwokerto Selatan"
+        },
+        {
+            "code": "330225",
+            "name": "Purwokerto Barat"
+        },
+        {
+            "code": "330226",
+            "name": "Purwokerto Timur"
+        },
+        {
+            "code": "330227",
+            "name": "Purwokerto Utara"
+        }
+    ],
+    "3303": [
+        {
+            "code": "330301",
+            "name": "Kemangkon"
+        },
+        {
+            "code": "330302",
+            "name": "Bukateja"
+        },
+        {
+            "code": "330303",
+            "name": "Kejobong"
+        },
+        {
+            "code": "330304",
+            "name": "Kaligondang"
+        },
+        {
+            "code": "330305",
+            "name": "Purbalingga"
+        },
+        {
+            "code": "330306",
+            "name": "Kalimanah"
+        },
+        {
+            "code": "330307",
+            "name": "Kutasari"
+        },
+        {
+            "code": "330308",
+            "name": "Mrebet"
+        },
+        {
+            "code": "330309",
+            "name": "Bobotsari"
+        },
+        {
+            "code": "330310",
+            "name": "Karangreja"
+        },
+        {
+            "code": "330311",
+            "name": "Karanganyar"
+        },
+        {
+            "code": "330312",
+            "name": "Karangmoncol"
+        },
+        {
+            "code": "330313",
+            "name": "Rembang"
+        },
+        {
+            "code": "330314",
+            "name": "Bojongsari"
+        },
+        {
+            "code": "330315",
+            "name": "Padamara"
+        },
+        {
+            "code": "330316",
+            "name": "Pengadegan"
+        },
+        {
+            "code": "330317",
+            "name": "Karangjambu"
+        },
+        {
+            "code": "330318",
+            "name": "Kertanegara"
+        }
+    ],
+    "3304": [
+        {
+            "code": "330401",
+            "name": "Susukan"
+        },
+        {
+            "code": "330402",
+            "name": "Purworeja Klampok"
+        },
+        {
+            "code": "330403",
+            "name": "Mandiraja"
+        },
+        {
+            "code": "330404",
+            "name": "Purwanegara"
+        },
+        {
+            "code": "330405",
+            "name": "Bawang"
+        },
+        {
+            "code": "330406",
+            "name": "Banjarnegara"
+        },
+        {
+            "code": "330407",
+            "name": "Sigaluh"
+        },
+        {
+            "code": "330408",
+            "name": "Madukara"
+        },
+        {
+            "code": "330409",
+            "name": "Banjarmangu"
+        },
+        {
+            "code": "330410",
+            "name": "Wanadadi"
+        },
+        {
+            "code": "330411",
+            "name": "Rakit"
+        },
+        {
+            "code": "330412",
+            "name": "Punggelan"
+        },
+        {
+            "code": "330413",
+            "name": "Karangkobar"
+        },
+        {
+            "code": "330414",
+            "name": "Pagentan"
+        },
+        {
+            "code": "330415",
+            "name": "Pejawaran"
+        },
+        {
+            "code": "330416",
+            "name": "Batur"
+        },
+        {
+            "code": "330417",
+            "name": "Wanayasa"
+        },
+        {
+            "code": "330418",
+            "name": "Kalibening"
+        },
+        {
+            "code": "330419",
+            "name": "Pandanarum"
+        },
+        {
+            "code": "330420",
+            "name": "Pagedongan"
+        }
+    ],
+    "3305": [
+        {
+            "code": "330501",
+            "name": "Ayah"
+        },
+        {
+            "code": "330502",
+            "name": "Buayan"
+        },
+        {
+            "code": "330503",
+            "name": "Puring"
+        },
+        {
+            "code": "330504",
+            "name": "Petanahan"
+        },
+        {
+            "code": "330505",
+            "name": "Klirong"
+        },
+        {
+            "code": "330506",
+            "name": "Buluspesantren"
+        },
+        {
+            "code": "330507",
+            "name": "Ambal"
+        },
+        {
+            "code": "330508",
+            "name": "Mirit"
+        },
+        {
+            "code": "330509",
+            "name": "Prembun"
+        },
+        {
+            "code": "330510",
+            "name": "Kutowinangun"
+        },
+        {
+            "code": "330511",
+            "name": "Alian"
+        },
+        {
+            "code": "330512",
+            "name": "Kebumen"
+        },
+        {
+            "code": "330513",
+            "name": "Pejagoan"
+        },
+        {
+            "code": "330514",
+            "name": "Sruweng"
+        },
+        {
+            "code": "330515",
+            "name": "Adimulyo"
+        },
+        {
+            "code": "330516",
+            "name": "Kuwarasan"
+        },
+        {
+            "code": "330517",
+            "name": "Rowokele"
+        },
+        {
+            "code": "330518",
+            "name": "Sempor"
+        },
+        {
+            "code": "330519",
+            "name": "Gombong"
+        },
+        {
+            "code": "330520",
+            "name": "Karanganyar"
+        },
+        {
+            "code": "330521",
+            "name": "Karanggayam"
+        },
+        {
+            "code": "330522",
+            "name": "Sadang"
+        },
+        {
+            "code": "330523",
+            "name": "Bonorowo"
+        },
+        {
+            "code": "330524",
+            "name": "Padureso"
+        },
+        {
+            "code": "330525",
+            "name": "Poncowarno"
+        },
+        {
+            "code": "330526",
+            "name": "Karangsambung"
+        }
+    ],
+    "3306": [
+        {
+            "code": "330601",
+            "name": "Grabag"
+        },
+        {
+            "code": "330602",
+            "name": "Ngombol"
+        },
+        {
+            "code": "330603",
+            "name": "Purwodadi"
+        },
+        {
+            "code": "330604",
+            "name": "Bagelen"
+        },
+        {
+            "code": "330605",
+            "name": "Kaligesing"
+        },
+        {
+            "code": "330606",
+            "name": "Purworejo"
+        },
+        {
+            "code": "330607",
+            "name": "Banyuurip"
+        },
+        {
+            "code": "330608",
+            "name": "Bayan"
+        },
+        {
+            "code": "330609",
+            "name": "Kutoarjo"
+        },
+        {
+            "code": "330610",
+            "name": "Butuh"
+        },
+        {
+            "code": "330611",
+            "name": "Pituruh"
+        },
+        {
+            "code": "330612",
+            "name": "Kemiri"
+        },
+        {
+            "code": "330613",
+            "name": "Bruno"
+        },
+        {
+            "code": "330614",
+            "name": "Gebang"
+        },
+        {
+            "code": "330615",
+            "name": "Loano"
+        },
+        {
+            "code": "330616",
+            "name": "Bener"
+        }
+    ],
+    "3307": [
+        {
+            "code": "330701",
+            "name": "Wadaslintang"
+        },
+        {
+            "code": "330702",
+            "name": "Kepil"
+        },
+        {
+            "code": "330703",
+            "name": "Sapuran"
+        },
+        {
+            "code": "330704",
+            "name": "Kaliwiro"
+        },
+        {
+            "code": "330705",
+            "name": "Leksono"
+        },
+        {
+            "code": "330706",
+            "name": "Selomerto"
+        },
+        {
+            "code": "330707",
+            "name": "Kalikajar"
+        },
+        {
+            "code": "330708",
+            "name": "Kertek"
+        },
+        {
+            "code": "330709",
+            "name": "Wonosobo"
+        },
+        {
+            "code": "330710",
+            "name": "Watumalang"
+        },
+        {
+            "code": "330711",
+            "name": "Mojotengah"
+        },
+        {
+            "code": "330712",
+            "name": "Garung"
+        },
+        {
+            "code": "330713",
+            "name": "Kejajar"
+        },
+        {
+            "code": "330714",
+            "name": "Sukoharjo"
+        },
+        {
+            "code": "330715",
+            "name": "Kalibawang"
+        }
+    ],
+    "3308": [
+        {
+            "code": "330801",
+            "name": "Salaman"
+        },
+        {
+            "code": "330802",
+            "name": "Borobudur"
+        },
+        {
+            "code": "330803",
+            "name": "Ngluwar"
+        },
+        {
+            "code": "330804",
+            "name": "Salam"
+        },
+        {
+            "code": "330805",
+            "name": "Srumbung"
+        },
+        {
+            "code": "330806",
+            "name": "Dukun"
+        },
+        {
+            "code": "330807",
+            "name": "Sawangan"
+        },
+        {
+            "code": "330808",
+            "name": "Muntilan"
+        },
+        {
+            "code": "330809",
+            "name": "Mungkid"
+        },
+        {
+            "code": "330810",
+            "name": "Mertoyudan"
+        },
+        {
+            "code": "330811",
+            "name": "Tempuran"
+        },
+        {
+            "code": "330812",
+            "name": "Kajoran"
+        },
+        {
+            "code": "330813",
+            "name": "Kaliangkrik"
+        },
+        {
+            "code": "330814",
+            "name": "Bandongan"
+        },
+        {
+            "code": "330815",
+            "name": "Candimulyo"
+        },
+        {
+            "code": "330816",
+            "name": "Pakis"
+        },
+        {
+            "code": "330817",
+            "name": "Ngablak"
+        },
+        {
+            "code": "330818",
+            "name": "Grabag"
+        },
+        {
+            "code": "330819",
+            "name": "Tegalrejo"
+        },
+        {
+            "code": "330820",
+            "name": "Secang"
+        },
+        {
+            "code": "330821",
+            "name": "Windusari"
+        }
+    ],
+    "3309": [
+        {
+            "code": "330901",
+            "name": "Selo"
+        },
+        {
+            "code": "330902",
+            "name": "Ampel"
+        },
+        {
+            "code": "330903",
+            "name": "Cepogo"
+        },
+        {
+            "code": "330904",
+            "name": "Musuk"
+        },
+        {
+            "code": "330905",
+            "name": "Boyolali"
+        },
+        {
+            "code": "330906",
+            "name": "Mojosongo"
+        },
+        {
+            "code": "330907",
+            "name": "Teras"
+        },
+        {
+            "code": "330908",
+            "name": "Sawit"
+        },
+        {
+            "code": "330909",
+            "name": "Banyudono"
+        },
+        {
+            "code": "330910",
+            "name": "Sambi"
+        },
+        {
+            "code": "330911",
+            "name": "Ngemplak"
+        },
+        {
+            "code": "330912",
+            "name": "Nogosari"
+        },
+        {
+            "code": "330913",
+            "name": "Simo"
+        },
+        {
+            "code": "330914",
+            "name": "Karanggede"
+        },
+        {
+            "code": "330915",
+            "name": "Klego"
+        },
+        {
+            "code": "330916",
+            "name": "Andong"
+        },
+        {
+            "code": "330917",
+            "name": "Kemusu"
+        },
+        {
+            "code": "330918",
+            "name": "Wonosegoro"
+        },
+        {
+            "code": "330919",
+            "name": "Juwangi"
+        },
+        {
+            "code": "330920",
+            "name": "Gladagsari"
+        },
+        {
+            "code": "330921",
+            "name": "Tamansari"
+        },
+        {
+            "code": "330922",
+            "name": "Wonosamodro"
+        }
+    ],
+    "3310": [
+        {
+            "code": "331001",
+            "name": "Prambanan"
+        },
+        {
+            "code": "331002",
+            "name": "Gantiwarno"
+        },
+        {
+            "code": "331003",
+            "name": "Wedi"
+        },
+        {
+            "code": "331004",
+            "name": "Bayat"
+        },
+        {
+            "code": "331005",
+            "name": "Cawas"
+        },
+        {
+            "code": "331006",
+            "name": "Trucuk"
+        },
+        {
+            "code": "331007",
+            "name": "Kebonarum"
+        },
+        {
+            "code": "331008",
+            "name": "Jogonalan"
+        },
+        {
+            "code": "331009",
+            "name": "Manisrenggo"
+        },
+        {
+            "code": "331010",
+            "name": "Karangnongko"
+        },
+        {
+            "code": "331011",
+            "name": "Ceper"
+        },
+        {
+            "code": "331012",
+            "name": "Pedan"
+        },
+        {
+            "code": "331013",
+            "name": "Karangdowo"
+        },
+        {
+            "code": "331014",
+            "name": "Juwiring"
+        },
+        {
+            "code": "331015",
+            "name": "Wonosari"
+        },
+        {
+            "code": "331016",
+            "name": "Delanggu"
+        },
+        {
+            "code": "331017",
+            "name": "Polanharjo"
+        },
+        {
+            "code": "331018",
+            "name": "Karanganom"
+        },
+        {
+            "code": "331019",
+            "name": "Tulung"
+        },
+        {
+            "code": "331020",
+            "name": "Jatinom"
+        },
+        {
+            "code": "331021",
+            "name": "Kemalang"
+        },
+        {
+            "code": "331022",
+            "name": "Ngawen"
+        },
+        {
+            "code": "331023",
+            "name": "Kalikotes"
+        },
+        {
+            "code": "331024",
+            "name": "Klaten Utara"
+        },
+        {
+            "code": "331025",
+            "name": "Klaten Tengah"
+        },
+        {
+            "code": "331026",
+            "name": "Klaten Selatan"
+        }
+    ],
+    "3311": [
+        {
+            "code": "331101",
+            "name": "Weru"
+        },
+        {
+            "code": "331102",
+            "name": "Bulu"
+        },
+        {
+            "code": "331103",
+            "name": "Tawangsari"
+        },
+        {
+            "code": "331104",
+            "name": "Sukoharjo"
+        },
+        {
+            "code": "331105",
+            "name": "Nguter"
+        },
+        {
+            "code": "331106",
+            "name": "Bendosari"
+        },
+        {
+            "code": "331107",
+            "name": "Polokarto"
+        },
+        {
+            "code": "331108",
+            "name": "Mojolaban"
+        },
+        {
+            "code": "331109",
+            "name": "Grogol"
+        },
+        {
+            "code": "331110",
+            "name": "Baki"
+        },
+        {
+            "code": "331111",
+            "name": "Gatak"
+        },
+        {
+            "code": "331112",
+            "name": "Kartasura"
+        }
+    ],
+    "3312": [
+        {
+            "code": "331201",
+            "name": "Pracimantoro"
+        },
+        {
+            "code": "331202",
+            "name": "Giritontro"
+        },
+        {
+            "code": "331203",
+            "name": "Giriwoyo"
+        },
+        {
+            "code": "331204",
+            "name": "Batuwarno"
+        },
+        {
+            "code": "331205",
+            "name": "Tirtomoyo"
+        },
+        {
+            "code": "331206",
+            "name": "Nguntoronadi"
+        },
+        {
+            "code": "331207",
+            "name": "Baturetno"
+        },
+        {
+            "code": "331208",
+            "name": "Eromoko"
+        },
+        {
+            "code": "331209",
+            "name": "Wuryantoro"
+        },
+        {
+            "code": "331210",
+            "name": "Manyaran"
+        },
+        {
+            "code": "331211",
+            "name": "Selogiri"
+        },
+        {
+            "code": "331212",
+            "name": "Wonogiri"
+        },
+        {
+            "code": "331213",
+            "name": "Ngadirojo"
+        },
+        {
+            "code": "331214",
+            "name": "Sidoharjo"
+        },
+        {
+            "code": "331215",
+            "name": "Jatiroto"
+        },
+        {
+            "code": "331216",
+            "name": "Kismantoro"
+        },
+        {
+            "code": "331217",
+            "name": "Purwantoro"
+        },
+        {
+            "code": "331218",
+            "name": "Bulukerto"
+        },
+        {
+            "code": "331219",
+            "name": "Slogohimo"
+        },
+        {
+            "code": "331220",
+            "name": "Jatisrono"
+        },
+        {
+            "code": "331221",
+            "name": "Jatipurno"
+        },
+        {
+            "code": "331222",
+            "name": "Girimarto"
+        },
+        {
+            "code": "331223",
+            "name": "Karangtengah"
+        },
+        {
+            "code": "331224",
+            "name": "Paranggupito"
+        },
+        {
+            "code": "331225",
+            "name": "Puhpelem"
+        }
+    ],
+    "3313": [
+        {
+            "code": "331301",
+            "name": "Jatipuro"
+        },
+        {
+            "code": "331302",
+            "name": "Jatiyoso"
+        },
+        {
+            "code": "331303",
+            "name": "Jumapolo"
+        },
+        {
+            "code": "331304",
+            "name": "Jumantono"
+        },
+        {
+            "code": "331305",
+            "name": "Matesih"
+        },
+        {
+            "code": "331306",
+            "name": "Tawangmangu"
+        },
+        {
+            "code": "331307",
+            "name": "Ngargoyoso"
+        },
+        {
+            "code": "331308",
+            "name": "Karangpandan"
+        },
+        {
+            "code": "331309",
+            "name": "Karanganyar"
+        },
+        {
+            "code": "331310",
+            "name": "Tasikmadu"
+        },
+        {
+            "code": "331311",
+            "name": "Jaten"
+        },
+        {
+            "code": "331312",
+            "name": "Colomadu"
+        },
+        {
+            "code": "331313",
+            "name": "Gondangrejo"
+        },
+        {
+            "code": "331314",
+            "name": "Kebakkramat"
+        },
+        {
+            "code": "331315",
+            "name": "Mojogedang"
+        },
+        {
+            "code": "331316",
+            "name": "Kerjo"
+        },
+        {
+            "code": "331317",
+            "name": "Jenawi"
+        }
+    ],
+    "3314": [
+        {
+            "code": "331401",
+            "name": "Kalijambe"
+        },
+        {
+            "code": "331402",
+            "name": "Plupuh"
+        },
+        {
+            "code": "331403",
+            "name": "Masaran"
+        },
+        {
+            "code": "331404",
+            "name": "Kedawung"
+        },
+        {
+            "code": "331405",
+            "name": "Sambirejo"
+        },
+        {
+            "code": "331406",
+            "name": "Gondang"
+        },
+        {
+            "code": "331407",
+            "name": "Sambungmacan"
+        },
+        {
+            "code": "331408",
+            "name": "Ngrampal"
+        },
+        {
+            "code": "331409",
+            "name": "Karangmalang"
+        },
+        {
+            "code": "331410",
+            "name": "Sragen"
+        },
+        {
+            "code": "331411",
+            "name": "Sidoharjo"
+        },
+        {
+            "code": "331412",
+            "name": "Tanon"
+        },
+        {
+            "code": "331413",
+            "name": "Gemolong"
+        },
+        {
+            "code": "331414",
+            "name": "Miri"
+        },
+        {
+            "code": "331415",
+            "name": "Sumberlawang"
+        },
+        {
+            "code": "331416",
+            "name": "Mondokan"
+        },
+        {
+            "code": "331417",
+            "name": "Sukodono"
+        },
+        {
+            "code": "331418",
+            "name": "Gesi"
+        },
+        {
+            "code": "331419",
+            "name": "Tangen"
+        },
+        {
+            "code": "331420",
+            "name": "Jenar"
+        }
+    ],
+    "3315": [
+        {
+            "code": "331501",
+            "name": "Kedungjati"
+        },
+        {
+            "code": "331502",
+            "name": "Karangrayung"
+        },
+        {
+            "code": "331503",
+            "name": "Penawangan"
+        },
+        {
+            "code": "331504",
+            "name": "Toroh"
+        },
+        {
+            "code": "331505",
+            "name": "Geyer"
+        },
+        {
+            "code": "331506",
+            "name": "Pulokulon"
+        },
+        {
+            "code": "331507",
+            "name": "Kradenan"
+        },
+        {
+            "code": "331508",
+            "name": "Gabus"
+        },
+        {
+            "code": "331509",
+            "name": "Ngaringan"
+        },
+        {
+            "code": "331510",
+            "name": "Wirosari"
+        },
+        {
+            "code": "331511",
+            "name": "Tawangharjo"
+        },
+        {
+            "code": "331512",
+            "name": "Grobogan"
+        },
+        {
+            "code": "331513",
+            "name": "Purwodadi"
+        },
+        {
+            "code": "331514",
+            "name": "Brati"
+        },
+        {
+            "code": "331515",
+            "name": "Klambu"
+        },
+        {
+            "code": "331516",
+            "name": "Godong"
+        },
+        {
+            "code": "331517",
+            "name": "Gubug"
+        },
+        {
+            "code": "331518",
+            "name": "Tegowanu"
+        },
+        {
+            "code": "331519",
+            "name": "Tanggungharjo"
+        }
+    ],
+    "3316": [
+        {
+            "code": "331601",
+            "name": "Jati"
+        },
+        {
+            "code": "331602",
+            "name": "Randublatung"
+        },
+        {
+            "code": "331603",
+            "name": "Kradenan"
+        },
+        {
+            "code": "331604",
+            "name": "Kedungtuban"
+        },
+        {
+            "code": "331605",
+            "name": "Cepu"
+        },
+        {
+            "code": "331606",
+            "name": "Sambong"
+        },
+        {
+            "code": "331607",
+            "name": "Jiken"
+        },
+        {
+            "code": "331608",
+            "name": "Jepon"
+        },
+        {
+            "code": "331609",
+            "name": "Blora"
+        },
+        {
+            "code": "331610",
+            "name": "Tunjungan"
+        },
+        {
+            "code": "331611",
+            "name": "Banjarejo"
+        },
+        {
+            "code": "331612",
+            "name": "Ngawen"
+        },
+        {
+            "code": "331613",
+            "name": "Kunduran"
+        },
+        {
+            "code": "331614",
+            "name": "Todanan"
+        },
+        {
+            "code": "331615",
+            "name": "Bogorejo"
+        },
+        {
+            "code": "331616",
+            "name": "Japah"
+        }
+    ],
+    "3317": [
+        {
+            "code": "331701",
+            "name": "Sumber"
+        },
+        {
+            "code": "331702",
+            "name": "Bulu"
+        },
+        {
+            "code": "331703",
+            "name": "Gunem"
+        },
+        {
+            "code": "331704",
+            "name": "Sale"
+        },
+        {
+            "code": "331705",
+            "name": "Sarang"
+        },
+        {
+            "code": "331706",
+            "name": "Sedan"
+        },
+        {
+            "code": "331707",
+            "name": "Pamotan"
+        },
+        {
+            "code": "331708",
+            "name": "Sulang"
+        },
+        {
+            "code": "331709",
+            "name": "Kaliori"
+        },
+        {
+            "code": "331710",
+            "name": "Rembang"
+        },
+        {
+            "code": "331711",
+            "name": "Pancur"
+        },
+        {
+            "code": "331712",
+            "name": "Kragan"
+        },
+        {
+            "code": "331713",
+            "name": "Sluke"
+        },
+        {
+            "code": "331714",
+            "name": "Lasem"
+        }
+    ],
+    "3318": [
+        {
+            "code": "331801",
+            "name": "Sukolilo"
+        },
+        {
+            "code": "331802",
+            "name": "Kayen"
+        },
+        {
+            "code": "331803",
+            "name": "Tambakromo"
+        },
+        {
+            "code": "331804",
+            "name": "Winong"
+        },
+        {
+            "code": "331805",
+            "name": "Pucakwangi"
+        },
+        {
+            "code": "331806",
+            "name": "Jaken"
+        },
+        {
+            "code": "331807",
+            "name": "Batangan"
+        },
+        {
+            "code": "331808",
+            "name": "Juwana"
+        },
+        {
+            "code": "331809",
+            "name": "Jakenan"
+        },
+        {
+            "code": "331810",
+            "name": "Pati"
+        },
+        {
+            "code": "331811",
+            "name": "Gabus"
+        },
+        {
+            "code": "331812",
+            "name": "Margorejo"
+        },
+        {
+            "code": "331813",
+            "name": "Gembong"
+        },
+        {
+            "code": "331814",
+            "name": "Tlogowungu"
+        },
+        {
+            "code": "331815",
+            "name": "Wedarijaksa"
+        },
+        {
+            "code": "331816",
+            "name": "Margoyoso"
+        },
+        {
+            "code": "331817",
+            "name": "Gunungwungkal"
+        },
+        {
+            "code": "331818",
+            "name": "Cluwak"
+        },
+        {
+            "code": "331819",
+            "name": "Tayu"
+        },
+        {
+            "code": "331820",
+            "name": "Dukuhseti"
+        },
+        {
+            "code": "331821",
+            "name": "Trangkil"
+        }
+    ],
+    "3319": [
+        {
+            "code": "331901",
+            "name": "Kaliwungu"
+        },
+        {
+            "code": "331902",
+            "name": "Kota Kudus"
+        },
+        {
+            "code": "331903",
+            "name": "Jati"
+        },
+        {
+            "code": "331904",
+            "name": "Undaan"
+        },
+        {
+            "code": "331905",
+            "name": "Mejobo"
+        },
+        {
+            "code": "331906",
+            "name": "Jekulo"
+        },
+        {
+            "code": "331907",
+            "name": "Bae"
+        },
+        {
+            "code": "331908",
+            "name": "Gebog"
+        },
+        {
+            "code": "331909",
+            "name": "Dawe"
+        }
+    ],
+    "3320": [
+        {
+            "code": "332001",
+            "name": "Kedung"
+        },
+        {
+            "code": "332002",
+            "name": "Pecangaan"
+        },
+        {
+            "code": "332003",
+            "name": "Welahan"
+        },
+        {
+            "code": "332004",
+            "name": "Mayong"
+        },
+        {
+            "code": "332005",
+            "name": "Batealit"
+        },
+        {
+            "code": "332006",
+            "name": "Jepara"
+        },
+        {
+            "code": "332007",
+            "name": "Mlonggo"
+        },
+        {
+            "code": "332008",
+            "name": "Bangsri"
+        },
+        {
+            "code": "332009",
+            "name": "Keling"
+        },
+        {
+            "code": "332010",
+            "name": "Karimunjawa"
+        },
+        {
+            "code": "332011",
+            "name": "Tahunan"
+        },
+        {
+            "code": "332012",
+            "name": "Nalumsari"
+        },
+        {
+            "code": "332013",
+            "name": "Kalinyamatan"
+        },
+        {
+            "code": "332014",
+            "name": "Kembang"
+        },
+        {
+            "code": "332015",
+            "name": "Pakis Aji"
+        },
+        {
+            "code": "332016",
+            "name": "Donorojo"
+        }
+    ],
+    "3321": [
+        {
+            "code": "332101",
+            "name": "Mranggen"
+        },
+        {
+            "code": "332102",
+            "name": "Karangawen"
+        },
+        {
+            "code": "332103",
+            "name": "Guntur"
+        },
+        {
+            "code": "332104",
+            "name": "Sayung"
+        },
+        {
+            "code": "332105",
+            "name": "Karangtengah"
+        },
+        {
+            "code": "332106",
+            "name": "Wonosalam"
+        },
+        {
+            "code": "332107",
+            "name": "Dempet"
+        },
+        {
+            "code": "332108",
+            "name": "Gajah"
+        },
+        {
+            "code": "332109",
+            "name": "Karanganyar"
+        },
+        {
+            "code": "332110",
+            "name": "Mijen"
+        },
+        {
+            "code": "332111",
+            "name": "Demak"
+        },
+        {
+            "code": "332112",
+            "name": "Bonang"
+        },
+        {
+            "code": "332113",
+            "name": "Wedung"
+        },
+        {
+            "code": "332114",
+            "name": "Kebonagung"
+        }
+    ],
+    "3322": [
+        {
+            "code": "332201",
+            "name": "Getasan"
+        },
+        {
+            "code": "332202",
+            "name": "Tengaran"
+        },
+        {
+            "code": "332203",
+            "name": "Susukan"
+        },
+        {
+            "code": "332204",
+            "name": "Suruh"
+        },
+        {
+            "code": "332205",
+            "name": "Pabelan"
+        },
+        {
+            "code": "332206",
+            "name": "Tuntang"
+        },
+        {
+            "code": "332207",
+            "name": "Banyubiru"
+        },
+        {
+            "code": "332208",
+            "name": "Jambu"
+        },
+        {
+            "code": "332209",
+            "name": "Sumowono"
+        },
+        {
+            "code": "332210",
+            "name": "Ambarawa"
+        },
+        {
+            "code": "332211",
+            "name": "Bawen"
+        },
+        {
+            "code": "332212",
+            "name": "Bringin"
+        },
+        {
+            "code": "332213",
+            "name": "Bergas"
+        },
+        {
+            "code": "332215",
+            "name": "Pringapus"
+        },
+        {
+            "code": "332216",
+            "name": "Bancak"
+        },
+        {
+            "code": "332217",
+            "name": "Kaliwungu"
+        },
+        {
+            "code": "332218",
+            "name": "Ungaran Barat"
+        },
+        {
+            "code": "332219",
+            "name": "Ungaran Timur"
+        },
+        {
+            "code": "332220",
+            "name": "Bandungan"
+        }
+    ],
+    "3323": [
+        {
+            "code": "332301",
+            "name": "Bulu"
+        },
+        {
+            "code": "332302",
+            "name": "Tembarak"
+        },
+        {
+            "code": "332303",
+            "name": "Temanggung"
+        },
+        {
+            "code": "332304",
+            "name": "Pringsurat"
+        },
+        {
+            "code": "332305",
+            "name": "Kaloran"
+        },
+        {
+            "code": "332306",
+            "name": "Kandangan"
+        },
+        {
+            "code": "332307",
+            "name": "Kedu"
+        },
+        {
+            "code": "332308",
+            "name": "Parakan"
+        },
+        {
+            "code": "332309",
+            "name": "Ngadirejo"
+        },
+        {
+            "code": "332310",
+            "name": "Jumo"
+        },
+        {
+            "code": "332311",
+            "name": "Tretep"
+        },
+        {
+            "code": "332312",
+            "name": "Candiroto"
+        },
+        {
+            "code": "332313",
+            "name": "Kranggan"
+        },
+        {
+            "code": "332314",
+            "name": "Tlogomulyo"
+        },
+        {
+            "code": "332315",
+            "name": "Selopampang"
+        },
+        {
+            "code": "332316",
+            "name": "Bansari"
+        },
+        {
+            "code": "332317",
+            "name": "Kledung"
+        },
+        {
+            "code": "332318",
+            "name": "Bejen"
+        },
+        {
+            "code": "332319",
+            "name": "Wonoboyo"
+        },
+        {
+            "code": "332320",
+            "name": "Gemawang"
+        }
+    ],
+    "3324": [
+        {
+            "code": "332401",
+            "name": "Plantungan"
+        },
+        {
+            "code": "332402",
+            "name": "Pageruyung"
+        },
+        {
+            "code": "332403",
+            "name": "Sukorejo"
+        },
+        {
+            "code": "332404",
+            "name": "Patean"
+        },
+        {
+            "code": "332405",
+            "name": "Singorojo"
+        },
+        {
+            "code": "332406",
+            "name": "Limbangan"
+        },
+        {
+            "code": "332407",
+            "name": "Boja"
+        },
+        {
+            "code": "332408",
+            "name": "Kaliwungu"
+        },
+        {
+            "code": "332409",
+            "name": "Brangsong"
+        },
+        {
+            "code": "332410",
+            "name": "Pegandon"
+        },
+        {
+            "code": "332411",
+            "name": "Gemuh"
+        },
+        {
+            "code": "332412",
+            "name": "Weleri"
+        },
+        {
+            "code": "332413",
+            "name": "Cepiring"
+        },
+        {
+            "code": "332414",
+            "name": "Patebon"
+        },
+        {
+            "code": "332415",
+            "name": "Kendal"
+        },
+        {
+            "code": "332416",
+            "name": "Rowosari"
+        },
+        {
+            "code": "332417",
+            "name": "Kangkung"
+        },
+        {
+            "code": "332418",
+            "name": "Ringinarum"
+        },
+        {
+            "code": "332419",
+            "name": "Ngampel"
+        },
+        {
+            "code": "332420",
+            "name": "Kaliwungu Selatan"
+        }
+    ],
+    "3325": [
+        {
+            "code": "332501",
+            "name": "Wonotunggal"
+        },
+        {
+            "code": "332502",
+            "name": "Bandar"
+        },
+        {
+            "code": "332503",
+            "name": "Blado"
+        },
+        {
+            "code": "332504",
+            "name": "Reban"
+        },
+        {
+            "code": "332505",
+            "name": "Bawang"
+        },
+        {
+            "code": "332506",
+            "name": "Tersono"
+        },
+        {
+            "code": "332507",
+            "name": "Gringsing"
+        },
+        {
+            "code": "332508",
+            "name": "Limpung"
+        },
+        {
+            "code": "332509",
+            "name": "Subah"
+        },
+        {
+            "code": "332510",
+            "name": "Tulis"
+        },
+        {
+            "code": "332511",
+            "name": "Batang"
+        },
+        {
+            "code": "332512",
+            "name": "Warungasem"
+        },
+        {
+            "code": "332513",
+            "name": "Kandeman"
+        },
+        {
+            "code": "332514",
+            "name": "Pecalungan"
+        },
+        {
+            "code": "332515",
+            "name": "Banyuputih"
+        }
+    ],
+    "3326": [
+        {
+            "code": "332601",
+            "name": "Kandangserang"
+        },
+        {
+            "code": "332602",
+            "name": "Paninggaran"
+        },
+        {
+            "code": "332603",
+            "name": "Lebakbarang"
+        },
+        {
+            "code": "332604",
+            "name": "Petungkriyono"
+        },
+        {
+            "code": "332605",
+            "name": "Talun"
+        },
+        {
+            "code": "332606",
+            "name": "Doro"
+        },
+        {
+            "code": "332607",
+            "name": "Karanganyar"
+        },
+        {
+            "code": "332608",
+            "name": "Kajen"
+        },
+        {
+            "code": "332609",
+            "name": "Kesesi"
+        },
+        {
+            "code": "332610",
+            "name": "Sragi"
+        },
+        {
+            "code": "332611",
+            "name": "Bojong"
+        },
+        {
+            "code": "332612",
+            "name": "Wonopringgo"
+        },
+        {
+            "code": "332613",
+            "name": "Kedungwuni"
+        },
+        {
+            "code": "332614",
+            "name": "Buaran"
+        },
+        {
+            "code": "332615",
+            "name": "Tirto"
+        },
+        {
+            "code": "332616",
+            "name": "Wiradesa"
+        },
+        {
+            "code": "332617",
+            "name": "Siwalan"
+        },
+        {
+            "code": "332618",
+            "name": "Karangdadap"
+        },
+        {
+            "code": "332619",
+            "name": "Wonokerto"
+        }
+    ],
+    "3327": [
+        {
+            "code": "332701",
+            "name": "Moga"
+        },
+        {
+            "code": "332702",
+            "name": "Pulosari"
+        },
+        {
+            "code": "332703",
+            "name": "Belik"
+        },
+        {
+            "code": "332704",
+            "name": "Watukumpul"
+        },
+        {
+            "code": "332705",
+            "name": "Bodeh"
+        },
+        {
+            "code": "332706",
+            "name": "Bantarbolang"
+        },
+        {
+            "code": "332707",
+            "name": "Randudongkal"
+        },
+        {
+            "code": "332708",
+            "name": "Pemalang"
+        },
+        {
+            "code": "332709",
+            "name": "Taman"
+        },
+        {
+            "code": "332710",
+            "name": "Petarukan"
+        },
+        {
+            "code": "332711",
+            "name": "Ampelgading"
+        },
+        {
+            "code": "332712",
+            "name": "Comal"
+        },
+        {
+            "code": "332713",
+            "name": "Ulujami"
+        },
+        {
+            "code": "332714",
+            "name": "Warungpring"
+        }
+    ],
+    "3328": [
+        {
+            "code": "332801",
+            "name": "Margasari"
+        },
+        {
+            "code": "332802",
+            "name": "Bumijawa"
+        },
+        {
+            "code": "332803",
+            "name": "Bojong"
+        },
+        {
+            "code": "332804",
+            "name": "Balapulang"
+        },
+        {
+            "code": "332805",
+            "name": "Pagerbarang"
+        },
+        {
+            "code": "332806",
+            "name": "Lebaksiu"
+        },
+        {
+            "code": "332807",
+            "name": "Jatinegara"
+        },
+        {
+            "code": "332808",
+            "name": "Kedungbanteng"
+        },
+        {
+            "code": "332809",
+            "name": "Pangkah"
+        },
+        {
+            "code": "332810",
+            "name": "Slawi"
+        },
+        {
+            "code": "332811",
+            "name": "Adiwerna"
+        },
+        {
+            "code": "332812",
+            "name": "Talang"
+        },
+        {
+            "code": "332813",
+            "name": "Dukuhturi"
+        },
+        {
+            "code": "332814",
+            "name": "Tarub"
+        },
+        {
+            "code": "332815",
+            "name": "Kramat"
+        },
+        {
+            "code": "332816",
+            "name": "Suradadi"
+        },
+        {
+            "code": "332817",
+            "name": "Warureja"
+        },
+        {
+            "code": "332818",
+            "name": "Dukuhwaru"
+        }
+    ],
+    "3329": [
+        {
+            "code": "332901",
+            "name": "Salem"
+        },
+        {
+            "code": "332902",
+            "name": "Bantarkawung"
+        },
+        {
+            "code": "332903",
+            "name": "Bumiayu"
+        },
+        {
+            "code": "332904",
+            "name": "Paguyangan"
+        },
+        {
+            "code": "332905",
+            "name": "Sirampog"
+        },
+        {
+            "code": "332906",
+            "name": "Tonjong"
+        },
+        {
+            "code": "332907",
+            "name": "Jatibarang"
+        },
+        {
+            "code": "332908",
+            "name": "Wanasari"
+        },
+        {
+            "code": "332909",
+            "name": "Brebes"
+        },
+        {
+            "code": "332910",
+            "name": "Songgom"
+        },
+        {
+            "code": "332911",
+            "name": "Kersana"
+        },
+        {
+            "code": "332912",
+            "name": "Losari"
+        },
+        {
+            "code": "332913",
+            "name": "Tanjung"
+        },
+        {
+            "code": "332914",
+            "name": "Bulakamba"
+        },
+        {
+            "code": "332915",
+            "name": "Larangan"
+        },
+        {
+            "code": "332916",
+            "name": "Ketanggungan"
+        },
+        {
+            "code": "332917",
+            "name": "Banjarharjo"
+        }
+    ],
+    "3371": [
+        {
+            "code": "337101",
+            "name": "Magelang Selatan"
+        },
+        {
+            "code": "337102",
+            "name": "Magelang Utara"
+        },
+        {
+            "code": "337103",
+            "name": "Magelang Tengah"
+        }
+    ],
+    "3372": [
+        {
+            "code": "337201",
+            "name": "Laweyan"
+        },
+        {
+            "code": "337202",
+            "name": "Serengan"
+        },
+        {
+            "code": "337203",
+            "name": "Pasar Kliwon"
+        },
+        {
+            "code": "337204",
+            "name": "Jebres"
+        },
+        {
+            "code": "337205",
+            "name": "Banjarsari"
+        }
+    ],
+    "3373": [
+        {
+            "code": "337301",
+            "name": "Sidorejo"
+        },
+        {
+            "code": "337302",
+            "name": "Tingkir"
+        },
+        {
+            "code": "337303",
+            "name": "Argomulyo"
+        },
+        {
+            "code": "337304",
+            "name": "Sidomukti"
+        }
+    ],
+    "3374": [
+        {
+            "code": "337401",
+            "name": "Semarang Tengah"
+        },
+        {
+            "code": "337402",
+            "name": "Semarang Utara"
+        },
+        {
+            "code": "337403",
+            "name": "Semarang Timur"
+        },
+        {
+            "code": "337404",
+            "name": "Gayamsari"
+        },
+        {
+            "code": "337405",
+            "name": "Genuk"
+        },
+        {
+            "code": "337406",
+            "name": "Pedurungan"
+        },
+        {
+            "code": "337407",
+            "name": "Semarang Selatan"
+        },
+        {
+            "code": "337408",
+            "name": "Candisari"
+        },
+        {
+            "code": "337409",
+            "name": "Gajahmungkur"
+        },
+        {
+            "code": "337410",
+            "name": "Tembalang"
+        },
+        {
+            "code": "337411",
+            "name": "Banyumanik"
+        },
+        {
+            "code": "337412",
+            "name": "Gunungpati"
+        },
+        {
+            "code": "337413",
+            "name": "Semarang Barat"
+        },
+        {
+            "code": "337414",
+            "name": "Mijen"
+        },
+        {
+            "code": "337415",
+            "name": "Ngaliyan"
+        },
+        {
+            "code": "337416",
+            "name": "Tugu"
+        }
+    ],
+    "3375": [
+        {
+            "code": "337501",
+            "name": "Pekalongan Barat"
+        },
+        {
+            "code": "337502",
+            "name": "Pekalongan Timur"
+        },
+        {
+            "code": "337503",
+            "name": "Pekalongan Utara"
+        },
+        {
+            "code": "337504",
+            "name": "Pekalongan Selatan"
+        }
+    ],
+    "3376": [
+        {
+            "code": "337601",
+            "name": "Tegal Barat"
+        },
+        {
+            "code": "337602",
+            "name": "Tegal Timur"
+        },
+        {
+            "code": "337603",
+            "name": "Tegal Selatan"
+        },
+        {
+            "code": "337604",
+            "name": "Margadana"
+        }
+    ]
+}

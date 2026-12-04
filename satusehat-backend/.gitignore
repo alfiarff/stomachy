@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Local environment secrets (NEVER commit)
+.env
+.env.local
+.env.*.local
+
+# Firebase Admin Service Account keys (NEVER commit)
+serviceAccountKey.json
+*firebase-adminsdk*.json
+*.pem
+
+# Logs & OS files
+*.log
+.DS_Store

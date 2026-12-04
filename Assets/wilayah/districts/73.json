@@ -1,0 +1,1302 @@
+{
+    "7301": [
+        {
+            "code": "730101",
+            "name": "Benteng"
+        },
+        {
+            "code": "730102",
+            "name": "Bontoharu"
+        },
+        {
+            "code": "730103",
+            "name": "Bontomatene"
+        },
+        {
+            "code": "730104",
+            "name": "Bontomanai"
+        },
+        {
+            "code": "730105",
+            "name": "Bontosikuyu"
+        },
+        {
+            "code": "730106",
+            "name": "Pasimasunggu"
+        },
+        {
+            "code": "730107",
+            "name": "Pasimarannu"
+        },
+        {
+            "code": "730108",
+            "name": "Taka Bonerate"
+        },
+        {
+            "code": "730109",
+            "name": "Pasilambena"
+        },
+        {
+            "code": "730110",
+            "name": "Pasimasunggu Timur"
+        },
+        {
+            "code": "730111",
+            "name": "Buki"
+        }
+    ],
+    "7302": [
+        {
+            "code": "730201",
+            "name": "Gantarang"
+        },
+        {
+            "code": "730202",
+            "name": "Ujung Bulu"
+        },
+        {
+            "code": "730203",
+            "name": "Bonto Bahari"
+        },
+        {
+            "code": "730204",
+            "name": "Bonto Tiro"
+        },
+        {
+            "code": "730205",
+            "name": "Herlang"
+        },
+        {
+            "code": "730206",
+            "name": "Kajang"
+        },
+        {
+            "code": "730207",
+            "name": "Bulukumpa"
+        },
+        {
+            "code": "730208",
+            "name": "Kindang"
+        },
+        {
+            "code": "730209",
+            "name": "Ujungloe"
+        },
+        {
+            "code": "730210",
+            "name": "Rilauale"
+        }
+    ],
+    "7303": [
+        {
+            "code": "730301",
+            "name": "Bissappu"
+        },
+        {
+            "code": "730302",
+            "name": "Bantaeng"
+        },
+        {
+            "code": "730303",
+            "name": "Eremerasa"
+        },
+        {
+            "code": "730304",
+            "name": "Tompo Bulu"
+        },
+        {
+            "code": "730305",
+            "name": "Pajukukang"
+        },
+        {
+            "code": "730306",
+            "name": "Uluere"
+        },
+        {
+            "code": "730307",
+            "name": "Gantarang Keke"
+        },
+        {
+            "code": "730308",
+            "name": "Sinoa"
+        }
+    ],
+    "7304": [
+        {
+            "code": "730401",
+            "name": "Bangkala"
+        },
+        {
+            "code": "730402",
+            "name": "Tamalatea"
+        },
+        {
+            "code": "730403",
+            "name": "Binamu"
+        },
+        {
+            "code": "730404",
+            "name": "Batang"
+        },
+        {
+            "code": "730405",
+            "name": "Kelara"
+        },
+        {
+            "code": "730406",
+            "name": "Bangkala Barat"
+        },
+        {
+            "code": "730407",
+            "name": "Bontoramba"
+        },
+        {
+            "code": "730408",
+            "name": "Turatea"
+        },
+        {
+            "code": "730409",
+            "name": "Arungkeke"
+        },
+        {
+            "code": "730410",
+            "name": "Rumbia"
+        },
+        {
+            "code": "730411",
+            "name": "Tarowang"
+        }
+    ],
+    "7305": [
+        {
+            "code": "730501",
+            "name": "Mappakasunggu"
+        },
+        {
+            "code": "730502",
+            "name": "Mangarabombang"
+        },
+        {
+            "code": "730503",
+            "name": "Polongbangkeng Selatan"
+        },
+        {
+            "code": "730504",
+            "name": "Polongbangkeng Utara"
+        },
+        {
+            "code": "730505",
+            "name": "Galesong Selatan"
+        },
+        {
+            "code": "730506",
+            "name": "Galesong Utara"
+        },
+        {
+            "code": "730507",
+            "name": "Pattallassang"
+        },
+        {
+            "code": "730508",
+            "name": "Sanrobone"
+        },
+        {
+            "code": "730509",
+            "name": "Galesong"
+        },
+        {
+            "code": "730510",
+            "name": "Kepulauan Tanakeke"
+        },
+        {
+            "code": "730511",
+            "name": "Polongbangkeng Timur"
+        },
+        {
+            "code": "730512",
+            "name": "Laikang"
+        }
+    ],
+    "7306": [
+        {
+            "code": "730601",
+            "name": "Bontonompo"
+        },
+        {
+            "code": "730602",
+            "name": "Bajeng"
+        },
+        {
+            "code": "730603",
+            "name": "Tompobulu"
+        },
+        {
+            "code": "730604",
+            "name": "Tinggimoncong"
+        },
+        {
+            "code": "730605",
+            "name": "Parangloe"
+        },
+        {
+            "code": "730606",
+            "name": "Bontomarannu"
+        },
+        {
+            "code": "730607",
+            "name": "Pallangga"
+        },
+        {
+            "code": "730608",
+            "name": "Somba Opu"
+        },
+        {
+            "code": "730609",
+            "name": "Bungaya"
+        },
+        {
+            "code": "730610",
+            "name": "Tombolopao"
+        },
+        {
+            "code": "730611",
+            "name": "Biringbulu"
+        },
+        {
+            "code": "730612",
+            "name": "Barombong"
+        },
+        {
+            "code": "730613",
+            "name": "Pattallasang"
+        },
+        {
+            "code": "730614",
+            "name": "Manuju"
+        },
+        {
+            "code": "730615",
+            "name": "Bontolempangang"
+        },
+        {
+            "code": "730616",
+            "name": "Bontonompo Selatan"
+        },
+        {
+            "code": "730617",
+            "name": "Parigi"
+        },
+        {
+            "code": "730618",
+            "name": "Bajeng Barat"
+        }
+    ],
+    "7307": [
+        {
+            "code": "730701",
+            "name": "Sinjai Barat"
+        },
+        {
+            "code": "730702",
+            "name": "Sinjai Selatan"
+        },
+        {
+            "code": "730703",
+            "name": "Sinjai Timur"
+        },
+        {
+            "code": "730704",
+            "name": "Sinjai Tengah"
+        },
+        {
+            "code": "730705",
+            "name": "Sinjai Utara"
+        },
+        {
+            "code": "730706",
+            "name": "Bulupoddo"
+        },
+        {
+            "code": "730707",
+            "name": "Sinjai Borong"
+        },
+        {
+            "code": "730708",
+            "name": "Tellu Limpoe"
+        },
+        {
+            "code": "730709",
+            "name": "Pulau Sembilan"
+        }
+    ],
+    "7308": [
+        {
+            "code": "730801",
+            "name": "Bontocani"
+        },
+        {
+            "code": "730802",
+            "name": "Kahu"
+        },
+        {
+            "code": "730803",
+            "name": "Kajuara"
+        },
+        {
+            "code": "730804",
+            "name": "Salomekko"
+        },
+        {
+            "code": "730805",
+            "name": "Tonra"
+        },
+        {
+            "code": "730806",
+            "name": "Libureng"
+        },
+        {
+            "code": "730807",
+            "name": "Mare"
+        },
+        {
+            "code": "730808",
+            "name": "Sibulue"
+        },
+        {
+            "code": "730809",
+            "name": "Barebbo"
+        },
+        {
+            "code": "730810",
+            "name": "Cina"
+        },
+        {
+            "code": "730811",
+            "name": "Ponre"
+        },
+        {
+            "code": "730812",
+            "name": "Lappariaja"
+        },
+        {
+            "code": "730813",
+            "name": "Lamuru"
+        },
+        {
+            "code": "730814",
+            "name": "Ulaweng"
+        },
+        {
+            "code": "730815",
+            "name": "Palakka"
+        },
+        {
+            "code": "730816",
+            "name": "Awangpone"
+        },
+        {
+            "code": "730817",
+            "name": "Tellu Siattinge"
+        },
+        {
+            "code": "730818",
+            "name": "Ajangale"
+        },
+        {
+            "code": "730819",
+            "name": "Dua Boccoe"
+        },
+        {
+            "code": "730820",
+            "name": "Cenrana"
+        },
+        {
+            "code": "730821",
+            "name": "Tanete Riattang"
+        },
+        {
+            "code": "730822",
+            "name": "Tanete Riattang Barat"
+        },
+        {
+            "code": "730823",
+            "name": "Tanete Riattang Timur"
+        },
+        {
+            "code": "730824",
+            "name": "Amali"
+        },
+        {
+            "code": "730825",
+            "name": "Tellulimpoe"
+        },
+        {
+            "code": "730826",
+            "name": "Bengo"
+        },
+        {
+            "code": "730827",
+            "name": "Patimpeng"
+        }
+    ],
+    "7309": [
+        {
+            "code": "730901",
+            "name": "Mandai"
+        },
+        {
+            "code": "730902",
+            "name": "Camba"
+        },
+        {
+            "code": "730903",
+            "name": "Bantimurung"
+        },
+        {
+            "code": "730904",
+            "name": "Maros Baru"
+        },
+        {
+            "code": "730905",
+            "name": "Bontoa"
+        },
+        {
+            "code": "730906",
+            "name": "Malllawa"
+        },
+        {
+            "code": "730907",
+            "name": "Tanralili"
+        },
+        {
+            "code": "730908",
+            "name": "Marusu"
+        },
+        {
+            "code": "730909",
+            "name": "Simbang"
+        },
+        {
+            "code": "730910",
+            "name": "Cenrana"
+        },
+        {
+            "code": "730911",
+            "name": "Tompobulu"
+        },
+        {
+            "code": "730912",
+            "name": "Lau"
+        },
+        {
+            "code": "730913",
+            "name": "Moncongloe"
+        },
+        {
+            "code": "730914",
+            "name": "Turikale"
+        }
+    ],
+    "7310": [
+        {
+            "code": "731001",
+            "name": "Liukang Tangaya"
+        },
+        {
+            "code": "731002",
+            "name": "Liukang Kalmas"
+        },
+        {
+            "code": "731003",
+            "name": "Liukang Tupabbiring"
+        },
+        {
+            "code": "731004",
+            "name": "Pangkajene"
+        },
+        {
+            "code": "731005",
+            "name": "Balocci"
+        },
+        {
+            "code": "731006",
+            "name": "Bungoro"
+        },
+        {
+            "code": "731007",
+            "name": "Labakkang"
+        },
+        {
+            "code": "731008",
+            "name": "Marang"
+        },
+        {
+            "code": "731009",
+            "name": "Segeri"
+        },
+        {
+            "code": "731010",
+            "name": "Minasate'ne"
+        },
+        {
+            "code": "731011",
+            "name": "Mandalle"
+        },
+        {
+            "code": "731012",
+            "name": "Tondong Tallasa"
+        },
+        {
+            "code": "731013",
+            "name": "Liukang Tupabbiring Utara"
+        }
+    ],
+    "7311": [
+        {
+            "code": "731101",
+            "name": "Tanete Riaja"
+        },
+        {
+            "code": "731102",
+            "name": "Tanete Rilau"
+        },
+        {
+            "code": "731103",
+            "name": "Barru"
+        },
+        {
+            "code": "731104",
+            "name": "Soppeng Riaja"
+        },
+        {
+            "code": "731105",
+            "name": "Mallusetasi"
+        },
+        {
+            "code": "731106",
+            "name": "Pujananting"
+        },
+        {
+            "code": "731107",
+            "name": "Balusu"
+        }
+    ],
+    "7312": [
+        {
+            "code": "731201",
+            "name": "Marioriwawo"
+        },
+        {
+            "code": "731202",
+            "name": "Liliriaja"
+        },
+        {
+            "code": "731203",
+            "name": "Lilirilau"
+        },
+        {
+            "code": "731204",
+            "name": "Lalabata"
+        },
+        {
+            "code": "731205",
+            "name": "Marioriawa"
+        },
+        {
+            "code": "731206",
+            "name": "Donri-Donri"
+        },
+        {
+            "code": "731207",
+            "name": "Ganra"
+        },
+        {
+            "code": "731208",
+            "name": "Citta"
+        }
+    ],
+    "7313": [
+        {
+            "code": "731301",
+            "name": "Sabangparu"
+        },
+        {
+            "code": "731302",
+            "name": "Pammana"
+        },
+        {
+            "code": "731303",
+            "name": "Takkalalla"
+        },
+        {
+            "code": "731304",
+            "name": "Sajoanging"
+        },
+        {
+            "code": "731305",
+            "name": "Majauleng"
+        },
+        {
+            "code": "731306",
+            "name": "Tempe"
+        },
+        {
+            "code": "731307",
+            "name": "Belawa"
+        },
+        {
+            "code": "731308",
+            "name": "Tanasitolo"
+        },
+        {
+            "code": "731309",
+            "name": "Maniangpajo"
+        },
+        {
+            "code": "731310",
+            "name": "Pitumpanua"
+        },
+        {
+            "code": "731311",
+            "name": "Bola"
+        },
+        {
+            "code": "731312",
+            "name": "Penrang"
+        },
+        {
+            "code": "731313",
+            "name": "Gilireng"
+        },
+        {
+            "code": "731314",
+            "name": "Keera"
+        }
+    ],
+    "7314": [
+        {
+            "code": "731401",
+            "name": "Panca Lautang"
+        },
+        {
+            "code": "731402",
+            "name": "Tellu Limpoe"
+        },
+        {
+            "code": "731403",
+            "name": "Watang Pulu"
+        },
+        {
+            "code": "731404",
+            "name": "Baranti"
+        },
+        {
+            "code": "731405",
+            "name": "Panca Rijang"
+        },
+        {
+            "code": "731406",
+            "name": "Kulo"
+        },
+        {
+            "code": "731407",
+            "name": "Maritengngae"
+        },
+        {
+            "code": "731408",
+            "name": "Watang Sidenreng"
+        },
+        {
+            "code": "731409",
+            "name": "Dua Pitue"
+        },
+        {
+            "code": "731410",
+            "name": "Pitu Riawa"
+        },
+        {
+            "code": "731411",
+            "name": "Pitu Riase"
+        }
+    ],
+    "7315": [
+        {
+            "code": "731501",
+            "name": "Mattiro Sompe"
+        },
+        {
+            "code": "731502",
+            "name": "Suppa"
+        },
+        {
+            "code": "731503",
+            "name": "Mattiro Bulu"
+        },
+        {
+            "code": "731504",
+            "name": "Watang Sawitto"
+        },
+        {
+            "code": "731505",
+            "name": "Patampanua"
+        },
+        {
+            "code": "731506",
+            "name": "Duampanua"
+        },
+        {
+            "code": "731507",
+            "name": "Lembang"
+        },
+        {
+            "code": "731508",
+            "name": "Cempa"
+        },
+        {
+            "code": "731509",
+            "name": "Tiroang"
+        },
+        {
+            "code": "731510",
+            "name": "Lanrisang"
+        },
+        {
+            "code": "731511",
+            "name": "Paleteang"
+        },
+        {
+            "code": "731512",
+            "name": "Batulappa"
+        }
+    ],
+    "7316": [
+        {
+            "code": "731601",
+            "name": "Maiwa"
+        },
+        {
+            "code": "731602",
+            "name": "Enrekang"
+        },
+        {
+            "code": "731603",
+            "name": "Baraka"
+        },
+        {
+            "code": "731604",
+            "name": "Anggeraja"
+        },
+        {
+            "code": "731605",
+            "name": "Alla"
+        },
+        {
+            "code": "731606",
+            "name": "Bungin"
+        },
+        {
+            "code": "731607",
+            "name": "Cendana"
+        },
+        {
+            "code": "731608",
+            "name": "Curio"
+        },
+        {
+            "code": "731609",
+            "name": "Malua"
+        },
+        {
+            "code": "731610",
+            "name": "Buntu Batu"
+        },
+        {
+            "code": "731611",
+            "name": "Masalle"
+        },
+        {
+            "code": "731612",
+            "name": "Baroko"
+        }
+    ],
+    "7317": [
+        {
+            "code": "731701",
+            "name": "Basse Sangtempe"
+        },
+        {
+            "code": "731702",
+            "name": "Larompong"
+        },
+        {
+            "code": "731703",
+            "name": "Suli"
+        },
+        {
+            "code": "731704",
+            "name": "Bajo"
+        },
+        {
+            "code": "731705",
+            "name": "Bua Ponrang"
+        },
+        {
+            "code": "731706",
+            "name": "Walenrang"
+        },
+        {
+            "code": "731707",
+            "name": "Belopa"
+        },
+        {
+            "code": "731708",
+            "name": "Bua"
+        },
+        {
+            "code": "731709",
+            "name": "Lamasi"
+        },
+        {
+            "code": "731710",
+            "name": "Larompong Selatan"
+        },
+        {
+            "code": "731711",
+            "name": "Ponrang"
+        },
+        {
+            "code": "731712",
+            "name": "Latimojong"
+        },
+        {
+            "code": "731713",
+            "name": "Kamanre"
+        },
+        {
+            "code": "731714",
+            "name": "Belopa Utara"
+        },
+        {
+            "code": "731715",
+            "name": "Walenrang Barat"
+        },
+        {
+            "code": "731716",
+            "name": "Walenrang Utara"
+        },
+        {
+            "code": "731717",
+            "name": "Walenrang Timur"
+        },
+        {
+            "code": "731718",
+            "name": "Lamasi Timur"
+        },
+        {
+            "code": "731719",
+            "name": "Suli Barat"
+        },
+        {
+            "code": "731720",
+            "name": "Bajo Barat"
+        },
+        {
+            "code": "731721",
+            "name": "Ponrang Selatan"
+        },
+        {
+            "code": "731722",
+            "name": "Basse Sangtempe Utara"
+        }
+    ],
+    "7318": [
+        {
+            "code": "731801",
+            "name": "Salupputti"
+        },
+        {
+            "code": "731802",
+            "name": "Bittuang"
+        },
+        {
+            "code": "731803",
+            "name": "Bonggakaradeng"
+        },
+        {
+            "code": "731805",
+            "name": "Makale"
+        },
+        {
+            "code": "731809",
+            "name": "Simbuang"
+        },
+        {
+            "code": "731811",
+            "name": "Rantetayo"
+        },
+        {
+            "code": "731812",
+            "name": "Mengkendek"
+        },
+        {
+            "code": "731813",
+            "name": "Sangalla'"
+        },
+        {
+            "code": "731819",
+            "name": "Gandangbatu Sillanan"
+        },
+        {
+            "code": "731820",
+            "name": "Rembon"
+        },
+        {
+            "code": "731827",
+            "name": "Makale Utara"
+        },
+        {
+            "code": "731828",
+            "name": "Mappak"
+        },
+        {
+            "code": "731829",
+            "name": "Makale Selatan"
+        },
+        {
+            "code": "731831",
+            "name": "Masanda"
+        },
+        {
+            "code": "731833",
+            "name": "Sangalla' Selatan"
+        },
+        {
+            "code": "731834",
+            "name": "Sangalla' Utara"
+        },
+        {
+            "code": "731835",
+            "name": "Malimbong Balepe'"
+        },
+        {
+            "code": "731837",
+            "name": "Rano"
+        },
+        {
+            "code": "731838",
+            "name": "Kurra"
+        }
+    ],
+    "7322": [
+        {
+            "code": "732201",
+            "name": "Malangke"
+        },
+        {
+            "code": "732202",
+            "name": "Bone Bone"
+        },
+        {
+            "code": "732203",
+            "name": "Masamba"
+        },
+        {
+            "code": "732204",
+            "name": "Sabbang"
+        },
+        {
+            "code": "732205",
+            "name": "Rongkong"
+        },
+        {
+            "code": "732206",
+            "name": "Sukamaju"
+        },
+        {
+            "code": "732207",
+            "name": "Seko"
+        },
+        {
+            "code": "732208",
+            "name": "Malangke Barat"
+        },
+        {
+            "code": "732209",
+            "name": "Rampi"
+        },
+        {
+            "code": "732210",
+            "name": "Mappedeceng"
+        },
+        {
+            "code": "732211",
+            "name": "Baebunta"
+        },
+        {
+            "code": "732212",
+            "name": "Tana Lili"
+        },
+        {
+            "code": "732213",
+            "name": "Sukamaju Selatan"
+        },
+        {
+            "code": "732214",
+            "name": "Baebunta Selatan"
+        },
+        {
+            "code": "732215",
+            "name": "Sabbang Selatan"
+        }
+    ],
+    "7324": [
+        {
+            "code": "732401",
+            "name": "Mangkutana"
+        },
+        {
+            "code": "732402",
+            "name": "Nuha"
+        },
+        {
+            "code": "732403",
+            "name": "Towuti"
+        },
+        {
+            "code": "732404",
+            "name": "Malili"
+        },
+        {
+            "code": "732405",
+            "name": "Angkona"
+        },
+        {
+            "code": "732406",
+            "name": "Wotu"
+        },
+        {
+            "code": "732407",
+            "name": "Burau"
+        },
+        {
+            "code": "732408",
+            "name": "Tomoni"
+        },
+        {
+            "code": "732409",
+            "name": "Tomoni Timur"
+        },
+        {
+            "code": "732410",
+            "name": "Kalaena"
+        },
+        {
+            "code": "732411",
+            "name": "Wasuponda"
+        }
+    ],
+    "7326": [
+        {
+            "code": "732601",
+            "name": "Rantepao"
+        },
+        {
+            "code": "732602",
+            "name": "Sesean"
+        },
+        {
+            "code": "732603",
+            "name": "Nanggala"
+        },
+        {
+            "code": "732604",
+            "name": "Rindingallo"
+        },
+        {
+            "code": "732605",
+            "name": "Buntao"
+        },
+        {
+            "code": "732606",
+            "name": "Sa'dan"
+        },
+        {
+            "code": "732607",
+            "name": "Sanggalangi"
+        },
+        {
+            "code": "732608",
+            "name": "Sopai"
+        },
+        {
+            "code": "732609",
+            "name": "Tikala"
+        },
+        {
+            "code": "732610",
+            "name": "Balusu"
+        },
+        {
+            "code": "732611",
+            "name": "Tallunglipu"
+        },
+        {
+            "code": "732612",
+            "name": "Dende' Piongan Napo"
+        },
+        {
+            "code": "732613",
+            "name": "Buntu Pepasan"
+        },
+        {
+            "code": "732614",
+            "name": "Baruppu"
+        },
+        {
+            "code": "732615",
+            "name": "Kesu"
+        },
+        {
+            "code": "732616",
+            "name": "Tondon"
+        },
+        {
+            "code": "732617",
+            "name": "Bangkelekila"
+        },
+        {
+            "code": "732618",
+            "name": "Rantebua"
+        },
+        {
+            "code": "732619",
+            "name": "Sesean Suloara"
+        },
+        {
+            "code": "732620",
+            "name": "Kapala Pitu"
+        },
+        {
+            "code": "732621",
+            "name": "Awan Rante Karua"
+        }
+    ],
+    "7371": [
+        {
+            "code": "737101",
+            "name": "Mariso"
+        },
+        {
+            "code": "737102",
+            "name": "Mamajang"
+        },
+        {
+            "code": "737103",
+            "name": "Makassar"
+        },
+        {
+            "code": "737104",
+            "name": "Ujung Pandang"
+        },
+        {
+            "code": "737105",
+            "name": "Wajo"
+        },
+        {
+            "code": "737106",
+            "name": "Bontoala"
+        },
+        {
+            "code": "737107",
+            "name": "Tallo"
+        },
+        {
+            "code": "737108",
+            "name": "Ujung Tanah"
+        },
+        {
+            "code": "737109",
+            "name": "Panakkukang"
+        },
+        {
+            "code": "737110",
+            "name": "Tamalate"
+        },
+        {
+            "code": "737111",
+            "name": "Biringkanaya"
+        },
+        {
+            "code": "737112",
+            "name": "Manggala"
+        },
+        {
+            "code": "737113",
+            "name": "Rappocini"
+        },
+        {
+            "code": "737114",
+            "name": "Tamalanrea"
+        },
+        {
+            "code": "737115",
+            "name": "Kepulauan Sangkarrang"
+        }
+    ],
+    "7372": [
+        {
+            "code": "737201",
+            "name": "Bacukiki"
+        },
+        {
+            "code": "737202",
+            "name": "Ujung"
+        },
+        {
+            "code": "737203",
+            "name": "Soreang"
+        },
+        {
+            "code": "737204",
+            "name": "Bacukiki Barat"
+        }
+    ],
+    "7373": [
+        {
+            "code": "737301",
+            "name": "Wara"
+        },
+        {
+            "code": "737302",
+            "name": "Wara Utara"
+        },
+        {
+            "code": "737303",
+            "name": "Wara Selatan"
+        },
+        {
+            "code": "737304",
+            "name": "Telluwanua"
+        },
+        {
+            "code": "737305",
+            "name": "Wara Timur"
+        },
+        {
+            "code": "737306",
+            "name": "Wara Barat"
+        },
+        {
+            "code": "737307",
+            "name": "Sendana"
+        },
+        {
+            "code": "737308",
+            "name": "Mungkajang"
+        },
+        {
+            "code": "737309",
+            "name": "Bara"
+        }
+    ]
+}

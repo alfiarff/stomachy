@@ -1,0 +1,542 @@
+{
+    "9401": [
+        {
+            "code": "940101",
+            "name": "Nabire"
+        },
+        {
+            "code": "940102",
+            "name": "Napan"
+        },
+        {
+            "code": "940103",
+            "name": "Yaur"
+        },
+        {
+            "code": "940104",
+            "name": "Uwapa"
+        },
+        {
+            "code": "940105",
+            "name": "Wanggar"
+        },
+        {
+            "code": "940106",
+            "name": "Siriwo"
+        },
+        {
+            "code": "940107",
+            "name": "Makimi"
+        },
+        {
+            "code": "940108",
+            "name": "Teluk Umar"
+        },
+        {
+            "code": "940109",
+            "name": "Teluk Kimi"
+        },
+        {
+            "code": "940110",
+            "name": "Yaro"
+        },
+        {
+            "code": "940111",
+            "name": "Wapoga"
+        },
+        {
+            "code": "940112",
+            "name": "Nabire Barat"
+        },
+        {
+            "code": "940113",
+            "name": "Moora"
+        },
+        {
+            "code": "940114",
+            "name": "Dipa"
+        },
+        {
+            "code": "940115",
+            "name": "Menou"
+        }
+    ],
+    "9402": [
+        {
+            "code": "940201",
+            "name": "Mulia"
+        },
+        {
+            "code": "940202",
+            "name": "Ilu"
+        },
+        {
+            "code": "940203",
+            "name": "Fawi"
+        },
+        {
+            "code": "940204",
+            "name": "Mewoluk"
+        },
+        {
+            "code": "940205",
+            "name": "Yamo"
+        },
+        {
+            "code": "940206",
+            "name": "Nume"
+        },
+        {
+            "code": "940207",
+            "name": "Torere"
+        },
+        {
+            "code": "940208",
+            "name": "Tingginambut"
+        },
+        {
+            "code": "940209",
+            "name": "Pagaleme"
+        },
+        {
+            "code": "940210",
+            "name": "Gurage"
+        },
+        {
+            "code": "940211",
+            "name": "Irimuli"
+        },
+        {
+            "code": "940212",
+            "name": "Muara"
+        },
+        {
+            "code": "940213",
+            "name": "Ilamburawi"
+        },
+        {
+            "code": "940214",
+            "name": "Yambi"
+        },
+        {
+            "code": "940215",
+            "name": "Lumo"
+        },
+        {
+            "code": "940216",
+            "name": "Molanikime"
+        },
+        {
+            "code": "940217",
+            "name": "Dokome"
+        },
+        {
+            "code": "940218",
+            "name": "Kalome"
+        },
+        {
+            "code": "940219",
+            "name": "Wanwi"
+        },
+        {
+            "code": "940220",
+            "name": "Yamoneri"
+        },
+        {
+            "code": "940221",
+            "name": "Waegi"
+        },
+        {
+            "code": "940222",
+            "name": "Nioga"
+        },
+        {
+            "code": "940223",
+            "name": "Gubume"
+        },
+        {
+            "code": "940224",
+            "name": "Taganombak"
+        },
+        {
+            "code": "940225",
+            "name": "Dagai"
+        },
+        {
+            "code": "940226",
+            "name": "Kiyage"
+        }
+    ],
+    "9403": [
+        {
+            "code": "940301",
+            "name": "Paniai Timur"
+        },
+        {
+            "code": "940302",
+            "name": "Paniai Barat"
+        },
+        {
+            "code": "940303",
+            "name": "Aradide"
+        },
+        {
+            "code": "940304",
+            "name": "Bogabaida"
+        },
+        {
+            "code": "940305",
+            "name": "Bibida"
+        },
+        {
+            "code": "940306",
+            "name": "Dumadama"
+        },
+        {
+            "code": "940307",
+            "name": "Siriwo"
+        },
+        {
+            "code": "940308",
+            "name": "Kebo"
+        },
+        {
+            "code": "940309",
+            "name": "Yatamo"
+        },
+        {
+            "code": "940310",
+            "name": "Ekadide"
+        },
+        {
+            "code": "940311",
+            "name": "Wegee Muka"
+        },
+        {
+            "code": "940312",
+            "name": "Wegee Bino"
+        },
+        {
+            "code": "940313",
+            "name": "Pugo Dagi"
+        },
+        {
+            "code": "940314",
+            "name": "Muye"
+        },
+        {
+            "code": "940315",
+            "name": "Nakama"
+        },
+        {
+            "code": "940316",
+            "name": "Teluk Deya"
+        },
+        {
+            "code": "940317",
+            "name": "Yagai"
+        },
+        {
+            "code": "940318",
+            "name": "Youtadi"
+        },
+        {
+            "code": "940319",
+            "name": "Baya Biru"
+        },
+        {
+            "code": "940320",
+            "name": "Deiyai Miyo"
+        },
+        {
+            "code": "940321",
+            "name": "Dogomo"
+        },
+        {
+            "code": "940322",
+            "name": "Aweida"
+        },
+        {
+            "code": "940323",
+            "name": "Topiyai"
+        },
+        {
+            "code": "940324",
+            "name": "Fajar Timur"
+        }
+    ],
+    "9404": [
+        {
+            "code": "940401",
+            "name": "Mimika Baru"
+        },
+        {
+            "code": "940402",
+            "name": "Agimuga"
+        },
+        {
+            "code": "940403",
+            "name": "Mimika Timur"
+        },
+        {
+            "code": "940404",
+            "name": "Mimika Barat"
+        },
+        {
+            "code": "940405",
+            "name": "Jita"
+        },
+        {
+            "code": "940406",
+            "name": "Jila"
+        },
+        {
+            "code": "940407",
+            "name": "Mimika Timur Jauh"
+        },
+        {
+            "code": "940408",
+            "name": "Mimika Tengah"
+        },
+        {
+            "code": "940409",
+            "name": "Kuala Kencana"
+        },
+        {
+            "code": "940410",
+            "name": "Tembagapura"
+        },
+        {
+            "code": "940411",
+            "name": "Mimika Barat Jauh"
+        },
+        {
+            "code": "940412",
+            "name": "Mimika Barat Tengah"
+        },
+        {
+            "code": "940413",
+            "name": "Kwamki Narama"
+        },
+        {
+            "code": "940414",
+            "name": "Hoya"
+        },
+        {
+            "code": "940415",
+            "name": "Iwaka"
+        },
+        {
+            "code": "940416",
+            "name": "Wania"
+        },
+        {
+            "code": "940417",
+            "name": "Amar"
+        },
+        {
+            "code": "940418",
+            "name": "Alama"
+        }
+    ],
+    "9405": [
+        {
+            "code": "940501",
+            "name": "Ilaga"
+        },
+        {
+            "code": "940502",
+            "name": "Wangbe"
+        },
+        {
+            "code": "940503",
+            "name": "Beoga"
+        },
+        {
+            "code": "940504",
+            "name": "Doufo"
+        },
+        {
+            "code": "940505",
+            "name": "Pogoma"
+        },
+        {
+            "code": "940506",
+            "name": "Sinak"
+        },
+        {
+            "code": "940507",
+            "name": "Agandugume"
+        },
+        {
+            "code": "940508",
+            "name": "Gome"
+        },
+        {
+            "code": "940509",
+            "name": "Dervos"
+        },
+        {
+            "code": "940510",
+            "name": "Beoga Barat"
+        },
+        {
+            "code": "940511",
+            "name": "Beoga Timur"
+        },
+        {
+            "code": "940512",
+            "name": "Ogamanim"
+        },
+        {
+            "code": "940513",
+            "name": "Kembru"
+        },
+        {
+            "code": "940514",
+            "name": "Bina"
+        },
+        {
+            "code": "940515",
+            "name": "Sinak Barat"
+        },
+        {
+            "code": "940516",
+            "name": "Mage'abume"
+        },
+        {
+            "code": "940517",
+            "name": "Yugumuak"
+        },
+        {
+            "code": "940518",
+            "name": "Ilaga Utara"
+        },
+        {
+            "code": "940519",
+            "name": "Mabugi"
+        },
+        {
+            "code": "940520",
+            "name": "Omukia"
+        },
+        {
+            "code": "940521",
+            "name": "Lambewi"
+        },
+        {
+            "code": "940522",
+            "name": "Oneri"
+        },
+        {
+            "code": "940523",
+            "name": "Amungkalpia"
+        },
+        {
+            "code": "940524",
+            "name": "Gome Utara"
+        },
+        {
+            "code": "940525",
+            "name": "Erelmakawia"
+        }
+    ],
+    "9406": [
+        {
+            "code": "940601",
+            "name": "Kamu"
+        },
+        {
+            "code": "940602",
+            "name": "Mapia"
+        },
+        {
+            "code": "940603",
+            "name": "Piyaiye"
+        },
+        {
+            "code": "940604",
+            "name": "Kamu Utara"
+        },
+        {
+            "code": "940605",
+            "name": "Sukikai Selatan"
+        },
+        {
+            "code": "940606",
+            "name": "Mapia Barat"
+        },
+        {
+            "code": "940607",
+            "name": "Kamu Selatan"
+        },
+        {
+            "code": "940608",
+            "name": "Kamu Timur"
+        },
+        {
+            "code": "940609",
+            "name": "Mapia Tengah"
+        },
+        {
+            "code": "940610",
+            "name": "Dogiyai"
+        }
+    ],
+    "9407": [
+        {
+            "code": "940701",
+            "name": "Sugapa"
+        },
+        {
+            "code": "940702",
+            "name": "Homeyo"
+        },
+        {
+            "code": "940703",
+            "name": "Wandai"
+        },
+        {
+            "code": "940704",
+            "name": "Biandoga"
+        },
+        {
+            "code": "940705",
+            "name": "Agisiga"
+        },
+        {
+            "code": "940706",
+            "name": "Hitadipa"
+        },
+        {
+            "code": "940707",
+            "name": "Ugimba"
+        },
+        {
+            "code": "940708",
+            "name": "Tomosiga"
+        }
+    ],
+    "9408": [
+        {
+            "code": "940801",
+            "name": "Tigi"
+        },
+        {
+            "code": "940802",
+            "name": "Tigi Timur"
+        },
+        {
+            "code": "940803",
+            "name": "Bowobado"
+        },
+        {
+            "code": "940804",
+            "name": "Tigi Barat"
+        },
+        {
+            "code": "940805",
+            "name": "Kapiraya"
+        }
+    ]
+}
